@@ -128,6 +128,8 @@ function applySpecimenEnrichments(){
     if(e.status) target.status=e.status;
     if(e.sourceLine) target.sourceLine=e.sourceLine;
     if(e.summary) target.summary={...(target.summary||{}),...e.summary};
+    // Structured microscopy is optional and remains attached to its existing accession.
+    if(e.microscopy && typeof e.microscopy==='object') target.microscopy=e.microscopy;
     // Attach only explicitly accession-linked photograph evidence; preserve existing images.
     if(Array.isArray(e.images)){
       target.images=target.images||[];
@@ -580,6 +582,67 @@ function renderMeasurements(s){
     return `<article class="card measurement-card"><div class="eyebrow">MEASUREMENT RECORD ${i+1}</div><h3>${esc(m.source_id||s.code)}</h3><p class="status">${esc(m.source||'Measurement source')}</p><div class="summary-grid">${fields}</div></article>`;
   }).join('')}</div></section>`;
 }
+function renderMicroscopy(s){
+  const record=s.microscopy;
+  if(!record || typeof record!=='object')return '';
+  const equipment=record.equipment||{};
+  const measurements=Array.isArray(record.measurements)?record.measurements:[];
+  const pairs=Array.isArray(record.paired_spores)?record.paired_spores:[];
+  const byId=new Map(measurements.map(m=>[m.id,m]));
+  const text=value=>glossaryText(value??'Not recorded',true);
+  const safeUrl=value=>{
+    if(typeof value!=='string'||/[\u0000-\u0020\\]/.test(value))return '';
+    if(/^https:\/\//i.test(value))return value;
+    if(/^(assets|research|docs)\//.test(value)&&!value.split('/').includes('..'))return value;
+    return '';
+  };
+  const sourceLink=(url,label)=>{
+    const safe=safeUrl(url);
+    return safe?`<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:esc(label);
+  };
+  const valueText=(value,fallback='Not recorded')=>value===null||value===undefined||value===''?fallback:String(value);
+  const dimension=(id,value)=>{
+    const measured=byId.get(id);
+    return measured?.displayed_value!==null&&measured?.displayed_value!==undefined
+      ?String(measured.displayed_value):valueText(value,'Not available');
+  };
+  const equipmentRows=[
+    ['Microscope',equipment.microscope],['Camera',equipment.camera],
+    ['Objective',equipment.objective],
+    ['Objective magnification',equipment.magnification_objective_x===null||equipment.magnification_objective_x===undefined?null:`${equipment.magnification_objective_x}×`],
+    ['Camera / display magnification',equipment.display_magnification],
+    ['Calibration',equipment.calibration_status],['Preparation',equipment.preparation],
+    ['Mount medium',equipment.mount_medium]
+  ];
+  const setup=`<article class="card microscopy-setup"><h3>Microscopy configuration</h3><dl>${equipmentRows.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${text(value===null||value===undefined||value===''?'Not recorded':value)}</dd></div>`).join('')}</dl></article>`;
+  const summary=Array.isArray(record.summary)?record.summary:[];
+  const summaryHtml=summary.length?`<div class="summary-grid microscopy-summary">${summary.map(item=>`<article class="summary-item readable-section"><div class="section-read-head"><h4>${esc(item.label||'Observation')}</h4>${sectionReadButton('Read section')}</div><p>${text(item.value)}</p></article>`).join('')}</div>`:'';
+  const measurementNote=record.measurement_note?`<p class="microscopy-measurement-note">${text(record.measurement_note)}</p>`:'';
+  const pairsHtml=pairs.length?`<article class="card microscopy-pairs"><h3>Paired spore measurements</h3><p>${pairs.length} spores with accepted length and width on the same spore. Q = length / width; Q is dimensionless and displayed to four decimal places.</p><div class="microscopy-table-scroll" tabindex="0" role="region" aria-label="Paired spore measurements"><table><caption>Paired measurements only; unpaired dimensions are retained in the overlay ledger.</caption><thead><tr><th scope="col">Spore</th><th scope="col">Length (µm)</th><th scope="col">Width (µm)</th><th scope="col">Q</th><th scope="col">Evidence / notes</th></tr></thead><tbody>${pairs.map(pair=>{
+    const lengthSource=byId.get(pair.length_measurement_id);
+    const widthSource=byId.get(pair.width_measurement_id);
+    const q=typeof pair.q==='number'&&Number.isFinite(pair.q)?pair.q.toFixed(4):'Not available';
+    return `<tr><th scope="row"><code>${esc(pair.spore_id||'Unassigned')}</code></th><td>${sourceLink(lengthSource?.source_url,dimension(pair.length_measurement_id,pair.length_um))}</td><td>${sourceLink(widthSource?.source_url,dimension(pair.width_measurement_id,pair.width_um))}</td><td>${esc(q)}</td><td>${pair.note?text(pair.note):'—'}</td></tr>`;
+  }).join('')}</tbody></table></div></article>`:`<p class="microscopy-no-pairs">No accepted length–width pairs are available for Q calculation.</p>`;
+  const groups=new Map();
+  for(const measurement of measurements){
+    const sequence=measurement.image_sequence??'unassigned';
+    if(!groups.has(sequence))groups.set(sequence,[]);
+    groups.get(sequence).push(measurement);
+  }
+  const statusLabels={accepted:'Accepted',review:'Human review required',excluded:'Excluded',duplicate:'Duplicate observation'};
+  const axisLabels={length:'Length',width:'Width',feature:'Other feature',unresolved:'Unresolved'};
+  const ledger=measurements.length?`<details class="card microscopy-ledger"><summary>Full measurement overlay ledger · ${measurements.length} annotations</summary><p>Displayed annotations are transcribed from their source images. Review, excluded and duplicate observations do not enter accepted statistics. A measurement annotation is not necessarily a separate spore.</p>${Array.from(groups,([sequence,rows])=>`<section class="microscopy-image-ledger"><h4>${sourceLink(rows.find(m=>m.source_url)?.source_url,sequence==='unassigned'?'Source image not assigned':`Source image ${sequence}`)}</h4><div class="microscopy-table-scroll" tabindex="0" role="region" aria-label="Measurement annotations for source image ${esc(sequence)}"><table><caption>${rows.length} displayed annotations · values in µm when legible</caption><thead><tr><th scope="col">Annotation</th><th scope="col">Displayed value</th><th scope="col">Axis / feature</th><th scope="col">Spore</th><th scope="col">Disposition</th><th scope="col">Reason / observation</th></tr></thead><tbody>${rows.map(m=>{
+    const known=Object.hasOwn(statusLabels,m.status)?m.status:'review';
+    const displayed=m.displayed_value===null||m.displayed_value===undefined?'Not reliably legible':String(m.displayed_value);
+    return `<tr data-measurement-id="${esc(m.id||'')}" data-measurement-status="${known}"><th scope="row"><code>${esc(m.id||'Unassigned')}</code>${m.label?`<small>${esc(m.label)}</small>`:''}</th><td class="microscopy-value">${esc(displayed)}</td><td>${esc(axisLabels[m.axis]||'Unresolved')}</td><td><code>${esc(valueText(m.spore_id,'Unassigned'))}</code></td><td><span class="microscopy-disposition microscopy-${known}">${esc(statusLabels[known])}</span></td><td>${m.note?text(m.note):'—'}</td></tr>`;
+  }).join('')}</tbody></table></div></section>`).join('')}</details>`:'';
+  const reviewNotes=Array.isArray(record.review_notes)?record.review_notes:[];
+  const review=reviewNotes.length?`<article class="card microscopy-review"><h3>Uncertainty and review notes</h3><ul>${reviewNotes.map(note=>`<li>${text(note)}</li>`).join('')}</ul></article>`:'';
+  const provenance=Array.isArray(record.provenance)?record.provenance:[];
+  const sources=provenance.length?`<article class="card microscopy-provenance"><h3>Sources and provenance</h3><ul>${provenance.map(source=>`<li>${sourceLink(source.url,source.label||source.url||'Source reference')}</li>`).join('')}</ul></article>`:'';
+  return `<section class="section microscopy-record" aria-label="Spore print microscopy record"><h2>${esc(record.title||'Spore Print Microscopy (SPM)')}</h2>${setup}${summaryHtml}${measurementNote}${pairsHtml}${ledger}${review}${sources}</section>`;
+}
 function renderSpec(){
   const s=data.find(x=>x.code===current);
   if(!s)return;
@@ -622,7 +685,7 @@ function renderSpec(){
   const coverageHtml=coverageRows.map(([name,count])=>`<div><span>${esc(name)}</span><strong>${count}</strong></div>`).join('');
   const evidenceBanner=`<div class="evidence-state-note"><strong>${esc(evidenceStateLabel(s))}</strong><p>Documentation coverage is separate from identification, microscopic interpretation, specimen custody, and image publication rights.</p><div class="evidence-coverage" aria-label="Evidence source counts">${coverageHtml}</div><p><strong>Microscopy:</strong> ${coverage.groups.has('Microscopy')?'Images recorded; consult the accession-specific interpretation for validated spore findings.':'No microscopy photographs linked in this view.'} <strong>Identification:</strong> Not established by this coverage label. <strong>Publication rights:</strong> Not established by image presence.</p>${scientificHold(s)?'<p><strong>Scientific publication HOLD:</strong> Existing accession-specific voucher, custody and image-rights requirements remain unresolved.</p>':''}</div>`;
   const eyebrow=s.archiveIndex?`MASTER RECORD ${s.archiveIndex} / ${masterCount}`:'RESEARCH ARCHIVE';
-  $('main').innerHTML=`<div class="spec-head"><div><div class="eyebrow">${eyebrow} ${fullBadge}</div><h1>${esc(s.code)}</h1><div class="record-status readable-section"><p class="status">${glossaryText(s.status)}</p>${sectionReadButton("Read overview")}</div>${evidenceBanner}</div><div class="navBtns"><button onclick="nav(-1)">← Previous</button><button onclick="nav(1)">Next →</button></div></div><div class="hero"><div class="summary-grid">${sum}</div><aside class="card readable-section"><div class="section-read-head"><h3>Data completeness</h3>${sectionReadButton("Read section")}</div><div class="matrix"><div>Wild + lab pairing</div><div class="${pairClass}">${pairStatus}</div>${mat}</div>${s.sourceLine?`<div class="sourceLine readable-section"><div class="section-read-head"><strong>Source / provenance</strong>${sectionReadButton("Read section")}</div><p>${glossaryText(s.sourceLine)}</p></div>`:''}</aside></div>${renderMeasurements(s)}${galleries}${movieGallery}${archiveDetails}${(!galleries&&!movieGallery&&!archiveDetails)?'<div class="empty">No media match the selected filter.</div>':''}`;
+  $('main').innerHTML=`<div class="spec-head"><div><div class="eyebrow">${eyebrow} ${fullBadge}</div><h1>${esc(s.code)}</h1><div class="record-status readable-section"><p class="status">${glossaryText(s.status)}</p>${sectionReadButton("Read overview")}</div>${evidenceBanner}</div><div class="navBtns"><button onclick="nav(-1)">← Previous</button><button onclick="nav(1)">Next →</button></div></div><div class="hero"><div class="summary-grid">${sum}</div><aside class="card readable-section"><div class="section-read-head"><h3>Data completeness</h3>${sectionReadButton("Read section")}</div><div class="matrix"><div>Wild + lab pairing</div><div class="${pairClass}">${pairStatus}</div>${mat}</div>${s.sourceLine?`<div class="sourceLine readable-section"><div class="section-read-head"><strong>Source / provenance</strong>${sectionReadButton("Read section")}</div><p>${glossaryText(s.sourceLine)}</p></div>`:''}</aside></div>${renderMeasurements(s)}${renderMicroscopy(s)}${galleries}${movieGallery}${archiveDetails}${(!galleries&&!movieGallery&&!archiveDetails)?'<div class="empty">No media match the selected filter.</div>':''}`;
   $('recordCount').textContent=`${(s.images||[]).length} source images${(s.movies||[]).length?` · ${(s.movies||[]).length} movies`:''} · ${esc(displayLabel(s.collection))} · ${esc(s.family)}`;
   document.querySelectorAll('.image-wrap').forEach(el=>{
     el.onclick=()=>openViewer(el.dataset.file,el.dataset.caption,el.dataset.name);

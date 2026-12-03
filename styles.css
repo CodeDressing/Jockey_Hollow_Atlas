@@ -431,3 +431,45 @@
 /* Clear, readable fallback for restricted/unavailable remote Drive image previews. */
 .image-load-error{display:block;text-align:center;max-width:92%;padding:16px;color:var(--text);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 .image-wrap:has(.image-load-error) .zoom-badge{display:none}
+
+/* Accession microscopy evidence: scroll wide ledgers within the specimen panel. */
+.microscopy-record{min-width:0;max-width:100%;line-height:1.55}
+.microscopy-record>.card,.microscopy-record>.summary-grid{margin-top:14px}
+.microscopy-record h3{font-size:16px}
+.microscopy-record h4{margin:0 0 8px}
+.microscopy-record p{margin:8px 0 12px;color:var(--muted)}
+.microscopy-record .summary-item p{margin:0;color:var(--text)}
+.microscopy-record dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin:12px 0 0}
+.microscopy-record dl>div{min-width:0}
+.microscopy-record dt{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.microscopy-record dd{margin:4px 0 0;overflow-wrap:anywhere;font-size:14px}
+.microscopy-record a{color:var(--good);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.microscopy-record a:focus-visible,.microscopy-record summary:focus-visible,.microscopy-record .microscopy-table-scroll:focus-visible{outline:2px solid var(--good);outline-offset:3px}
+.microscopy-record .microscopy-measurement-note{border-left:3px solid var(--warn);padding:8px 12px;margin:16px 0}
+.microscopy-record .microscopy-table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:7px;overscroll-behavior-x:contain}
+.microscopy-record table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;font-variant-numeric:tabular-nums}
+.microscopy-record caption{text-align:left;padding:10px 12px;color:var(--muted);background:var(--panel2);font-size:12px}
+.microscopy-record th,.microscopy-record td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.microscopy-record thead th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:12px}
+.microscopy-record tbody tr:last-child>*{border-bottom:0}
+.microscopy-record tbody th{font-weight:500}
+.microscopy-record tbody th small{display:block;color:var(--muted);margin-top:4px}
+.microscopy-record .microscopy-ledger table{min-width:920px}
+.microscopy-record .microscopy-pairs table{min-width:800px}
+.microscopy-record .microscopy-pairs th:not(:last-child),.microscopy-record .microscopy-pairs td:not(:last-child){white-space:nowrap;overflow-wrap:normal}
+.microscopy-record .microscopy-pairs th:last-child,.microscopy-record .microscopy-pairs td:last-child{min-width:300px}
+.microscopy-record .microscopy-ledger td:last-child{width:37%;min-width:260px}
+.microscopy-record .microscopy-value{white-space:nowrap}
+.microscopy-record summary{cursor:pointer;font-weight:600;padding:3px 0}
+.microscopy-record .microscopy-image-ledger{margin-top:20px}
+.microscopy-record .microscopy-disposition{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font-size:11px}
+.microscopy-record .microscopy-accepted{color:var(--good)}
+.microscopy-record .microscopy-review{color:var(--warn)}
+.microscopy-record .microscopy-excluded,.microscopy-record .microscopy-duplicate{color:var(--muted)}
+.microscopy-record ul{margin:8px 0 0;padding-left:20px}
+.microscopy-record li+li{margin-top:7px}
+@media(max-width:680px){
+  .microscopy-record dl{grid-template-columns:minmax(0,1fr)}
+  .microscopy-record>.card{padding:12px;min-width:0}
+  .microscopy-record table{font-size:12px}
+}
