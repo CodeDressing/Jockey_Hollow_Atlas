@@ -530,9 +530,9 @@ window.ATLAS_DATA = [
     "site": "AN2",
     "collection": "AN2",
     "status": "FAINT / INCONCLUSIVE SPORE DEPOSIT MICROSCOPY PENDING",
-    "sourceLine": "SOURCE IMAGES: Source spore-print-attempt photograph: AN2-F8SP.JPG",
+    "sourceLine": "Historical print attempt and three accession-labeled laboratory views. Original filenames appear in the galleries.",
     "summary": {
-      "Growth / description": "One laboratory spore-print-attempt photograph is supplied; fruit-body morphology and an in-nature field view are not included in this source record.",
+      "Growth / description": "The print photographs document laboratory preparation. Fruit-body morphology requires separate specimen evidence.",
       "Size": "Not documented; no calibrated measurement scale is visible in the supplied photograph.",
       "Color": "A very faint tan-brown partial trace is visible; deposit color is not reliable.",
       "Cap / Pileus": "Not supplied. The source photograph documents the print surface rather than the intact fruit body.",
@@ -540,9 +540,10 @@ window.ATLAS_DATA = [
       "Spores": "A very faint tan-brown streak or partial trace is present, but the supplied photograph does not establish a definite controlled spore deposit.",
       "Stem / Stipe": "Not supplied or reliably visible in the source print record.",
       "Veil": "Not supplied or reliably visible in the source print record.",
-      "Base / Substrate": "The print paper is visible; original field substrate and associated vegetation are not supplied.",
-      "Microscopy record": "No microscope image, objective/magnification, mount/stain, or measured-spore record was supplied; no microscopic identification has been inferred in this atlas.",
-      "Source completeness note": "Field and laboratory specimen photographs and a calibrated microscopy image were not supplied in this source record."
+      "Base / Substrate": "The historical image includes a paper background. The supplied slide photographs show glass over foil. Field substrate is undocumented here.",
+      "Source completeness note": "Through-objective micrographs and paired measurements are pending.",
+      "Macroscopic Spore Print": "The historical photograph records a faint tan-brown partial trace. AN2-F8 SP V2.JPG shows sparse, unevenly distributed buff-colored flecks on glass over silver foil. Their composition is uncertain. Reflections and shallow focus limit color and texture assessment. A dense or radial print is unresolved.",
+      "Microscopic Spore Print": "AN2-F8 SPM V2.JPG documents the slide and objectives. The operator reports a Motic BA310, Moticam 2300 and EF-N Plan 100× oil objective with calibration in µm. A through-objective image or calibration record is needed to verify scale. Measured spores n = 0. Length, width, Q, pigmentation, shape, ornamentation and wall thickness remain undetermined."
     },
     "images": [
       {
@@ -552,6 +553,30 @@ window.ATLAS_DATA = [
         "original": "assets/originals/AN2-F8SP.JPG",
         "thumb": "assets/thumbs/AN2-F8SP.jpg",
         "masterEmbedded": true
+      },
+      {
+        "category": "Spore print / preparation",
+        "filename": "AN2-F8 SP V2.JPG",
+        "caption": "Labeled glass slide on reflective foil. Sparse buff-colored flecks are visible toward the right end.",
+        "original": "assets/an2-f8/AN2-F8 SP V2.JPG",
+        "thumb": "assets/an2-f8/AN2-F8 SP V2.JPG",
+        "sha256": "1a42a0f5437fbd17845ce2f6ac9ff0ec2727d72ef86edc147c5b20e4c260ccb0"
+      },
+      {
+        "category": "Spore print / preparation",
+        "filename": "AN2-F8 SP.JPG",
+        "caption": "Second angle of the slide and foil. Glare and shallow focus limit assessment of the deposit.",
+        "original": "assets/an2-f8/AN2-F8 SP.JPG",
+        "thumb": "assets/an2-f8/AN2-F8 SP.JPG",
+        "sha256": "1164eb0ecf8d40ce2d41053d8ebf7fc49d4f1862ac77623dc47e5f8e59cc5791"
+      },
+      {
+        "category": "Microscopic Spore Print — preparation",
+        "filename": "AN2-F8 SPM V2.JPG",
+        "caption": "External microscope-stage and objective view with the accession-labeled slide in the foreground.",
+        "original": "assets/an2-f8/AN2-F8 SPM V2.JPG",
+        "thumb": "assets/an2-f8/AN2-F8 SPM V2.JPG",
+        "sha256": "5f8dab9a31b220ea6c68876a6e0750a91402bd30c8426fb291f43357a124f372"
       }
     ],
     "archiveIndex": 8,
@@ -570,7 +595,7 @@ window.ATLAS_DATA = [
       ],
       [
         "Microscopy imagery",
-        "Partial"
+        "Not documented"
       ],
       [
         "Measurements",
@@ -582,7 +607,7 @@ window.ATLAS_DATA = [
       ]
     ],
     "formalMorphology": {
-      "Habit / basidiome form": "One laboratory spore-print-attempt photograph is supplied; fruit-body morphology and an in-nature field view are not included in this source record.",
+      "Habit / basidiome form": "The print photographs document laboratory preparation. Fruit-body morphology requires separate specimen evidence.",
       "Dimensions": "Not documented; no calibrated measurement scale is visible in the supplied photograph.",
       "Macroscopic color": "A very faint tan-brown partial trace is visible; deposit color is not reliable.",
       "Pileus — form / profile": "Not separately assessable from the supplied evidence.",
@@ -592,11 +617,11 @@ window.ATLAS_DATA = [
       "Stipe": "Not supplied or reliably visible in the source print record.",
       "Context / flesh": "Not independently documented unless explicitly described elsewhere in the source record; no character is inferred beyond the supplied observations.",
       "Veil structures": "Not supplied or reliably visible in the source print record.",
-      "Spore print / macroscopic deposit": "A very faint tan-brown streak or partial trace is present, but the supplied photograph does not establish a definite controlled spore deposit.",
-      "Microscopy": "No microscope image, objective/magnification, mount/stain, or measured-spore record was supplied; no microscopic identification has been inferred in this atlas.",
-      "Ecology / substrate": "The print paper is visible; original field substrate and associated vegetation are not supplied.",
+      "Spore print / macroscopic deposit": "The historical photograph records a faint tan-brown partial trace. AN2-F8 SP V2.JPG shows sparse, unevenly distributed buff-colored flecks on glass over silver foil. Their composition is uncertain. Reflections and shallow focus limit color and texture assessment. A dense or radial print is unresolved.",
+      "Microscopy": "AN2-F8 SPM V2.JPG documents the slide and objectives. The operator reports a Motic BA310, Moticam 2300 and EF-N Plan 100× oil objective with calibration in µm. A through-objective image or calibration record is needed to verify scale. Measured spores n = 0. Length, width, Q, pigmentation, shape, ornamentation and wall thickness remain undetermined.",
+      "Ecology / substrate": "The historical image includes a paper background. The supplied slide photographs show glass over foil. Field substrate is undocumented here.",
       "Identification status": "Unresolved; no taxonomic identification is asserted beyond the documented evidence.",
-      "Evidence / provenance": "SOURCE IMAGES: Source spore-print-attempt photograph: AN2-F8SP.JPG"
+      "Evidence / provenance": "Historical print attempt and three accession-labeled laboratory views. Original filenames appear in the galleries."
     }
   },
   {
