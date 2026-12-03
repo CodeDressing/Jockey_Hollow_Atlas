@@ -1,0 +1,17 @@
+[data-atlas-switch] { display:inline-flex; flex:none; width:max-content; max-width:100%; gap:2px; padding:2px; align-items:center; border:1px solid #52645f; border-radius:8px; background:#101a19; vertical-align:middle; }
+[data-atlas-switch]:empty { display:none; }
+[data-atlas-switch] button { appearance:none; margin:0; min-width:0; width:auto; padding:5px 9px; min-height:30px; border:0; border-radius:5px; background:transparent; color:#c8d6d1; font:600 13px/1.35 system-ui,sans-serif; letter-spacing:normal; text-transform:none; cursor:pointer; }
+[data-atlas-switch] button[aria-pressed="true"] { color:#0d221b; background:#b5dccb; }
+[data-atlas-switch] button:focus-visible { outline:2px solid white; outline-offset:2px; }
+.entry-panel [data-atlas-switch] { margin:6px 0 12px; }
+.topbar [data-atlas-switch] { margin:4px 0; }
+.viewer-bar [data-atlas-switch] { align-self:center; }
+header:has([data-atlas-switch]), .viewer-bar:has([data-atlas-switch]) { flex-wrap:wrap; }
+[data-atlas-passage][data-english-source] { overflow-wrap:anywhere; }
+.summary-item p > [data-english-source]::before, .sourceLine p > [data-english-source]::before,
+.caption strong > [data-english-source]::before, .record-status p > [data-english-source]::before,
+#viewerCap > [data-english-source]::before { content:"Englisches Original · "; font:500 .78em/1.4 system-ui,sans-serif; color:#b6cabe; }
+@media (max-width:640px) {
+  [data-atlas-switch] button { min-height:36px; }
+  .entry-panel [data-atlas-switch] { margin:2px 0 5px; }
+}

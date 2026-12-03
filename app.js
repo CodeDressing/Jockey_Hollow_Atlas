@@ -246,6 +246,8 @@ function mergeMovies(){
 mergeMovies();
 
 const GLOSSARY=Object.freeze({
+  "spore print":{definition:"A deposit of spores left on a surface by a fruiting body."},
+  "spore print microscopy":{definition:"Microscopic examination of material from a spore print."},
   confluent:{definition:"Growing or merging together so adjacent structures become continuous or fused.",pronounce:"confluent"},
   basidioma:{definition:"A fruiting body produced by a basidiomycete fungus; plural: basidiomata.",pronounce:"basidioma"},
   basidiomata:{definition:"Plural of basidioma: fungal fruiting bodies produced by basidiomycetes.",pronounce:"basidiomata"},
@@ -344,14 +346,14 @@ function glossaryText(value, preserveText=false){
     return match;
   });
   out+=esc(raw.slice(last));
-  return out;
+  return '<span data-atlas-passage>'+out+'</span>';
 }
 
-function speakText(text,rate=.92){
+function speakText(text,rate=.92,lang="en-US"){
   if(!("speechSynthesis" in window))return false;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(String(text||""));
-  u.lang="en-US";u.rate=rate;u.pitch=1;
+  u.lang=lang;u.rate=rate;u.pitch=1;
   speechSynthesis.speak(u);
   return true;
 }
@@ -390,25 +392,30 @@ function positionGlossary(){
   pop.style.top=Math.max(top+gap,Math.min(below<=bottom?below:above,bottom))+"px";
 }
 
-function openGlossaryTerm(key,anchor){
+function openGlossaryTerm(key,anchor,focusControl=true){
   const item=GLOSSARY[String(key||"").toLowerCase()];
   if(!item)return;
   let pop=document.getElementById("glossaryPopover");
   if(!pop){pop=document.createElement("div");pop.id="glossaryPopover";pop.className="glossary-popover";document.body.appendChild(pop);}
   const term=String(key);
-  const pronunciation=item.pronunciation?'<span class="glossary-pronunciation">'+esc(item.pronunciation)+'</span>':'';
+  const locale=window.AtlasLanguage;
+  const german=locale?.language==='de' && locale.german(item.definition);
+  const headword=german && locale.terms[term] || term;
+  const definition=german || item.definition;
+  const pronunciation=!german && item.pronunciation?'<span class="glossary-pronunciation">'+esc(item.pronunciation)+'</span>':'';
+  pop.dataset.term=term;
   pop.setAttribute('role','dialog');
   pop.setAttribute('aria-labelledby','glossaryTermTitle');
   pop.setAttribute('aria-describedby','glossaryDefinition');
-  pop.innerHTML='<div class="glossary-kicker">MYCOLOGY GLOSSARY</div><strong id="glossaryTermTitle">'+esc(term)+'</strong>'+pronunciation+'<p id="glossaryDefinition">'+esc(item.definition)+'</p><div class="glossary-actions"><button type="button" data-glossary-pronounce>Pronounce</button><button type="button" data-glossary-read>Read definition</button><button type="button" data-glossary-close>Close</button></div>';
+  pop.innerHTML='<div class="glossary-kicker">MYCOLOGY GLOSSARY</div><strong id="glossaryTermTitle">'+esc(headword)+(german?' <small lang="en">('+esc(term.replaceAll('_',' '))+')</small>':'')+'</strong>'+pronunciation+'<p id="glossaryDefinition">'+esc(definition)+'</p><div class="glossary-actions"><button type="button" data-glossary-pronounce>Pronounce</button><button type="button" data-glossary-read>Read definition</button><button type="button" data-glossary-close>Close</button></div>';
   glossaryAnchor=anchor;
   pop.classList.add("open");
   positionGlossary();
   const pronounce=pop.querySelector("[data-glossary-pronounce]");
-  pronounce.onclick=()=>speakText(item.pronounce||term,.82);
-  pop.querySelector("[data-glossary-read]").onclick=()=>speakText(item.definition,.92);
+  pronounce.onclick=()=>speakText(german?headword:item.pronounce||term,.82,german?"de-DE":"en-US");
+  pop.querySelector("[data-glossary-read]").onclick=()=>speakText(definition,.92,german?"de-DE":"en-US");
   pop.querySelector("[data-glossary-close]").onclick=()=>closeGlossary();
-  pronounce.focus({preventScroll:true});
+  if(focusControl)pronounce.focus({preventScroll:true});
 }
 const $=id=>document.getElementById(id);
 const FULL_DATA_SET_CODES=new Set(['JN2-F3','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F25','AN2-F34','AN2-F38','AN2-F41','AN2-F36','AN2-F32','AN2-F17']);
@@ -469,7 +476,8 @@ function filtered(){
     (!filter||
       String(s.code||'').toLowerCase().includes(filter)||
       String(s.site||'').toLowerCase().includes(filter)||
-      Object.values(s.summary||{}).join(' ').toLowerCase().includes(filter))
+      Object.values(s.summary||{}).join(' ').toLowerCase().includes(filter)||
+      window.AtlasLanguage?.matches(s,filter))
   );
 }
 function fillFilters(){
@@ -660,7 +668,9 @@ $('main').onclick=e=>{
     if(!section)return;
     const clone=section.cloneNode(true);
     clone.querySelectorAll('.readback-btn,.glossary-actions').forEach(x=>x.remove());
-    speakText(Array.from(clone.childNodes,node=>node.textContent).join(' ').replace(/\s+/g,' ').trim());
+    const text=Array.from(clone.childNodes,node=>node.textContent).join(' ').replace(/\s+/g,' ').trim();
+    const english=clone.querySelector('[data-english-source]');
+    speakText(text,.92,document.documentElement.lang==='de'&&!english?'de-DE':'en-US');
   }
 };
 function syncSearch(v){
@@ -729,6 +739,19 @@ window.onkeydown=e=>{
   }
   if(viewer.classList.contains('open'))closeViewer();
 };
+// Keep a glossary dialog attached to its passage while the displayed words change.
+let glossarySelection=null;
+document.addEventListener('atlas-language-before',()=>{
+  if(!glossaryAnchor)return;
+  glossarySelection={anchor:glossaryAnchor,passage:glossaryAnchor.closest('[data-atlas-passage]'),key:$('glossaryPopover').dataset.term};
+});
+document.addEventListener('atlas-language-change',()=>{
+  if(!glossarySelection)return;
+  const {anchor,passage,key}=glossarySelection;
+  glossarySelection=null;
+  const next=anchor.isConnected?anchor:passage?.querySelector('[data-glossary="'+key+'"]')||passage;
+  if(next)openGlossaryTerm(key,next,false);
+});
 window.addEventListener('resize',positionGlossary);
 window.visualViewport?.addEventListener('resize',positionGlossary);
 window.visualViewport?.addEventListener('scroll',positionGlossary);
