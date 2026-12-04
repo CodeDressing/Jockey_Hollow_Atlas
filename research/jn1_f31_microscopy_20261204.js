@@ -38,6 +38,62 @@
       ...file
     };
   });
+  const fieldImages = [
+  {
+    "filename": "IMG_5933(2).jpg",
+    "original": "assets/jn1-f31/field/IMG_5933(2).jpg",
+    "thumb": "assets/jn1-f31/field/thumbs/img_5933.webp",
+    "sha256": "3c814f6847865fd8ac569ffa6e92158d173163f6a3868ec8db654034fc736996",
+    "caption": "Ventral view on labeled foil. Radial pale lamellae and basal debris are visible. Rutgers Research Team — Jockey Hollow Park.",
+    "category": "Rutgers field specimen documentation",
+    "preferThumbnail": true
+  },
+  {
+    "filename": "IMG_5934(2).jpg",
+    "original": "assets/jn1-f31/field/IMG_5934(2).jpg",
+    "thumb": "assets/jn1-f31/field/thumbs/img_5934.webp",
+    "sha256": "ade3d27a88c24aa8b22c76070608bb978484ea9c8afeb2b26935e0d09d829e25",
+    "caption": "Dorsal view. Brown cap with radial texture, an irregular margin and localized pale areas. Rutgers Research Team — Jockey Hollow Park.",
+    "category": "Rutgers field specimen documentation",
+    "preferThumbnail": true
+  },
+  {
+    "filename": "IMG_5935(2).jpg",
+    "original": "assets/jn1-f31/field/IMG_5935(2).jpg",
+    "thumb": "assets/jn1-f31/field/thumbs/img_5935.webp",
+    "sha256": "0f076131c804eaed66362e66e0d2ce8fcb2dbccbf25841ff7b729268705b20f0",
+    "caption": "Lateral view of the broad cap profile, pale lamellae and stipe above labeled foil. Rutgers Research Team — Jockey Hollow Park.",
+    "category": "Rutgers field specimen documentation",
+    "preferThumbnail": true
+  },
+  {
+    "filename": "IMG_5936(2).jpg",
+    "original": "assets/jn1-f31/field/IMG_5936(2).jpg",
+    "thumb": "assets/jn1-f31/field/thumbs/img_5936.webp",
+    "sha256": "cbcb82b1c6b7d0f81beb389311715184cd35c4b21c9a094434a0968205333d7a",
+    "caption": "Lateral view of the stipe, lamellae and debris adhering near the base. Rutgers Research Team — Jockey Hollow Park.",
+    "category": "Rutgers field specimen documentation",
+    "preferThumbnail": true
+  },
+  {
+    "filename": "IMG_5937(1).jpg",
+    "original": "assets/jn1-f31/field/IMG_5937(1).jpg",
+    "thumb": "assets/jn1-f31/field/thumbs/img_5937.webp",
+    "sha256": "0b65239b13f2f9d2a54e8353b29dc7ec03ff67c1e90e76f5a4898d5f16e7246e",
+    "caption": "Close view of the lamellae near the stipe. The attachment type remains uncertain. Rutgers Research Team — Jockey Hollow Park.",
+    "category": "Rutgers field specimen documentation",
+    "preferThumbnail": true
+  },
+  {
+    "filename": "IMG_5938(2).jpg",
+    "original": "assets/jn1-f31/field/IMG_5938(2).jpg",
+    "thumb": "assets/jn1-f31/field/thumbs/img_5938.webp",
+    "sha256": "a3e8bf4969b54d79ec877ce3f3b9e22ea8d8b599ee0afe0b454ad71d1d9e0d73",
+    "caption": "Close view of cream to pale ivory lamellae, with shorter lamellae interspersed. Rutgers Research Team — Jockey Hollow Park.",
+    "category": "Rutgers field specimen documentation",
+    "preferThumbnail": true
+  }
+];
   const source = "Rutgers_Mycology_Measurements_Master.xlsx, Rutgers Measurements, A85:G85. The sample ID is recorded as “JN1 F31”.";
   const provisional = [
     {suspected_spore: 1, length_um: 9.58, width_um: null, width_candidates_um: [2.76, 7.76], q: null},
@@ -46,9 +102,11 @@
   const [first, second] = provisional;
   const registry = window.SPECIMEN_ENRICHMENTS ||= {};
   registry["JN1-F31"] = {
-    status: "Partial data set. Historical fruit-body dimensions and three spore-print micrographs are available. Two suspected spores were measured provisionally. Identification remains unresolved.",
+    status: "Partial data set. Six Rutgers field specimen photographs, historical fruit-body dimensions and three spore-print micrographs are available. Two suspected spores were measured provisionally. Identification remains unresolved.",
     sourceLine: `${source} ${researcher} supplied the microscopy photographs and laboratory account for JHA-JN1-F31-001, December 4, 2026.`,
     summary: {
+      "Field examination": "Rutgers Research Team — Jockey Hollow Park, New Jersey. Six views show a collected specimen examined on foil. The collection date and original growth substrate remain unresolved.",
+      "Photographic morphology": "The broad, approximately flattened pileus appears brown to grayish brown, with radial texture, damage at the margin and pale exposed areas. Cream to ivory lamellae radiate toward the margin, with apparent lamellulae. Attachment is uncertain. The pale, approximately cylindrical stipe appears longitudinally fibrillose, with soil and organic debris at its base. Odor, taste, consistency, bruising and chemical reactions remain undocumented.",
       "Cap / Pileus": "The historical workbook records a cap diameter of 8.5 cm.",
       "Stem / Stipe": "The stipe was 6.4 cm high. Its diameter was 0.9 cm at the top, 0.9 cm at the middle and 0.5 cm at the base.",
       "Spore print / macroscopic deposit": "Ryan Schüren observed an abundant brownish-tan deposit on the collection foil.",
@@ -58,9 +116,9 @@
     completeness: [
       ["Measurement data", "Yes"], ["Master dossier present", "No"],
       ["Microscopy imagery", "Yes"], ["Spore-print imagery", "No"],
-      ["Wild / field imagery", "No"], ["Embedded/source imagery", "No"]
+      ["Wild / field imagery", "Yes — collected specimen"], ["Embedded/source imagery", "Yes"]
     ],
-    images,
+    images: [...fieldImages, ...images],
     microscopy: {
       title: "JN1-F31 spore-print microscopy",
       researcher,
