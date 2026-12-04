@@ -245,6 +245,21 @@ function mergeMovies(){
     });
   }
 }
+// Shared by the Atlas display and its offline scientific inventory.
+const CURATED_PARTIAL_DATA_SET_CODES=new Set(['JN1-F1']);
+const FULL_DATA_SET_CODES=new Set(['JN2-F3','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F25','AN2-F34','AN2-F38','AN2-F41','AN2-F36','AN2-F32','AN2-F17']);
+const SCIENTIFIC_HOLD_CODES=new Set(['AN2-F10','AN2-F12','AN2-F22']);
+function evidenceCategories(s){return new Set((s.images||[]).map(im=>im.category).filter(Boolean));}
+function fullDataSetState(s){
+  const code=String(s.code||'').toUpperCase();
+  if(FULL_DATA_SET_CODES.has(code))return 'FULL';
+  if(CURATED_PARTIAL_DATA_SET_CODES.has(code)&&s.microscopy?.summary?.length&&evidenceCategories(s).has('Spore print / preparation'))return 'PARTIAL';
+  const cats=evidenceCategories(s);
+  const count=(s.images||[]).length;
+  if((cats.size>=2&&count>=2)||(count>=3&&cats.size>=1))return 'PARTIAL';
+  return 'OTHER';
+}
+
 mergeMovies();
 
 const GLOSSARY=Object.freeze({
@@ -419,8 +434,6 @@ function openGlossaryTerm(key,anchor,focusControl=true){
   if(focusControl)pronounce.focus({preventScroll:true});
 }
 const $=id=>document.getElementById(id);
-const CURATED_PARTIAL_DATA_SET_CODES=new Set(['JN1-F1']);
-const FULL_DATA_SET_CODES=new Set(['JN2-F3','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F25','AN2-F34','AN2-F38','AN2-F41','AN2-F36','AN2-F32','AN2-F17']);
 const linkedAccession=decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase();
 let current=data.find(s=>String(s.code||'').toUpperCase()===linkedAccession)?.code||data[0]?.code||null,filter='',family='ALL',collection='ALL',imageType='ALL',workflow='ALL';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -431,17 +444,6 @@ const families=[...new Set(data.map(x=>x.family).filter(Boolean))];
 const collections=[...new Set(data.map(x=>x.collection).filter(Boolean))];
 
 // Data coverage is not an identification, voucher, or image-rights clearance.
-const SCIENTIFIC_HOLD_CODES=new Set(['AN2-F10','AN2-F12','AN2-F22']);
-function evidenceCategories(s){return new Set((s.images||[]).map(im=>im.category).filter(Boolean));}
-function fullDataSetState(s){
-  const code=String(s.code||'').toUpperCase();
-  if(FULL_DATA_SET_CODES.has(code))return 'FULL';
-  if(CURATED_PARTIAL_DATA_SET_CODES.has(code)&&s.microscopy?.summary?.length&&evidenceCategories(s).has('Spore print / preparation'))return 'PARTIAL';
-  const cats=evidenceCategories(s);
-  const count=(s.images||[]).length;
-  if((cats.size>=2&&count>=2)||(count>=3&&cats.size>=1))return 'PARTIAL';
-  return 'OTHER';
-}
 function evidenceCoverage(s){
   const groups=new Map();
   for(const im of s.images||[]){

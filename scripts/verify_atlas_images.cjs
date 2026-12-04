@@ -85,7 +85,9 @@ function gallery() {
     if (!images.has(file)) images.set(file, asset(ref));
   }
   const archived = records.reduce((count, record) => count + (record.archivedPhotos || []).length, 0);
-  return {images, records, archived, sourcePaths};
+  const coverageByCode = vm.runInContext(
+    'Object.fromEntries(data.map(s => [s.code, {badge: fullDataSetState(s), hold: SCIENTIFIC_HOLD_CODES.has(s.code)}]))', context);
+  return {images, records, archived, sourcePaths, coverageByCode};
 }
 
 async function decodeImage(bytes, file, expected) {

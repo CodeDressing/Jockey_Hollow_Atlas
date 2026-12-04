@@ -244,6 +244,17 @@
     }
   },
   "integration_baseline": {
+    "commit": "e06cf52fa0ff635eb9685a3d8289de2219f1f7f5",
+    "updated_accessions": [
+      "AN2-F8",
+      "BN5-F8(B)",
+      "JN1-F1",
+      "JN1-F9"
+    ],
+    "other_runtime_record_count": 474,
+    "other_runtime_records_json_sha256": "6eed34b715178bb56d94350bcda63d4b38fd4ea1dfc4599d78cb2ddc4d105957"
+  },
+  "december_consolidation_baseline": {
     "order": "JHA-CONSOLIDATION-003",
     "commit": "58d6981e9c5c577e1c27ca9474a75cbd925c0c50",
     "updated_accessions": [
