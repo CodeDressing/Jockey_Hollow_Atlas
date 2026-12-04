@@ -260,6 +260,27 @@ function fullDataSetState(s){
   return 'OTHER';
 }
 
+// The December laboratory records share one researcher credit.
+function applyResearcherInitials(records) {
+  const reference = records.find(record => record.code === 'JN1-F31')?.microscopy?.researcher;
+  if (!reference || reference === 'R.S.') return;
+  const surname = reference.split(/\s+/).at(-1);
+  const credited = new Set(['AN2-F8', 'JN1-F1', 'JN1-F8', 'JN1-F9', 'JN1-F19', 'JN1-F31']);
+  function normalizeFields(object) {
+    for (const [key, value] of Object.entries(object)) {
+      if (typeof value === 'string') {
+        for (const name of [reference, surname]) {
+          object[key] = object[key].replaceAll(name + '.', 'R.S.').replaceAll(name, 'R.S.');
+        }
+      } else if (value && typeof value === 'object') {
+        normalizeFields(value);
+      }
+    }
+  }
+  records.filter(record => credited.has(record.code)).forEach(normalizeFields);
+}
+applyResearcherInitials(data);
+
 mergeMovies();
 
 const GLOSSARY=Object.freeze({
