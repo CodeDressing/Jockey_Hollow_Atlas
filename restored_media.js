@@ -3,6 +3,16 @@
 // SECTION 01 — Public restoration register
 // These entries contain public image paths, display captions, and catalog keys.
 const atlasRestoredImages = {
+  "JN1-F8": {
+    "JN1-F8.JPG": {
+      "path": "assets/jn1-f8/specimen/jn1-f8.webp",
+      "caption": "JN1-F8 laboratory view of the brown cap, stipe and exposed pale cut surface beside the handwritten accession label."
+    },
+    "JN1-F8V2.JPG": {
+      "path": "assets/jn1-f8/specimen/jn1-f8v2.webp",
+      "caption": "JN1-F8 laboratory underside view. The pale tan surface has darker marks around the stipe. The foil label and cut material are visible."
+    }
+  },
   "AN2-F36": {
     "AN2-F36.JPG": {
       "path": "assets/an2-f36/specimen/AN2-F36.JPG",
