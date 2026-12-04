@@ -1,0 +1,151 @@
+{
+  "order_id": "JHA-JN1-F8-001",
+  "accession": "JN1-F8",
+  "specimen": "https://jockey-hollow-atlas.onrender.com/#JN1-F8",
+  "gallery_before": 1,
+  "gallery_after": 3,
+  "lab_archive_rows_promoted": 2,
+  "counts": {
+    "source_file_occurrences": 6,
+    "newly_ingested": 3,
+    "already_present": 2,
+    "exact_duplicate_occurrences_mapped": 1,
+    "held": 0,
+    "excluded": 0,
+    "unreadable": 0,
+    "unique_captures": 3,
+    "new_gallery_captures": 2,
+    "field_images": 0,
+    "microscope_images": 0,
+    "verified_measured_spores": 0
+  },
+  "measurement_evidence": "The three photographs contain no calibrated spore measurements. No source micrographs or measurement overlays have been verified.",
+  "gallery": [
+    {
+      "source_filename": "JN1-F8SP.JPG",
+      "source_sha256": "90295190d11e8e21555fabc1f24ae713de6d7afec1a77ab4ae022ac7e5f21583",
+      "source_bytes": 332729,
+      "source_dimensions": [
+        2048,
+        1536
+      ],
+      "source_collection": "Rutgers visual specimen atlas",
+      "photographer": null,
+      "evidence": "Macroscopic spore print",
+      "accession_basis": "Accession label in photograph and corresponding archive registration.",
+      "path": "assets/originals/JN1-F8SP.JPG",
+      "display_sha256": "90295190d11e8e21555fabc1f24ae713de6d7afec1a77ab4ae022ac7e5f21583",
+      "display_bytes": 332729,
+      "display_dimensions": [
+        2048,
+        1536
+      ],
+      "original_storage": "assets/originals/JN1-F8SP.JPG",
+      "display_operation": "Inherited embedded JPEG",
+      "crop_box": null,
+      "release": "Existing public gallery photograph."
+    },
+    {
+      "source_filename": "JN1-F8.JPG",
+      "source_sha256": "a48d5ba2924b058a0e7b11c7ecd68ead8546cd9b8c9eaed043cf3bc496628b9d",
+      "source_bytes": 698966,
+      "source_dimensions": [
+        2048,
+        1536
+      ],
+      "source_collection": "JN1 laboratory archive",
+      "photographer": null,
+      "evidence": "Laboratory specimen",
+      "accession_basis": "Accession label in photograph and corresponding archive registration.",
+      "path": "assets/jn1-f8/specimen/jn1-f8.webp",
+      "display_sha256": "e4211495171476b453c8dc7bbb0a76566ed7ff30ce4afe53435601462e147288",
+      "display_bytes": 321414,
+      "display_dimensions": [
+        1780,
+        1110
+      ],
+      "original_storage": "Verified laboratory archive JPEG",
+      "display_operation": "Crop at native resolution to the labeled specimen and cut material. Encode WebP at quality 91, method 6, without ancillary metadata.",
+      "crop_box": [
+        160,
+        186,
+        1940,
+        1296
+      ],
+      "release": "Owner cleared this laboratory view for public release on December 3, 2026."
+    },
+    {
+      "source_filename": "JN1-F8V2.JPG",
+      "source_sha256": "bebc33e7dbb298df64f15e954a3335a7f50d00c22337502d5d4b6ee13c56bc46",
+      "source_bytes": 688652,
+      "source_dimensions": [
+        2048,
+        1536
+      ],
+      "source_collection": "JN1 laboratory archive",
+      "photographer": null,
+      "evidence": "Laboratory specimen",
+      "accession_basis": "Accession label in photograph and corresponding archive registration.",
+      "path": "assets/jn1-f8/specimen/jn1-f8v2.webp",
+      "display_sha256": "3082a4dc1695733174c4d58807ea4efd95c62cf10d1793baeb600284d430200c",
+      "display_bytes": 366262,
+      "display_dimensions": [
+        2002,
+        1115
+      ],
+      "original_storage": "Verified laboratory archive JPEG",
+      "display_operation": "Crop at native resolution to the labeled specimen and cut material. Encode WebP at quality 91, method 6, without ancillary metadata.",
+      "crop_box": [
+        46,
+        165,
+        2048,
+        1280
+      ],
+      "release": "Owner cleared this laboratory view for public release on December 3, 2026."
+    }
+  ],
+  "supporting_occurrences": [
+    {
+      "id": "SP-THUMB",
+      "source": "JN1-F8SP.jpg",
+      "role": "Existing resized gallery thumbnail",
+      "sha256": "3a29f7e2039d2b66e9ab0dfcf9ebddda8992d02cee463162791f245223f0f87e",
+      "bytes": 108722,
+      "dimensions": [
+        1000,
+        750
+      ],
+      "related_gallery_source": "JN1-F8SP.JPG",
+      "gallery_or_thumbnail": "assets/thumbs/JN1-F8SP.jpg",
+      "disposition": "already_present"
+    },
+    {
+      "id": "MASTER-SP",
+      "source": "image327.jpg",
+      "role": "Embedded source occurrence",
+      "sha256": "90295190d11e8e21555fabc1f24ae713de6d7afec1a77ab4ae022ac7e5f21583",
+      "bytes": 332729,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "related_gallery_source": "JN1-F8SP.JPG",
+      "gallery_or_thumbnail": "assets/originals/JN1-F8SP.JPG",
+      "disposition": "exact_duplicate_mapped"
+    },
+    {
+      "id": "REF-PDF-SP",
+      "source": "ref-1568.jpeg",
+      "role": "Secondary document rendition of the SP capture",
+      "sha256": "6a18531b1b7d8fd1ca3915ce8304015c477b225954151e5ac142ebb217e8644b",
+      "bytes": 332700,
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "related_gallery_source": "JN1-F8SP.JPG",
+      "gallery_or_thumbnail": "assets/originals/JN1-F8SP.JPG",
+      "disposition": "newly_ingested"
+    }
+  ]
+}
