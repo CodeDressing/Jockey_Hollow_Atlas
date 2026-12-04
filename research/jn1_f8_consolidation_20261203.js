@@ -2,23 +2,43 @@
 (() => {
   const record = window.ATLAS_DATA.find(item => item.code === "JN1-F8");
   const microscopy = "Seven spore-print microscopy exports document four fields. Three fields include both clean and measured views. Ryan Schuren reported abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature.";
-  record.status = "Laboratory views, macroscopic spore print and spore-print microscopy documented. Identification unresolved.";
-  record.sourceLine += " Ryan Schuren recorded the spore descriptions in his Atlas and laboratory notes and supplied seven accession-labelled microscopy images. See the JN1-F8 sections of the 422-record active master and the Fungal Specimen Identification Atlas (reference PDF, pp. 521–522).";
+  record.status = "Field, collected-specimen, laboratory, spore-print and microscopy evidence documented. Species identification remains unresolved.";
+  record.sourceLine += " Ryan Schuren recorded the spore descriptions in his Atlas and laboratory notes and supplied seven accession-labelled microscopy images. He supplied and assigned seven collection JPEGs from the IMG_5753–IMG_5760 sequence to this accession. See the JN1-F8 sections of the 422-record active master and the Fungal Specimen Identification Atlas (reference PDF, pp. 521–522).";
+  record.summary["Context / flesh"] = record.formalMorphology["Context / flesh"];
   record.summary.Spores = "Ryan Schuren describes abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature. The four photographed fields and three annotated views are available below.";
   record.summary.Color = "Schuren’s historical Atlas record describes a broad salmon-pink to pinkish-brown print with a dense, fine radial pattern. On December 3, 2026, he described an auburn-brown, cap-shaped deposit. Whether these observations refer to the same preparation is unresolved.";
   record.formalMorphology["Spore print / macroscopic deposit"] = record.summary.Color;
-  record.formalMorphology["Macroscopic color"] = record.summary.Color;
-  record.summary.Size = "The project measurements workbook has no fruit-body measurements recorded under JN1-F8. In the Motic overlays, 21 interpretable longitudinal spans measure 8.63–12.19 µm and 56 transverse spans measure 2.39–4.36 µm. These counts refer to annotations. The 100× objective calibration is researcher-reported.";
-  record.formalMorphology.Dimensions = record.summary.Size;
   record.summary["Microscopy record"] = microscopy;
   record.summary["Microscopy setup (reported)"] = "Motic BA310, Moticam 2300 and Motic EF-N Plan 100× oil-immersion objective. Schuren reports calibration at the 100× objective. The measured exports display readings in µm. A calibration reference and pixel scale are unavailable.";
-  record.summary["Source completeness note"] = "Ten gallery images are available: one macroscopic spore print, two laboratory specimen views and seven microscopy exports. Eight field frames are under archive review. See the overlay ledger below for individual measurements.";
   record.formalMorphology.Microscopy = microscopy;
   record.formalMorphology["Evidence / provenance"] = record.sourceLine;
+  Object.assign(record.summary, {
+    "Growth / description": "A cap and stipe are visible together beside decaying wood in four woodland views. Three collected-specimen views show the pore surface, stipe and base over accession-labelled foil. Two laboratory photographs also show cut material.",
+    "Cap / Pileus": "The broad, low-convex cap appears muted rose-brown to brown. Its outline is uneven, with a raised portion on one side and localized damage along the margin. Darker patches are visible in the laboratory cap views.",
+    "Hymenophore": "The underside has closely spaced, small pores. The pale tan to pinkish-brown pore surface has irregular darker marks. Their cause is unresolved.",
+    "Stem / Stipe": "The stipe appears purplish brown with longitudinal markings. A paler area and adhering debris are visible near the base. A cut surface is visible in the laboratory views.",
+    "Veil": "Spiderweb strands cross the field photographs. Veil characters remain unresolved.",
+    "Base / Substrate": "In situ, the fruit body stands beside decaying wood among leaf litter and woody debris. Material adheres to the collected base. Its precise attachment and host are unresolved.",
+    "Capture / collection date": "Camera and JPEG timestamps span August 18, 2026, 12:32:29–12:33:59, with no verified time zone. The collection date has not been independently recovered.",
+    "Size": "Fruit-body dimensions have not been recovered. No physical scale is visible in the collection photographs. The microscope overlays contain 21 longitudinal spans of 8.63–12.19 µm and 56 transverse spans of 2.39–4.36 µm. These are separate annotation groups. Independent spore count and paired length-to-width ratios remain unresolved.",
+    "Source completeness note": "The seven collection views match seven archived camera captures. The gallery also includes the historical print, two laboratory views and seven microscopy exports. Individual collection photographers are unrecorded. The microscopy ledger preserves 98 callouts, including 97 numeric readings."
+  });
+  Object.assign(record.formalMorphology, {
+    "Habit / basidiome form": record.summary["Growth / description"],
+    "Dimensions": record.summary["Size"],
+    "Pileus — form / profile": record.summary["Cap / Pileus"],
+    "Pileus — surface / ornamentation": record.summary["Cap / Pileus"],
+    "Hymenophore": record.summary["Hymenophore"],
+    "Stipe": record.summary["Stem / Stipe"],
+    "Veil structures": record.summary["Veil"],
+    "Ecology / substrate": record.summary["Base / Substrate"],
+    "Macroscopic color": "Rose-brown to brown cap, pale tan to pinkish-brown pores and purplish-brown stipe.",
+    "Pileus — margin": "Uneven edge visible in the field and specimen views."
+  });
   record.completeness = record.completeness.map(([field, value]) => {
     if (field === "Microscopy imagery") return [field, "Yes"];
-    if (field === "Measurements") return [field, "Source overlay readings"];
-    if (field === "Wild / field imagery") return [field, "Archive photographs under review"];
+    if (field === "Measurements") return [field, "97 numeric microscopy callouts. Fruit-body dimensions not recovered."];
+    if (field === "Wild / field imagery") return [field, "Yes"];
     return [field, value];
   });
   const sourceImages = [
@@ -79,6 +99,19 @@
     "preferThumbnail": true
   }
 ];
+  const collectionViews = [
+    ["IMG_5753.jpg", "Wild / field context", "Wider field view showing the cap, margin, and partially visible stipe beside decaying wood, with leaf litter and environmental spiderweb strands."],
+    ["IMG_5754.jpg", "Wild / field context", "Oblique field view of the cap and margin beside decaying wood, with surrounding leaf litter, twigs, and environmental spiderweb strands."],
+    ["IMG_5755.jpg", "Wild / field context", "Low-angle field view of the poroid underside, cap margin, and stipe; environmental spiderweb strands cross the foreground."],
+    ["IMG_5756.jpg", "Wild / field context", "Higher oblique field view of the cap surface and outline beside decaying wood; surrounding woody debris and leaf litter remain visible."],
+    ["IMG_5757.jpg", "Source macro / specimen", "Alternate collected-specimen view over labeled foil, showing the poroid underside and stipe; the handwritten JN1 / F8 label is legible."],
+    ["IMG_5758.jpg", "Source macro / specimen", "Collected specimen held over labeled foil, showing the poroid underside, stipe, and material adhering near its base; JN1 / F8 is legible."],
+    ["IMG_5760.jpg", "Source macro / specimen", "Close view of the collected specimen’s poroid underside and upper stipe, held over foil with the handwritten JN1 / F8 label visible."]
+  ];
+  for (const [filename, category, view] of collectionViews) {
+    const original = "assets/jn1-f8/collection/" + filename;
+    record.images.push({filename, category, original, thumb: original, caption: view + " Supplied by Ryan Schuren. Photographer unrecorded."});
+  }
   record.images.push(...sourceImages);
   record.microscopy = {
   "title": "JN1-F8 spore-print microscopy",

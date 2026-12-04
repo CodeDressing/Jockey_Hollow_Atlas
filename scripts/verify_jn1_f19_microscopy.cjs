@@ -9,6 +9,9 @@ const root = path.resolve(__dirname, '..');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = name => fs.readFileSync(path.join(root, name));
 const manifest = JSON.parse(read('research/jn1-f19/microscopy-intake.json'));
+const dossierPath = 'research/jn1-f19/specimen-dossier.json';
+const dossier = JSON.parse(read(dossierPath));
+const preparation = dossier.sources.preparation;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-12, `${a} != ${b}`);
 
 async function main() {
@@ -17,20 +20,30 @@ async function main() {
   assert.equal(matches.length, 1, 'one canonical accession');
   assert.equal(sourcePaths.filter(file => file === manifest.gallery).length, 1);
   const specimen = matches[0];
-  const unrelated = records.filter(record => record.code !== manifest.accession);
-  assert.equal(unrelated.length, manifest.baseline.other_runtime_record_count);
-  assert.equal(hash(JSON.stringify(unrelated)), manifest.baseline.other_runtime_records_json_sha256,
-    'all 477 unrelated runtime records must remain byte-equivalent after JSON serialization');
+  const baseline = dossier.integration_baseline ?? dossier.execution_baseline;
+  const editedAccessions = new Set(baseline.updated_accessions ?? [manifest.accession]);
+  const unrelated = records.filter(record => !editedAccessions.has(record.code));
+  assert.equal(unrelated.length, baseline.other_runtime_record_count);
+  assert.equal(hash(JSON.stringify(unrelated)), baseline.other_runtime_records_json_sha256,
+    'unrelated runtime records must remain byte-equivalent after JSON serialization');
   assert.deepEqual(JSON.parse(JSON.stringify(specimen.measurements[0].fields)), {
     cap_diameter_cm:'12.1', stem_top_diameter_cm:'2', stem_middle_diameter_cm:'2',
     stem_base_diameter_cm:'1.4', stem_height_cm:'11.5'
   });
   assert.equal(specimen.measurements.length, 1, 'preserve macro record; microscopy uses its separate structured field');
-  assert.ok(specimen.archivedPhotos.some(photo => photo.filename === 'JN1-19SP.JPG'));
+  const hosted = specimen.images.filter(photo => photo.filename === 'JN1-19SP.JPG');
+  assert.equal(hosted.length, 1);
+  assert.equal(hosted[0].original, preparation.path);
+  assert.equal(hosted[0].thumb, preparation.derivative.path);
+  assert.equal(hosted[0].driveSource, preparation.source_relpath);
+  assert.equal(hosted[0].category, 'Spore print / preparation');
+  assert.ok(!(specimen.archivedPhotos || []).some(photo => photo.filename === hosted[0].filename));
+  assert.equal(specimen.images.length, 17);
+  for (const field of dossier.fields) assert.equal(specimen.summary[field.label], field.value);
   assert.equal(specimen.images.filter(photo => photo.category === 'Microscopy').length, 16);
   assert.equal(new Set(manifest.images.map(image => image.sha256)).size, 16);
   const sharp = require('sharp');
-  for (const image of manifest.images) {
+  for (const image of [...manifest.images, preparation]) {
     for (const item of [image, image.derivative]) {
       const bytes = read(item.path);
       assert.equal(bytes.length, item.size_bytes, item.path);
@@ -38,6 +51,7 @@ async function main() {
       const meta = await sharp(bytes).metadata();
       assert.equal(meta.width, item.width); assert.equal(meta.height, item.height);
     }
+    if (image === preparation) continue;
     assert.equal(image.filename, `JN1-F19 SPM (${image.sequence}).png`);
     assert.equal(path.basename(image.path), image.filename);
   }
@@ -92,13 +106,13 @@ async function main() {
   const urlIndex = process.argv.indexOf('--url');
   if (urlIndex >= 0) {
     const base = new URL(process.argv[urlIndex + 1]);
-    const imageFiles = new Set(manifest.images.flatMap(image => [image.path, image.derivative.path]));
+    const imageFiles = new Set([...manifest.images, preparation].flatMap(image => [image.path, image.derivative.path]));
     const delivery = [];
     const files = ['index.html','app.js','styles.css','data.js','measurements_data.js','supplemental_media.js',
-      manifest.gallery,'research/jn1-f19/microscopy-intake.json',
+      manifest.gallery,'research/jn1-f19/microscopy-intake.json',dossierPath,
       'research/observations/JN1-F19_microscopy_addendum_20261203.md',
       'research/observations/JN1-F19_spore_print_microscopy_20261202.md',
-      ...manifest.images.flatMap(image => [image.path, image.derivative.path])];
+      ...imageFiles];
     for (const file of files) {
       const response = await fetch(new URL(file, base), {headers:{Accept:'*/*'}, signal:AbortSignal.timeout(30000)});
       assert.equal(response.status, 200, file);
@@ -123,6 +137,6 @@ async function main() {
     console.log('PASS live delivery:', files.length, 'files;', delivery.filter(file=>file.exact_bytes).length,
       'byte-exact;', delivery.filter(file=>file.pixel_equivalent).length, 'pixel-equivalent CDN display derivatives at', base.origin);
   }
-  console.log('PASS JN1-F19: 1 accession, 16 originals + 16 previews, 185 overlays, 2 paired spores; all 477 unrelated records unchanged.');
+  console.log('PASS JN1-F19: 1 accession, 17 originals + 17 previews, 185 overlays, 2 paired spores; unrelated records unchanged.');
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

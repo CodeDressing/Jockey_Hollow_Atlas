@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'research/jn1-f19/microscopy-intake.json'
+DOSSIER = ROOT / 'research/jn1-f19/specimen-dossier.json'
 MODULE = ROOT / 'research/jn1_f19_microscopy_gallery_20261203.js'
 
 
@@ -92,7 +93,7 @@ def verify_sources(manifest):
             assert not item['included_in_paired_statistics']
 
 
-def generate(manifest):
+def generate(manifest, dossier):
     pairs, stats = calculate(manifest)
     def span(values):
         return f'{values[0]:.2f}–{values[1]:.2f}'
@@ -110,7 +111,10 @@ def generate(manifest):
         'title': 'Spore Print Microscopy (SPM)', 'equipment': manifest['equipment'],
         'summary': summary, 'measurement_note': manifest['measurement_note'],
         'stats': stats, 'measurements': manifest['measurements'], 'paired_spores': pairs,
-        'provenance': manifest['provenance'], 'review_notes': manifest['review_notes']
+        'provenance': [*manifest['provenance'], {
+            'label': 'Specimen observations, workbook cells and preparation photograph (JSON)',
+            'url': DOSSIER.relative_to(ROOT).as_posix()
+        }], 'review_notes': manifest['review_notes']
     }
     images = [{
         'category': 'Microscopy', 'filename': item['filename'], 'caption': item['caption'],
@@ -118,14 +122,12 @@ def generate(manifest):
         'preferThumbnail': True, 'source_relpath': item['path']
     } for item in manifest['images']]
     enrichment = {
-        'status': 'Archive accession with spore-print microscopy evidence; master dossier not yet present. Identification remains unresolved.',
-        'sourceLine': manifest['prior_record_context']['sourceLine'] + ' The 16 JN1-F19 microscopy originals were supplied under order JHA-JN1-F19-001; source linkage is by explicit accession and original filename.',
-        'summary': {'Spore-print microscopy': '16 original images; two confirmed length–width pairs. See the microscopy record for the complete overlay ledger, conditional calibration and uncertainties.'},
-        'images': images, 'microscopy': microscopy,
-        'completeness': [['Spore-print microscopy images', '16 originals'], ['Calibration independently verified', 'No — user-reported 100×'], ['Species identification', 'Unresolved']]
+        'status': dossier['status'], 'sourceLine': dossier['sourceLine'],
+        'summary': {field['label']: field['value'] for field in dossier['fields']},
+        'images': images, 'microscopy': microscopy, 'completeness': dossier['completeness']
     }
     serialized = json.dumps(enrichment, ensure_ascii=False, indent=2)
-    return ('// Generated from research/jn1-f19/microscopy-intake.json.\n'
+    return ('// Generated from the JN1-F19 microscopy intake and specimen dossier.\n'
             '// Rebuild/check: python3 scripts/build_jn1_f19_microscopy.py [--check]\n'
             '// Original overlays are evidence; calibration remains user-reported.\n'
             '(function () {\n  window.SPECIMEN_ENRICHMENTS = window.SPECIMEN_ENRICHMENTS || {};\n'
@@ -144,7 +146,11 @@ def main():
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text())
     verify_sources(manifest)
-    generated = generate(manifest)
+    dossier = json.loads(DOSSIER.read_text())
+    assert dossier['accession'] == manifest['accession']
+    for field in dossier['fields']:
+        assert field['sources'] and all(source in dossier['sources'] for source in field['sources'])
+    generated = generate(manifest, dossier)
     if args.check:
         assert MODULE.read_text() == generated, 'Generated microscopy module is stale'
     else:

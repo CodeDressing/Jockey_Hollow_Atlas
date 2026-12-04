@@ -1,14 +1,25 @@
-// Generated from research/jn1-f19/microscopy-intake.json.
+// Generated from the JN1-F19 microscopy intake and specimen dossier.
 // Rebuild/check: python3 scripts/build_jn1_f19_microscopy.py [--check]
 // Original overlays are evidence; calibration remains user-reported.
 (function () {
   window.SPECIMEN_ENRICHMENTS = window.SPECIMEN_ENRICHMENTS || {};
   const prior = window.SPECIMEN_ENRICHMENTS["JN1-F19"] || {};
   const evidence = {
-  "status": "Archive accession with spore-print microscopy evidence; master dossier not yet present. Identification remains unresolved.",
-  "sourceLine": "Explicit specimen accession recovered from the Google Drive filename/path. This record is kept separate rather than merged by visual similarity. The 16 JN1-F19 microscopy originals were supplied under order JHA-JN1-F19-001; source linkage is by explicit accession and original filename.",
+  "status": "Partial data set with laboratory observations, five specimen dimensions, a preparation photograph and spore-print microscopy. Identification remains unresolved.",
+  "sourceLine": "Ryan Schuren’s December 2 laboratory account, workbook row 84, the accession-labelled preparation photograph and the December 3 microscopy ledger. The sources are linked in the microscopy section.",
   "summary": {
-    "Spore-print microscopy": "16 original images; two confirmed length–width pairs. See the microscopy record for the complete overlay ledger, conditional calibration and uncertainties."
+    "Record type": "Accession documented by the preparation photograph, measurement workbook and microscopy ledger.",
+    "Provenance": "Rutgers / JN1 lab additions. Ryan Schuren supplied the microscopy images and laboratory observations.",
+    "Assignment rule": "The preparation archive row and foil label identify JN1-F19. The sixteen PNG filenames and submission identify the same accession.",
+    "Pileus and hymenophore fragments": "Ryan Schuren reported brown tissue with a slight gray tint adhering to foil, with fine plant matter and fragments he interpreted as pileus or hymenophore. The exact tissue origin remains uncertain.",
+    "Spore-print deposition": "On December 2, Schuren described sparse deposits at former fruiting-body positions. Tissue and plant fragments made it difficult to isolate spores.",
+    "Spore-print colour": "Schuren later described the spore material as lighter brown than the adjacent darker brown tissue. His initial assessment left the print colour open.",
+    "Spore shape and arrangement": "Schuren described predominantly ellipsoid spores, some slightly irregular, occurring singly and in clusters.",
+    "Internal bodies": "Schuren reported visible internal bodies, sometimes two per spore. Their biological identity remains unresolved.",
+    "Preparation method": "Schuren discussed a revised water mount with a coverslip and oil on the upper surface. The completed mount medium and capture date for each PNG remain unconfirmed.",
+    "Macroscopic measurement source": "Rutgers_Mycology_Measurements_Master.xlsx, Rutgers Measurements, row 84. Cells B84–F84 give five measurements in centimetres. The notes cell G84 is empty.",
+    "Spore-print microscopy": "The 16 original PNGs include nine annotated and seven unannotated exports. The microscopy section gives the later image review, 185 overlay entries and two confirmed length–width pairs.",
+    "Field characters": "Fresh cap colour, texture and shape, detailed hymenophore characters, stipe surface, veil, substrate, habitat, growth habit and collection date remain unverified for this accession."
   },
   "images": [
     {
@@ -3987,6 +3998,10 @@
       {
         "label": "Original microscopy files in the existing repository",
         "url": "https://github.com/CodeDressing/Jockey_Hollow_Atlas/tree/main/assets/jn1-f19/microscopy"
+      },
+      {
+        "label": "Specimen observations, workbook cells and preparation photograph (JSON)",
+        "url": "research/jn1-f19/specimen-dossier.json"
       }
     ],
     "review_notes": [
@@ -4004,12 +4019,28 @@
   },
   "completeness": [
     [
+      "Master dossier present",
+      "Partial — source-backed specimen record"
+    ],
+    [
+      "Spore-print imagery",
+      "Yes"
+    ],
+    [
       "Spore-print microscopy images",
       "16 originals"
     ],
     [
+      "Laboratory observations",
+      "Ryan Schuren, December 2"
+    ],
+    [
+      "Fresh field characters",
+      "Unresolved"
+    ],
+    [
       "Calibration independently verified",
-      "No — user-reported 100×"
+      "No — researcher-reported 100×"
     ],
     [
       "Species identification",

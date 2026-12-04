@@ -419,6 +419,7 @@ function openGlossaryTerm(key,anchor,focusControl=true){
   if(focusControl)pronounce.focus({preventScroll:true});
 }
 const $=id=>document.getElementById(id);
+const CURATED_PARTIAL_DATA_SET_CODES=new Set(['JN1-F1']);
 const FULL_DATA_SET_CODES=new Set(['JN2-F3','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F25','AN2-F34','AN2-F38','AN2-F41','AN2-F36','AN2-F32','AN2-F17']);
 const linkedAccession=decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase();
 let current=data.find(s=>String(s.code||'').toUpperCase()===linkedAccession)?.code||data[0]?.code||null,filter='',family='ALL',collection='ALL',imageType='ALL',workflow='ALL';
@@ -433,7 +434,9 @@ const collections=[...new Set(data.map(x=>x.collection).filter(Boolean))];
 const SCIENTIFIC_HOLD_CODES=new Set(['AN2-F10','AN2-F12','AN2-F22']);
 function evidenceCategories(s){return new Set((s.images||[]).map(im=>im.category).filter(Boolean));}
 function fullDataSetState(s){
-  if(FULL_DATA_SET_CODES.has(String(s.code||'').toUpperCase()))return 'FULL';
+  const code=String(s.code||'').toUpperCase();
+  if(FULL_DATA_SET_CODES.has(code))return 'FULL';
+  if(CURATED_PARTIAL_DATA_SET_CODES.has(code)&&s.microscopy?.summary?.length&&evidenceCategories(s).has('Spore print / preparation'))return 'PARTIAL';
   const cats=evidenceCategories(s);
   const count=(s.images||[]).length;
   if((cats.size>=2&&count>=2)||(count>=3&&cats.size>=1))return 'PARTIAL';
@@ -448,8 +451,16 @@ function evidenceCoverage(s){
   const has=(c)=>groups.has(c);
   const documented=[has('Wild / field context'),has('Source macro / specimen'),has('Spore print / preparation'),has('Microscopy')].filter(Boolean).length;
   const measurements=(s.measurements||[]).length;
+  const macroDimensions=['cap_diameter_cm','stem_top_diameter_cm','stem_middle_diameter_cm','stem_base_diameter_cm','stem_height_cm'];
+  const macroRecords=(s.measurements||[]).filter(row=>
+    macroDimensions.some(key=>row.fields?.[key]!=null && String(row.fields[key]).trim()!=='')
+  ).length;
+  const callouts=s.microscopy?.measurements||[];
+  const numericCallouts=callouts.filter(({displayed_value:value})=>
+    (typeof value==='number'||(typeof value==='string'&&value.trim()!==''))&&Number.isFinite(Number(value))
+  ).length;
   const extensive=documented>=3&&((s.images||[]).length>=6);
-  return {groups,documented,measurements,extensive,photoCount:(s.images||[]).length};
+  return {groups,documented,measurements,macroRecords,numericCallouts,hasCallouts:callouts.length>0,extensive,photoCount:(s.images||[]).length};
 }
 function evidenceStateLabel(s){
   if(fullDataSetState(s)==='FULL')return 'Curated full data set — identification not implied';
@@ -470,11 +481,14 @@ function fullDataSets(){
     });
 }
 function filtered(){
+  const accession=filter.trim().match(/^([a-z]+[0-9]+)[ -]?(f[0-9]+(?:\([a-z]\))?)$/);
+  const exact=accession&&data.some(s=>String(s.code||'').toLowerCase()===accession.slice(1).join('-'))
+    ?accession.slice(1).join('-'):'';
   return data.filter(s=>
     (family==='ALL'||s.family===family)&&
     (collection==='ALL'||s.collection===collection)&&
     (workflow==='ALL'||fullDataSetState(s)===workflow)&&
-    (!filter||
+    (exact?String(s.code||'').toLowerCase()===exact:!filter||
       String(s.code||'').toLowerCase().includes(filter)||
       String(s.site||'').toLowerCase().includes(filter)||
       Object.values(s.summary||{}).join(' ').toLowerCase().includes(filter)||
@@ -585,7 +599,7 @@ function renderMeasurements(s){
 function renderMicroscopy(s){
   const record=s.microscopy;
   if(!record || typeof record!=='object')return '';
-  const equipment=record.equipment||{};
+  const equipment=record.equipment;
   const measurements=Array.isArray(record.measurements)?record.measurements:[];
   const pairs=Array.isArray(record.paired_spores)?record.paired_spores:[];
   const byId=new Map(measurements.map(m=>[m.id,m]));
@@ -606,15 +620,15 @@ function renderMicroscopy(s){
     return measured?.displayed_value!==null&&measured?.displayed_value!==undefined
       ?String(measured.displayed_value):valueText(value,'Not available');
   };
-  const equipmentRows=[
+  const equipmentRows=equipment?[
     ['Microscope',equipment.microscope],['Camera',equipment.camera],
     ['Objective',equipment.objective],
     ['Objective magnification',equipment.magnification_objective_x===null||equipment.magnification_objective_x===undefined?null:`${equipment.magnification_objective_x}×`],
     ['Camera / display magnification',equipment.display_magnification],
     ['Calibration',equipment.calibration_status],['Preparation',equipment.preparation],
     ['Mount medium',equipment.mount_medium]
-  ];
-  const setup=`<article class="card microscopy-setup"><h3>Microscopy configuration</h3><dl>${equipmentRows.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${text(value===null||value===undefined||value===''?'Not recorded':value)}</dd></div>`).join('')}</dl></article>`;
+  ]:[];
+  const setup=equipment?`<article class="card microscopy-setup"><h3>Microscopy configuration</h3><dl>${equipmentRows.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${text(value===null||value===undefined||value===''?'Not recorded':value)}</dd></div>`).join('')}</dl></article>` : '';
   const summary=Array.isArray(record.summary)?record.summary:[];
   const summaryHtml=summary.length?`<div class="summary-grid microscopy-summary">${summary.map(item=>`<article class="summary-item readable-section"><div class="section-read-head"><h4>${esc(item.label||'Observation')}</h4>${sectionReadButton('Read section')}</div><p>${text(item.value)}</p></article>`).join('')}</div>`:'';
   const measurementNote=record.measurement_note?`<p class="microscopy-measurement-note">${text(record.measurement_note)}</p>`:'';
@@ -623,7 +637,7 @@ function renderMicroscopy(s){
     const widthSource=byId.get(pair.width_measurement_id);
     const q=typeof pair.q==='number'&&Number.isFinite(pair.q)?pair.q.toFixed(4):'Not available';
     return `<tr><th scope="row"><code>${esc(pair.spore_id||'Unassigned')}</code></th><td>${sourceLink(lengthSource?.source_url,dimension(pair.length_measurement_id,pair.length_um))}</td><td>${sourceLink(widthSource?.source_url,dimension(pair.width_measurement_id,pair.width_um))}</td><td>${esc(q)}</td><td>${pair.note?text(pair.note):'—'}</td></tr>`;
-  }).join('')}</tbody></table></div></article>`:`<p class="microscopy-no-pairs">No accepted length–width pairs are available for Q calculation.</p>`;
+  }).join('')}</tbody></table></div></article>`:measurements.length?`<p class="microscopy-no-pairs">No accepted length–width pairs are available for Q calculation.</p>`:'';
   const groups=new Map();
   for(const measurement of measurements){
     const sequence=measurement.image_sequence??'unassigned';
@@ -680,8 +694,13 @@ function renderSpec(){
     ['Specimen / laboratory photographs',coverage.groups.get('Source macro / specimen')||0],
     ['Spore Print (SP) photographs',coverage.groups.get('Spore print / preparation')||0],
     ['Microscopy photographs',coverage.groups.get('Microscopy')||0],
-    ['Linked measurement records',coverage.measurements]
+    [coverage.hasCallouts?'Fruit-body dimension records':'Linked measurement records',coverage.hasCallouts?coverage.macroRecords:coverage.measurements]
   ];
+  if(coverage.hasCallouts){
+    coverageRows.push(['Numeric microscopy callouts',coverage.numericCallouts]);
+  }else if(s.microscopy?.summary?.length){
+    coverageRows.push(['Microscopy observations',s.microscopy.summary.length]);
+  }
   const coverageHtml=coverageRows.map(([name,count])=>`<div><span>${esc(name)}</span><strong>${count}</strong></div>`).join('');
   const evidenceBanner=`<div class="evidence-state-note"><strong>${esc(evidenceStateLabel(s))}</strong><p>Documentation coverage is separate from identification, microscopic interpretation, specimen custody, and image publication rights.</p><div class="evidence-coverage" aria-label="Evidence source counts">${coverageHtml}</div><p><strong>Microscopy:</strong> ${coverage.groups.has('Microscopy')?'Images recorded; consult the accession-specific interpretation for validated spore findings.':'No microscopy photographs linked in this view.'} <strong>Identification:</strong> Not established by this coverage label. <strong>Publication rights:</strong> Not established by image presence.</p>${scientificHold(s)?'<p><strong>Scientific publication HOLD:</strong> Existing accession-specific voucher, custody and image-rights requirements remain unresolved.</p>':''}</div>`;
   const eyebrow=s.archiveIndex?`MASTER RECORD ${s.archiveIndex} / ${masterCount}`:'RESEARCH ARCHIVE';

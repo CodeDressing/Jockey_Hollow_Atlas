@@ -56,8 +56,18 @@ async function exercise(browser, mobile) {
       stem_base_diameter_cm:'1.4', stem_height_cm:'11.5'
     }, 'previous macro measurements remain unchanged');
     assert.match(await page.locator('#main .measurement-section').innerText(), /12\.1\s*cm/);
-    assert.ok(specimen.archivedPhotos.some(image => image.filename === 'JN1-19SP.JPG'),
-      'prior archived SP photograph is retained');
+    const prepName = 'JN1-19SP.JPG';
+    assert.equal(specimen.images.length, 17);
+    assert.ok(!(specimen.archivedPhotos || []).some(image => image.filename === prepName));
+    const hero = page.locator('#main .hero');
+    for (const label of ['Pileus and hymenophore fragments', 'Spore-print deposition', 'Spore-print colour',
+      'Spore shape and arrangement', 'Internal bodies', 'Preparation method', 'Macroscopic measurement source', 'Field characters']) {
+      const field = hero.locator('.summary-item').filter({has:page.getByRole('heading', {name:label, exact:true})});
+      assert.equal(await field.locator('p').innerText(), specimen.summary[label]);
+    }
+    assert.equal(await page.locator('#main .partial-badge').innerText(), 'PARTIAL DATA SET');
+    const dimensions = page.locator('#main .measurement-section .summary-item p');
+    assert.deepEqual(await dimensions.allInnerTexts(), ['12.1 cm', '2 cm', '2 cm', '1.4 cm', '11.5 cm']);
 
     const section = page.locator('#main .microscopy-record');
     assert.match(await section.innerText(), /Motic BA310/);
@@ -100,6 +110,16 @@ async function exercise(browser, mobile) {
     await assertNoPageOverflow(page, mobile ? 'phone with ledger expanded' : 'desktop with ledger expanded');
 
     const filter = page.locator(mobile ? '#mImage' : '#imageFilter');
+    await filter.selectOption('Spore print / preparation');
+    const prep = page.locator('#main .image-wrap');
+    assert.equal(await prep.count(), 1);
+    assert.equal(await prep.getAttribute('data-name'), prepName);
+    await prep.locator('img').evaluate(image => image.decode());
+    await prep.click();
+    const viewer = page.locator('#viewerImg');
+    await viewer.evaluate(image => image.decode());
+    assert.equal(await viewer.evaluate(image => image.naturalWidth), 2048);
+    await page.locator('#closeViewer').click();
     await filter.selectOption('Microscopy');
     assert.equal(await page.locator('#main .image-wrap').count(), 16,
       'Microscopy filter displays all 16 source images');
@@ -117,19 +137,20 @@ async function exercise(browser, mobile) {
       'the image viewer loads the original rather than a thumbnail');
     await page.locator('#closeViewer').click();
 
+    await filter.selectOption('ALL');
     const scientificSnapshot = await page.evaluate(() => JSON.stringify(data));
     for (const language of ['de','en']) {
       await page.locator(`.topbar [data-atlas-switch] button[lang="${language}"]`).click();
       assert.equal(await page.locator('html').getAttribute('lang'), language);
       assert.equal(await page.evaluate(() => JSON.stringify(data)), scientificSnapshot,
         'language toggle does not mutate scientific data');
-      assert.equal(await page.locator('#main .image-wrap').count(), 16);
+      assert.equal(await page.locator('#main .image-wrap').count(), 17);
       assert.doesNotMatch(await section.innerText(), /\bNaN\b|\bundefined\b|\bInfinity\b/);
       await assertNoPageOverflow(page, `${mobile ? 'phone' : 'desktop'} language ${language}`);
     }
     assert.deepEqual(errors, [], 'no browser runtime errors');
     console.log('PASS', mobile ? 'touch phone' : 'desktop',
-      'JN1-F19 single accession, 16 images, preserved macro data, microscopy ledger, Q, language and layout');
+      'JN1-F19 single accession, 16 microscopy images + preparation photograph, preserved macro data, microscopy ledger, Q, language and layout');
   } finally {
     await context.close();
   }
