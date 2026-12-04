@@ -14,9 +14,9 @@
       title:'Reader voice', narrator:'Narrator', device:'Device voice · automatic',
       natural:'Natural voices · English', installed:'Voices on this device',
       pace:'Reading speed', preview:'Preview voice', pause:'Pause', resume:'Resume', stop:'Stop',
-      ready:'Ready. Choose a voice, then preview it or use any Read button.',
+      ready:'Ready to read. Press any Read button for immediate playback.',
       notice:'Natural voices generate speech on your device. First use downloads about 120 MB; your browser can cache it for later visits. Choose a voice and press Preview or Read to begin.',
-      deviceNotice:'Device voices depend on your browser and operating system; some use an online speech service.',
+      deviceNotice:'Reading starts with a voice supplied by your browser or operating system. No Atlas voice-model download is required. Voice quality varies by device; some system voices use an online service.',
       disclosure:'Natural narration is AI-generated. Scientific names may be pronounced imperfectly; refer to the written record.',
       german:'Natural voices read English. German text uses a German device voice when available.',
       sample:'Welcome to the Jockey Hollow Atlas. Explore the specimens, field observations, and microscopy at your own pace.',
@@ -38,9 +38,9 @@
       title:'Vorlesestimme', narrator:'Stimme', device:'Gerätestimme · automatisch',
       natural:'Natürliche Stimmen · Englisch', installed:'Stimmen auf diesem Gerät',
       pace:'Lesegeschwindigkeit', preview:'Stimme anhören', pause:'Pause', resume:'Fortsetzen', stop:'Stopp',
-      ready:'Bereit. Wählen Sie eine Stimme und hören Sie eine Vorschau an oder nutzen Sie eine Vorlesen-Schaltfläche.',
+      ready:'Bereit zum Vorlesen. Drücken Sie eine Vorlesen-Schaltfläche für sofortige Wiedergabe.',
       notice:'Natürliche Stimmen erzeugen Sprache auf Ihrem Gerät. Bei der ersten Nutzung werden etwa 120 MB geladen; Ihr Browser kann die Dateien für spätere Besuche speichern. Wählen Sie eine Stimme und starten Sie Vorschau oder Vorlesen.',
-      deviceNotice:'Gerätestimmen hängen von Browser und Betriebssystem ab; einige verwenden einen Online-Sprachdienst.',
+      deviceNotice:'Die Sprachausgabe verwendet die Stimme Ihres Browsers oder Betriebssystems. Kein Atlas-Sprachmodell muss heruntergeladen werden. Die Qualität hängt vom Gerät ab; einige Systemstimmen nutzen einen Onlinedienst.',
       disclosure:'Die natürliche Sprachausgabe ist KI-generiert. Wissenschaftliche Namen können ungenau ausgesprochen werden; maßgeblich ist der schriftliche Datensatz.',
       german:'Natürliche Stimmen lesen Englisch. Deutscher Text verwendet eine deutsche Gerätestimme, sofern vorhanden.',
       sample:'Willkommen im Jockey Hollow Atlas. Erkunden Sie die Belege, Feldbeobachtungen und Mikroskopie in Ihrem eigenen Tempo.',
@@ -70,8 +70,9 @@
     try {
       const saved = JSON.parse(value);
       if (!saved || typeof saved !== 'object') return;
+      // Legacy natural selections are deliberately reset: Read must never start a model download.
       if (typeof saved.voice === 'string' && saved.voice.length < 600 &&
-          (validNatural(saved.voice) || saved.voice.startsWith('device:'))) preferences.voice = saved.voice;
+          saved.voice.startsWith('device:')) preferences.voice = saved.voice;
       if (typeof saved.rate === 'number' && Number.isFinite(saved.rate)) preferences.rate = clamp(saved.rate, .75, 1.25);
     } catch { /* Storage is optional in private / restricted browsers. */ }
   }
@@ -80,7 +81,7 @@
   const t = key => words[language()][key] || words.en[key] || key;
   let voices = [], roots = [], active = null, serial = 0, worker = null, workerReady = false;
   let audioContext = null, playing = null, lastProgress = 0;
-  let status = {key:!canDevice && canNatural && !validNatural(preferences.voice) ? 'chooseNatural' : canDevice || canNatural ? 'ready' : 'unavailable', suffix:''};
+  let status = {key:canDevice ? 'ready' : 'unavailable', suffix:''};
   const pending = new Map();
   const cancelled = () => Object.assign(new Error('Narration cancelled'), {name:'AbortError'});
   const voiceKey = voice => 'device:' + voice.lang + ':' + (voice.voiceURI || voice.name);
@@ -301,8 +302,7 @@
     const text = String(request.text || '').trim();
     if (!text) return false;
     stop(false);
-    if (!canNatural && !canDevice) { setStatus('unavailable'); return false; }
-    if (!canDevice && !validNatural(preferences.voice)) { setStatus('chooseNatural'); return false; }
+    if (!canDevice) { setStatus('unavailable'); return false; }
     // Teaching modules retain English source text unless the caller identifies a translation.
     const lang = request.lang || 'en-US';
     const selected = naturalVoices.find(voice => preferences.voice === 'natural:' + voice.id);
@@ -312,16 +312,8 @@
       pitch:clamp(Number(request.pitch) || 1, .5, 2),
       volume:typeof request.volume === 'number' ? clamp(request.volume, 0, 1) : 1
     };
-    if (selected && /^en(?:-|$)/i.test(lang) && canNatural) {
-      session.mode = 'natural';
-      session.voice = selected.id;
-      session.name = selected.name;
-      setStatus(workerReady ? 'generating' : 'loading');
-      try { void runNatural(session, unlockAudio()); }
-      catch { runDevice(session, 'fallback'); }
-    } else {
-      runDevice(session, selected ? (canNatural ? 'languageFallback' : 'naturalUnavailable') : null);
-    }
+    // All reading is immediate Web Speech. Never initiate a neural-worker download.
+    runDevice(session);
     return true;
   }
   function pauseOrResume() {
@@ -352,10 +344,6 @@
     const select = root.querySelector('[data-reader-voice]');
     select.replaceChildren();
     option(select, 'device:auto', t('device'), !canDevice);
-    const natural = document.createElement('optgroup');
-    natural.label = t('natural');
-    for (const voice of naturalVoices) option(natural, 'natural:' + voice.id, voice.name + ' · ' + voice[language()], !canNatural);
-    select.append(natural);
     const readable = voices.filter(voice => /^(en|de)(-|$)/i.test(voice.lang));
     if (readable.length) {
       const group = document.createElement('optgroup'); group.label = t('installed');
@@ -380,14 +368,14 @@
       root.querySelector('[data-reader-pause]').textContent = t(active?.paused ? 'resume' : 'pause');
       root.querySelector('[data-reader-pause]').disabled = !active;
       root.querySelector('[data-reader-stop]').disabled = !active;
-      root.querySelector('[data-reader-preview]').disabled = !canDevice && !canNatural;
+      root.querySelector('[data-reader-preview]').disabled = !canDevice;
       root.querySelector('[data-reader-pace]').value = preferences.rate;
       root.querySelector('[data-reader-speed]').textContent = preferences.rate.toFixed(2) + '×';
       root.querySelector('[data-reader-voice]').value = preferences.voice;
-      root.querySelector('[data-reader-notice]').textContent = selected ? t('notice') : t('deviceNotice');
-      root.querySelector('[data-reader-language]').hidden = !selected;
-      root.querySelector('[data-reader-disclosure]').hidden = !selected;
-      root.querySelector('[data-reader-help]').hidden = !(active?.mode === 'natural' && ['loading','downloading','generating'].includes(status.key));
+      root.querySelector('[data-reader-notice]').textContent = t('deviceNotice');
+      root.querySelector('[data-reader-language]').hidden = true;
+      root.querySelector('[data-reader-disclosure]').hidden = true;
+      root.querySelector('[data-reader-help]').hidden = true;
     }
   }
   function localize() {
@@ -430,7 +418,7 @@
       root.querySelector('[data-reader-preview]').addEventListener('click', () => {
         // Preview an English neural voice in its own language even in the German UI.
         const selected = voices.find(voice => voiceKey(voice) === preferences.voice);
-        const previewLang = validNatural(preferences.voice) ? 'en' : selected?.lang?.startsWith('de') ? 'de' : selected?.lang?.startsWith('en') ? 'en' : language();
+        const previewLang = selected?.lang?.startsWith('de') ? 'de' : selected?.lang?.startsWith('en') ? 'en' : language();
         speak({text:words[previewLang].sample, lang:previewLang === 'de' ? 'de-DE' : 'en-US', rate:1});
       });
       root.querySelector('[data-reader-stop]').addEventListener('click', () => stop());
@@ -442,7 +430,7 @@
     refreshVoices(); localize();
   }
   window.AtlasReader = Object.freeze({
-    get supported() { return canNatural || canDevice; }, makeUtterance, speak, stop,
+    get supported() { return canDevice; }, makeUtterance, speak, stop,
     get preferences() { return {...preferences}; }
   });
   native?.addEventListener?.('voiceschanged', refreshVoices);
