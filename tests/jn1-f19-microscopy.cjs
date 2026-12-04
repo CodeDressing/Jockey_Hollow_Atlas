@@ -57,7 +57,7 @@ async function exercise(browser, mobile) {
     }, 'previous macro measurements remain unchanged');
     assert.match(await page.locator('#main .measurement-section').innerText(), /12\.1\s*cm/);
     const prepName = 'JN1-19SP.JPG';
-    assert.equal(specimen.images.length, 17);
+    assert.equal(specimen.images.length, 23);
     assert.ok(!(specimen.archivedPhotos || []).some(image => image.filename === prepName));
     const hero = page.locator('#main .hero');
     for (const label of ['Pileus and hymenophore fragments', 'Spore-print deposition', 'Spore-print colour',
@@ -144,7 +144,7 @@ async function exercise(browser, mobile) {
       assert.equal(await page.locator('html').getAttribute('lang'), language);
       assert.equal(await page.evaluate(() => JSON.stringify(data)), scientificSnapshot,
         'language toggle does not mutate scientific data');
-      assert.equal(await page.locator('#main .image-wrap').count(), 17);
+      assert.equal(await page.locator('#main .image-wrap').count(), 23);
       assert.doesNotMatch(await section.innerText(), /\bNaN\b|\bundefined\b|\bInfinity\b/);
       await assertNoPageOverflow(page, `${mobile ? 'phone' : 'desktop'} language ${language}`);
     }

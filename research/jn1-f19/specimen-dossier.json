@@ -2,7 +2,7 @@
   "order_id": "JHA-JN1-F19-002",
   "revision": "01",
   "accession": "JN1-F19",
-  "observer": "Ryan Schuren",
+  "observer": "Ryan Schüren",
   "execution_baseline": {
     "commit": "1ed24baf0411a20bc4c4f2717ba17e11a200c28a",
     "other_runtime_record_count": 477,
@@ -10,7 +10,7 @@
     "historical_reference": "The earlier microscopy release retains its original baseline. Two subsequent commits changed JN1-F8 alone."
   },
   "status": "Partial data set with laboratory observations, five specimen dimensions, a preparation photograph and spore-print microscopy. Identification remains unresolved.",
-  "sourceLine": "Ryan Schuren’s December 2 laboratory account, workbook row 84, the accession-labelled preparation photograph and the December 3 microscopy ledger. The sources are linked in the microscopy section.",
+  "sourceLine": "Ryan Schüren’s December 2 laboratory account, workbook row 84, the accession-labelled preparation photograph and the December 3 microscopy ledger. The sources are linked in the microscopy section.",
   "fields": [
     {
       "label": "Record type",
@@ -24,7 +24,7 @@
     },
     {
       "label": "Provenance",
-      "value": "Rutgers / JN1 lab additions. Ryan Schuren supplied the microscopy images and laboratory observations.",
+      "value": "Rutgers / JN1 lab additions. Ryan Schüren supplied the microscopy images and laboratory observations.",
       "evidence_type": "Source attribution",
       "sources": [
         "preparation",
@@ -43,7 +43,7 @@
     },
     {
       "label": "Pileus and hymenophore fragments",
-      "value": "Ryan Schuren reported brown tissue with a slight gray tint adhering to foil, with fine plant matter and fragments he interpreted as pileus or hymenophore. The exact tissue origin remains uncertain.",
+      "value": "Ryan Schüren reported brown tissue with a slight gray tint adhering to foil, with fine plant matter and fragments he interpreted as pileus or hymenophore. The exact tissue origin remains uncertain.",
       "evidence_type": "Researcher observation of fragments",
       "sources": [
         "dec2",
@@ -52,7 +52,7 @@
     },
     {
       "label": "Spore-print deposition",
-      "value": "On December 2, Schuren described sparse deposits at former fruiting-body positions. Tissue and plant fragments made it difficult to isolate spores.",
+      "value": "On December 2, Schüren described sparse deposits at former fruiting-body positions. Tissue and plant fragments made it difficult to isolate spores.",
       "evidence_type": "Researcher observation",
       "sources": [
         "dec2"
@@ -60,7 +60,7 @@
     },
     {
       "label": "Spore-print colour",
-      "value": "Schuren later described the spore material as lighter brown than the adjacent darker brown tissue. His initial assessment left the print colour open.",
+      "value": "Schüren later described the spore material as lighter brown than the adjacent darker brown tissue. His initial assessment left the print colour open.",
       "evidence_type": "Researcher observation",
       "sources": [
         "dec2",
@@ -69,7 +69,7 @@
     },
     {
       "label": "Spore shape and arrangement",
-      "value": "Schuren described predominantly ellipsoid spores, some slightly irregular, occurring singly and in clusters.",
+      "value": "Schüren described predominantly ellipsoid spores, some slightly irregular, occurring singly and in clusters.",
       "evidence_type": "Researcher observation",
       "sources": [
         "observer-20261202-shape"
@@ -77,7 +77,7 @@
     },
     {
       "label": "Internal bodies",
-      "value": "Schuren reported visible internal bodies, sometimes two per spore. Their biological identity remains unresolved.",
+      "value": "Schüren reported visible internal bodies, sometimes two per spore. Their biological identity remains unresolved.",
       "evidence_type": "Researcher observation",
       "sources": [
         "observer-20261202-shape"
@@ -85,7 +85,7 @@
     },
     {
       "label": "Preparation method",
-      "value": "Schuren discussed a revised water mount with a coverslip and oil on the upper surface. The completed mount medium and capture date for each PNG remain unconfirmed.",
+      "value": "Schüren discussed a revised water mount with a coverslip and oil on the upper surface. The completed mount medium and capture date for each PNG remain unconfirmed.",
       "evidence_type": "Dated method account",
       "sources": [
         "dec2",
@@ -111,7 +111,7 @@
     },
     {
       "label": "Field characters",
-      "value": "Fresh cap colour, texture and shape, detailed hymenophore characters, stipe surface, veil, substrate, habitat, growth habit and collection date remain unverified for this accession.",
+      "value": "The Rutgers series shows a brown cap with patchy pale areas, a thick stipe and a poroid underside with damaged areas. Three woodland views precede three collected-specimen views with the JN1 F19 foil label. The actual growth substrate and species remain unresolved.",
       "evidence_type": "Unresolved recovery item",
       "sources": [
         "source-review"
@@ -133,7 +133,7 @@
     ],
     [
       "Laboratory observations",
-      "Ryan Schuren, December 2"
+      "Ryan Schüren, December 2"
     ],
     [
       "Fresh field characters",
@@ -224,34 +224,37 @@
     },
     "observer-20261202-tissue": {
       "observed_utc": "2026-12-02T20:33:40Z",
-      "type": "Recovered account of Ryan Schuren’s laboratory observations, summarized from prior statements",
+      "type": "Recovered account of Ryan Schüren’s laboratory observations, summarized from prior statements",
       "observation": "Fine plant matter and pileus/hymenophore fragments; brown, slightly gray tissue adhering to foil."
     },
     "observer-20261202-colour": {
       "observed_utc": "2026-12-02T20:37:36Z",
-      "type": "Recovered account of Ryan Schuren’s laboratory observations, summarized from prior statements",
+      "type": "Recovered account of Ryan Schüren’s laboratory observations, summarized from prior statements",
       "observation": "Researcher distinguished darker brown tissue from lighter brown spore material and reported taking print/macroscopic photographs."
     },
     "observer-20261202-shape": {
       "observed_utc": "2026-12-02T20:48:49Z",
-      "type": "Recovered account of Ryan Schuren’s laboratory observations, summarized from prior statements",
+      "type": "Recovered account of Ryan Schüren’s laboratory observations, summarized from prior statements",
       "observation": "Predominantly ellipsoid/slightly irregular forms, isolated and clustered; apparent internal bodies, sometimes two."
     },
     "observer-20261202-equipment": {
       "observed_utc": "2026-12-02T20:50:43Z",
-      "type": "Recovered account of Ryan Schuren’s laboratory observations, summarized from prior statements",
+      "type": "Recovered account of Ryan Schüren’s laboratory observations, summarized from prior statements",
       "observation": "100x Motic BA310 with Moticam 2300; direct observation differed from the camera view."
     }
   },
   "integration_baseline": {
-    "order": "JHA-JN1-PARTIAL-001",
-    "commit": "e417bf2c1be81e96649ea7ffd869b998d63632c1",
+    "order": "JHA-CONSOLIDATION-003",
+    "commit": "58d6981e9c5c577e1c27ca9474a75cbd925c0c50",
     "updated_accessions": [
       "JN1-F1",
       "JN1-F8",
-      "JN1-F19"
+      "JN1-F9",
+      "JN1-F19",
+      "JN1-F31",
+      "AN2-F8"
     ],
-    "other_runtime_record_count": 475,
-    "other_runtime_records_json_sha256": "f53b7163062319d885c426a3ed8400019c10e4263ae4ad5c326c82f08164dc42"
+    "other_runtime_record_count": 472,
+    "other_runtime_records_json_sha256": "364a47e94767da7af1c7e1d9a4ab8e6687ac24ec5fc03a15a13864ec2cea1baf"
   }
 }

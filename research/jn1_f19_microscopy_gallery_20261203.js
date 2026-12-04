@@ -6,20 +6,20 @@
   const prior = window.SPECIMEN_ENRICHMENTS["JN1-F19"] || {};
   const evidence = {
   "status": "Partial data set with laboratory observations, five specimen dimensions, a preparation photograph and spore-print microscopy. Identification remains unresolved.",
-  "sourceLine": "Ryan Schuren’s December 2 laboratory account, workbook row 84, the accession-labelled preparation photograph and the December 3 microscopy ledger. The sources are linked in the microscopy section.",
+  "sourceLine": "Ryan Schüren’s December 2 laboratory account, workbook row 84, the accession-labelled preparation photograph and the December 3 microscopy ledger. The sources are linked in the microscopy section.",
   "summary": {
     "Record type": "Accession documented by the preparation photograph, measurement workbook and microscopy ledger.",
-    "Provenance": "Rutgers / JN1 lab additions. Ryan Schuren supplied the microscopy images and laboratory observations.",
+    "Provenance": "Rutgers / JN1 lab additions. Ryan Schüren supplied the microscopy images and laboratory observations.",
     "Assignment rule": "The preparation archive row and foil label identify JN1-F19. The sixteen PNG filenames and submission identify the same accession.",
-    "Pileus and hymenophore fragments": "Ryan Schuren reported brown tissue with a slight gray tint adhering to foil, with fine plant matter and fragments he interpreted as pileus or hymenophore. The exact tissue origin remains uncertain.",
-    "Spore-print deposition": "On December 2, Schuren described sparse deposits at former fruiting-body positions. Tissue and plant fragments made it difficult to isolate spores.",
-    "Spore-print colour": "Schuren later described the spore material as lighter brown than the adjacent darker brown tissue. His initial assessment left the print colour open.",
-    "Spore shape and arrangement": "Schuren described predominantly ellipsoid spores, some slightly irregular, occurring singly and in clusters.",
-    "Internal bodies": "Schuren reported visible internal bodies, sometimes two per spore. Their biological identity remains unresolved.",
-    "Preparation method": "Schuren discussed a revised water mount with a coverslip and oil on the upper surface. The completed mount medium and capture date for each PNG remain unconfirmed.",
+    "Pileus and hymenophore fragments": "Ryan Schüren reported brown tissue with a slight gray tint adhering to foil, with fine plant matter and fragments he interpreted as pileus or hymenophore. The exact tissue origin remains uncertain.",
+    "Spore-print deposition": "On December 2, Schüren described sparse deposits at former fruiting-body positions. Tissue and plant fragments made it difficult to isolate spores.",
+    "Spore-print colour": "Schüren later described the spore material as lighter brown than the adjacent darker brown tissue. His initial assessment left the print colour open.",
+    "Spore shape and arrangement": "Schüren described predominantly ellipsoid spores, some slightly irregular, occurring singly and in clusters.",
+    "Internal bodies": "Schüren reported visible internal bodies, sometimes two per spore. Their biological identity remains unresolved.",
+    "Preparation method": "Schüren discussed a revised water mount with a coverslip and oil on the upper surface. The completed mount medium and capture date for each PNG remain unconfirmed.",
     "Macroscopic measurement source": "Rutgers_Mycology_Measurements_Master.xlsx, Rutgers Measurements, row 84. Cells B84–F84 give five measurements in centimetres. The notes cell G84 is empty.",
     "Spore-print microscopy": "The 16 original PNGs include nine annotated and seven unannotated exports. The microscopy section gives the later image review, 185 overlay entries and two confirmed length–width pairs.",
-    "Field characters": "Fresh cap colour, texture and shape, detailed hymenophore characters, stipe surface, veil, substrate, habitat, growth habit and collection date remain unverified for this accession."
+    "Field characters": "The Rutgers series shows a brown cap with patchy pale areas, a thick stipe and a poroid underside with damaged areas. Three woodland views precede three collected-specimen views with the JN1 F19 foil label. The actual growth substrate and species remain unresolved."
   },
   "images": [
     {
@@ -4032,7 +4032,7 @@
     ],
     [
       "Laboratory observations",
-      "Ryan Schuren, December 2"
+      "Ryan Schüren, December 2"
     ],
     [
       "Fresh field characters",

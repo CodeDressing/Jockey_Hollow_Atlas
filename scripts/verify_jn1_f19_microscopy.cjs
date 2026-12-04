@@ -38,7 +38,7 @@ async function main() {
   assert.equal(hosted[0].driveSource, preparation.source_relpath);
   assert.equal(hosted[0].category, 'Spore print / preparation');
   assert.ok(!(specimen.archivedPhotos || []).some(photo => photo.filename === hosted[0].filename));
-  assert.equal(specimen.images.length, 17);
+  assert.equal(specimen.images.length, 23);
   for (const field of dossier.fields) assert.equal(specimen.summary[field.label], field.value);
   assert.equal(specimen.images.filter(photo => photo.category === 'Microscopy').length, 16);
   assert.equal(new Set(manifest.images.map(image => image.sha256)).size, 16);
@@ -137,6 +137,6 @@ async function main() {
     console.log('PASS live delivery:', files.length, 'files;', delivery.filter(file=>file.exact_bytes).length,
       'byte-exact;', delivery.filter(file=>file.pixel_equivalent).length, 'pixel-equivalent CDN display derivatives at', base.origin);
   }
-  console.log('PASS JN1-F19: 1 accession, 17 originals + 17 previews, 185 overlays, 2 paired spores; unrelated records unchanged.');
+  console.log('PASS JN1-F19: 1 accession, 23 gallery entries, 185 overlays, 2 paired spores; unrelated records unchanged.');
 }
 main().catch(error => {console.error(error); process.exitCode = 1;});

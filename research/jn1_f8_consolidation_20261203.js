@@ -1,15 +1,15 @@
 // JHA-JN1-F8-001. Extend the photo record consolidated in PR 99 with the submitted microscopy.
 (() => {
   const record = window.ATLAS_DATA.find(item => item.code === "JN1-F8");
-  const microscopy = "Seven spore-print microscopy exports document four fields. Three fields include both clean and measured views. Ryan Schuren reported abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature.";
+  const microscopy = "Seven spore-print microscopy exports document four fields. Three fields include both clean and measured views. Ryan Schüren reported abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature.";
   record.status = "Field, collected-specimen, laboratory, spore-print and microscopy evidence documented. Species identification remains unresolved.";
-  record.sourceLine += " Ryan Schuren recorded the spore descriptions in his Atlas and laboratory notes and supplied seven accession-labelled microscopy images. He supplied and assigned seven collection JPEGs from the IMG_5753–IMG_5760 sequence to this accession. See the JN1-F8 sections of the 422-record active master and the Fungal Specimen Identification Atlas (reference PDF, pp. 521–522).";
+  record.sourceLine += " Ryan Schüren recorded the spore descriptions in his Atlas and laboratory notes and supplied seven accession-labelled microscopy images. He supplied and assigned seven collection JPEGs from the IMG_5753–IMG_5760 sequence to this accession. See the JN1-F8 sections of the 422-record active master and the Fungal Specimen Identification Atlas (reference PDF, pp. 521–522).";
   record.summary["Context / flesh"] = record.formalMorphology["Context / flesh"];
-  record.summary.Spores = "Ryan Schuren describes abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature. The four photographed fields and three annotated views are available below.";
-  record.summary.Color = "Schuren’s historical Atlas record describes a broad salmon-pink to pinkish-brown print with a dense, fine radial pattern. On December 3, 2026, he described an auburn-brown, cap-shaped deposit. Whether these observations refer to the same preparation is unresolved.";
+  record.summary.Spores = "Ryan Schüren describes abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature. The four photographed fields and three annotated views are available below.";
+  record.summary.Color = "Schüren’s historical Atlas record describes a broad salmon-pink to pinkish-brown print with a dense, fine radial pattern. On December 3, 2026, he described an auburn-brown, cap-shaped deposit. Whether these observations refer to the same preparation is unresolved.";
   record.formalMorphology["Spore print / macroscopic deposit"] = record.summary.Color;
   record.summary["Microscopy record"] = microscopy;
-  record.summary["Microscopy setup (reported)"] = "Motic BA310, Moticam 2300 and Motic EF-N Plan 100× oil-immersion objective. Schuren reports calibration at the 100× objective. The measured exports display readings in µm. A calibration reference and pixel scale are unavailable.";
+  record.summary["Microscopy setup (reported)"] = "Motic BA310, Moticam 2300 and Motic EF-N Plan 100× oil-immersion objective. Schüren reports calibration at the 100× objective. The measured exports display readings in µm. A calibration reference and pixel scale are unavailable.";
   record.formalMorphology.Microscopy = microscopy;
   record.formalMorphology["Evidence / provenance"] = record.sourceLine;
   Object.assign(record.summary, {
@@ -45,7 +45,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (1).png",
-    "caption": "JN1-F8 spore-print microscopy, field A. Clean source field; matching annotated export is image 5. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field A. Clean source field; matching annotated export is image 5. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(1).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-01.webp",
     "preferThumbnail": true
@@ -53,7 +53,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (2).png",
-    "caption": "JN1-F8 spore-print microscopy, field B. Clean source field; matching annotated export is image 6. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field B. Clean source field; matching annotated export is image 6. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(2).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-02.webp",
     "preferThumbnail": true
@@ -61,7 +61,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (3).png",
-    "caption": "JN1-F8 spore-print microscopy, field C. Clean source field; matching annotated export is image 7. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field C. Clean source field; matching annotated export is image 7. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(3).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-03.webp",
     "preferThumbnail": true
@@ -69,7 +69,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (4).png",
-    "caption": "JN1-F8 spore-print microscopy, field D. Clean source field; no annotated counterpart supplied. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field D. Clean source field; no annotated counterpart supplied. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(4).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-04.webp",
     "preferThumbnail": true
@@ -77,7 +77,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (5).png",
-    "caption": "JN1-F8 spore-print microscopy, field A. Original annotated export; same field as source image 1. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field A. Original annotated export; same field as source image 1. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-05.webp",
     "preferThumbnail": true
@@ -85,7 +85,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (6).png",
-    "caption": "JN1-F8 spore-print microscopy, field B. Original annotated export; same field as source image 2. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field B. Original annotated export; same field as source image 2. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-06.webp",
     "preferThumbnail": true
@@ -93,7 +93,7 @@
   {
     "category": "Microscopy",
     "filename": "JN1-F8 SPM (7).png",
-    "caption": "JN1-F8 spore-print microscopy, field C. Original annotated export; same field as source image 3. Ryan Schuren, Motic EF-N Plan 100× oil objective (reported).",
+    "caption": "JN1-F8 spore-print microscopy, field C. Original annotated export; same field as source image 3. Ryan Schüren, Motic EF-N Plan 100× oil objective (reported).",
     "original": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
     "thumb": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-07.webp",
     "preferThumbnail": true
@@ -110,7 +110,7 @@
   ];
   for (const [filename, category, view] of collectionViews) {
     const original = "assets/jn1-f8/collection/" + filename;
-    record.images.push({filename, category, original, thumb: original, caption: view + " Supplied by Ryan Schuren. Photographer unrecorded."});
+    record.images.push({filename, category, original, thumb: original, caption: view + " Supplied by Ryan Schüren. Photographer unrecorded."});
   }
   record.images.push(...sourceImages);
   record.microscopy = {
