@@ -88,6 +88,8 @@ def run(url, out, mobile):
                 if expected=="emarginate":
                     select("term","sinuate");select("clue","emarginate");act("check")
                     if "either term" in status.inner_text():
+                        select("term","emarginate");select("clue","sinuate");act("check")
+                        assert "either term" in status.inner_text()
                         overlap=True;break
                     act("retry")
                 act("next")
@@ -96,7 +98,7 @@ def run(url, out, mobile):
         for key,val in [("spacing","hidden"),("attachment","unknown"),("confidence","low"),("resolve","under")]:select(key,val)
         act("apply")
         assert "Interpretation recorded" in status.inner_text()
-        assert page.locator(".gill-img").evaluate("(el)=>el.complete && el.naturalWidth>0")
+        page.wait_for_function("document.querySelector('.gill-img')?.naturalWidth>0",timeout=45000)
         if mobile:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             capture("touch-apply",False)

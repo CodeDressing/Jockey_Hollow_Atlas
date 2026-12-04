@@ -40,4 +40,16 @@ Prior user-run browser smoke results: Phase 9 21/21, Phase 10 20/20, Phase 11 17
 | Implementation | The existing agaricoid renderer changes the full-length lamellae in place. The four-part exercise uses the same engine, with a radial section, two stages of seceding, hidden-label recall and local-only photograph interpretations. |
 | Reference | E.C. Vellinga, illustrated glossary, printed p. 57, figure 30, details 18–29. The preceding figure 29 illustrates the pileus. |
 | Photographs | The activity reuses JN1-F31 dorsal and near-stipe photographs credited to the Rutgers Research Team — Jockey Hollow Park. The published accession records uncertainty about the attachment. |
-| Verification | Browser acceptance and deployment are recorded independently of order delivery. See the release entry below when verified. |
+| Implementation commit | `d6b75ef059b9c0ba68c34129c2e981ffb54fe0d7` |
+| Render release | `dep-dc9kgsmc6qcc73e8nn00` went live December 4 at 6:11 p.m. Eastern. |
+| Live verification | Chromium completed Trace, Compare, Recall and Apply at 1220 × 820 with a keyboard and at 390 × 844 with touch emulation. Both runs passed the obscured-photo exercise, error replay and a separate explicit reset. Desktop recall also accepted both supported terms for the rounded-notch example. |
+
+[Open the released practice](https://jockey-hollow-atlas.onrender.com/sandbox.html#gill-practice)
+
+**Camera check.** From an off-center, panned and zoomed view, the normal attachment selector cycled through all eight choices twice per viewport. One pass used the external view and the other retained sectioning. All 32 switches preserved camera position, orientation, orbit target, zoom, projection and specimen transform within 10⁻⁷. The measured landmark displacement across each run was 0 CSS pixels. In all nine matched underside captures a 7 × 7 pixel patch at (233, 654) was identical. All nine matched sections likewise retained the patch at (237, 691). Coordinates are relative to the 860 × 820 desktop canvas.
+
+**Evidence.** Eighteen unhighlighted production frames cover both views for every term and both stages of seceding. Nine published resources, including both Rutgers images, matched their Git bytes. All 22 MycoSim contracts passed. The public comparison below uses identical crops for the two examples.
+
+![Free and adnexed gills seen from the same underside and section cameras](mycosim-gill-attachment-comparison.webp)
+
+**Outstanding checks.** [Repository-wide run 47444569234](https://github.com/CodeDressing/Jockey_Hollow_Atlas/actions/runs/47444569234) stopped in the shared reader test at `tests/atlas-reader.cjs:180`. The test selects `natural:af_heart`, which the baseline reader menu does not offer. That failure precedes the workflow’s integrated simulation step. The gill-specific production tests ran independently. Touch verification used Chromium emulation. Physical-device testing remains open.
