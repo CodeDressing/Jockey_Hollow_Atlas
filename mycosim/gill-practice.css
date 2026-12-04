@@ -1,0 +1,32 @@
+#gill-practice {scroll-margin-top:6rem; min-width:0; border:1px solid #4e776a; border-radius:.8rem; padding:1rem; margin-bottom:1rem; background:#10231e; color:#e2eee8}
+#gill-practice h2 {font:600 1.26rem/1.22 Georgia,serif; color:#f1dfb5; margin:0 0 .6rem}
+#gill-practice p {font-size:.88rem; line-height:1.48; margin:.55rem 0}
+#gill-practice fieldset {border:0; padding:0; margin:.8rem 0; min-width:0}
+#gill-practice legend,#gill-practice label {font-size:.83rem;font-weight:600}
+#gill-practice button,#gill-practice select {min-height:38px; max-width:100%; border:1px solid #607a6e; border-radius:.4rem; background:#192f28; color:#eff9f1; padding:.4rem .58rem; font:inherit; font-size:.8rem}
+#gill-practice select {width:100%}
+#gill-practice button[aria-pressed=true] {background:#3a614e; border-color:#b8e3bc}
+#gill-practice :focus-visible {outline:3px solid #ffcf75;outline-offset:2px}
+.gill-row {display:flex;flex-wrap:wrap;gap:.36rem;margin:.45rem 0}
+.gill-note {color:#c4d9ca}.gill-feedback {border-left:3px solid #a5cda5;padding-left:.65rem}.gill-img {width:100%;border-radius:.35rem}
+#gill-practice figcaption {font-size:.74rem;line-height:1.35}.gill-inset {margin:.55rem 0;background:#192d26;padding:.5rem;border-radius:.4rem}
+.gill-inset svg {width:100%;height:auto;display:block}.gill-inset text {fill:#f5e9ca;font:12px sans-serif}
+.gill-active .workspace-row>aside>:not(#gill-practice),.gill-active .stage-wrap>:is(.badge,.hint,#buildStamp,#hoverProbe) {display:none!important}
+.gill-active .stage-wrap {background:#101918}.gill-active .workspace-row{grid-template-columns:minmax(0,1fr) minmax(295px,360px)}
+.gill-active #stage {touch-action:none}
+@media(max-width:900px){
+ .gill-active .workspace-row {grid-template-columns:minmax(0,1fr)}
+ .gill-active .stage-wrap {position:sticky;top:0;z-index:6;height:34svh;min-height:155px;max-height:320px;border-bottom:1px solid #719180}
+ .gill-active .workspace-row>aside {padding:.55rem}
+ #gill-practice {scroll-margin-top:36svh}
+ .gill-active #gill-practice :is(button,select){min-height:44px;scroll-margin-block:36svh 1rem}
+}
+.gill-target,.gill-photopoint span {position:absolute;transform:translate(-50%,-50%);border:2px solid #ffe39a;border-radius:50%;background:#0005;box-shadow:0 0 0 1px #111}
+.gill-target {width:30px;height:30px;z-index:5;padding:0}
+.gill-target:focus-visible {outline:2px solid white;outline-offset:2px}
+.gill-photopoint {position:relative;line-height:0}.gill-photopoint span{width:14px;height:14px;pointer-events:none}
+body.gill-active>header {position:static}
+.gill-active .stage-wrap{top:0}
+@media(min-width:901px){.gill-active .stage-wrap{height:100dvh;min-height:0}}
+.gill-active #modelStatus{display:none}
+#gill-practice a{color:#b1e3cb}

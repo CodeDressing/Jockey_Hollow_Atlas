@@ -1,3 +1,4 @@
+import {mountGillPractice} from "./gill-practice.js";
 import {mountTrametesCurriculum} from "./trametes-education.js";
 import {MORPHOLOGY_PROFILES,PROFILE_BY_ID} from "./profiles.js?v=phase7-sprint5-20261003";
 import {MORPHOLOGY_VARIANTS,variantLabel,variantTeaching,puffballSubtype} from "./variants.js?v=phase7-sprint5-20261003";
@@ -377,7 +378,7 @@ function renderVariantTeaching(group,value,engine){
   if(k){
     renderKnowledge(knowledgeForAnatomy(anatomyId),engine,{moveCamera:false});
   }
-  engine.flashStructure(anatomyId,1350,{focus:true});
+  if(group!=="agaric_gill_attachment")engine.flashStructure(anatomyId,1350,{focus:true});
 }
 
 function renderVariantControls(profile,engine){
@@ -785,6 +786,7 @@ try{
   // Visual Studio → authoritative morphology renderer. No specimen/evidence writes.
   // The existing stage canvas remains owned by MycoSimEngine.
   window.MycoSimMorphologyBridge=Object.freeze({
+    getViewState:()=>engine.getViewState(),
     getState:()=>({family:currentProfile.id,stage:engine.getDevelopmentalStage()?.id||"mature",variants:engine.getVariantState(),supported:[...(currentProfile.variantGroups||[])]}),
     apply:({family="agaricoid",variants={},stage}={})=>{
       if(!PROFILE_BY_ID[family])return {ok:false,error:"Unsupported family"};
@@ -811,7 +813,9 @@ try{
   const grid=$("#modelGrid");
   grid.innerHTML=MORPHOLOGY_PROFILES.map((p,i)=>`<button class="model-pick ${i===0?"active":""}" data-model="${p.id}"><strong>${p.label}</strong><span>${p.description}</span></button>`).join("");
 
+  let gillLesson;
   function activateProfile(id){
+    gillLesson?.close();
     const p=PROFILE_BY_ID[id]; if(!p)return;
     currentProfile=p; selected=null; actions.hidden=true;
     document.dispatchEvent(new CustomEvent("mycosim:family-change",{detail:{id:p.id,label:p.label}}));
@@ -883,7 +887,8 @@ try{
     renderAnatomy(currentProfile);
     renderKnowledge("basidiome",engine,{moveCamera:false});
     updateVisibleState(engine);
-    setLearningStep(4);
+    if(group!=="agaric_gill_attachment")setLearningStep(4);
+    if(group==="agaric_gill_attachment")variantControls.querySelector('[data-variant="agaric_gill_attachment"][data-value="'+value+'"]')?.focus({preventScroll:true});
   });
 
   anatomyList.addEventListener("click",e=>{
@@ -969,6 +974,7 @@ try{
 
   // First usable frame is the startup contract. Build/render the default model
   // before populating science forms, QA matrices, or other nonessential panels.
+  gillLesson=mountGillPractice(engine,{activate:activateProfile,refresh:()=>renderVariantControls(currentProfile,engine)});
   setLearnerMode("guided");
   activateProfile(MORPHOLOGY_PROFILES[0].id);
   setLearningStep(1);

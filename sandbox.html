@@ -271,7 +271,7 @@ body.mycosim-presenting #mycosim-presenter-prompt{font-size:1.15rem}
 @media(max-width:460px){.guided-companion{padding:10px}.learning-path{gap:3px;padding:4px}.learning-path-chip{font-size:9px;padding:6px 2px}.learning-path-chip b{display:none}.guided-companion-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){.learning-path-chip,.guided-companion button{transition:none!important}}
 </style>
-<link rel="stylesheet" href="atlas-language.css"><script defer src="atlas-de.js"></script><script defer src="atlas-language.js"></script><link rel="stylesheet" href="atlas-reader.css"><script defer src="atlas-reader.js"></script></head>
+<link rel="stylesheet" href="mycosim/gill-practice.css"><link rel="stylesheet" href="atlas-language.css"><script defer src="atlas-de.js"></script><script defer src="atlas-language.js"></script><link rel="stylesheet" href="atlas-reader.css"><script defer src="atlas-reader.js"></script></head>
 <body>
 <header>
   <div class="codedressing-sim-brand"><a class="codedressing-link" href="https://github.com/CodeDressing" target="_blank" rel="noopener noreferrer" aria-label="CodeDressing on GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .1.1 1.7 3.27 1.16.1-.73.39-1.23.71-1.51-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>CodeDressing</span></a><div class="brand">MycoScope <small>MYCOLOGY SIMULATION</small></div></div>
@@ -290,6 +290,12 @@ body.mycosim-presenting #mycosim-presenter-prompt{font-size:1.15rem}
     <div class="hint">Drag to rotate · wheel/pinch to zoom · right-drag to pan</div><div id="hoverProbe" class="hover-probe"><div class="probe-kicker">Cursor anatomy probe</div><strong id="hoverProbeTitle">Structure</strong><div id="hoverProbeMeta"></div></div><div id="modelStatus" style="position:absolute;right:16px;bottom:16px;padding:7px 10px;border-radius:7px;background:rgba(4,8,9,.72);color:#9fd0a7;font-size:11px">3D engine loading…</div>
   </section>
   <aside>
+    <section id="gill-practice" aria-labelledby="gill-heading">
+      <h2 id="gill-heading">Where does the gill meet the stipe?</h2>
+      <p>Follow one blade from the cap margin to the stalk. Compare eight attachments, then read a Rutgers field photograph.</p>
+      <button type="button" id="gill-start">Start 10-minute practice</button>
+      <div id="gill-work" hidden></div>
+    </section>
     <section class="science-panel" aria-label="Trametes versicolor 3D species module"><h3>Species simulator: Turkey Tail</h3><p class="science-note">Open the separate interactive 3D hardwood-log reconstruction. Existing MycoSim profiles and specimen records remain unchanged.</p><a href="./trametes.html" style="display:inline-block;padding:10px 12px;background:#23342e;border:1px solid #806f42;color:#f3dfae;border-radius:8px;text-decoration:none">Explore Trametes versicolor in 3D →</a></section>
     <section class="science-panel" aria-label="Classified specimen simulator"><h3><span aria-hidden="true">🔒 </span>Classified species simulator</h3><p class="science-note">Restricted specimen reconstruction and scientific research dossier. Enter your private passcode to unlock the identity and 3D anatomy.</p><a href="./classified.html" style="display:inline-block;padding:10px 12px;background:#23342e;border:1px solid #806f42;color:#f3dfae;border-radius:8px;text-decoration:none">Unlock classified 3D specimen →</a></section>
     <section id="tv-curriculum" hidden aria-label="Trametes versicolor guided pathways"></section>

@@ -31,3 +31,13 @@ Retain the tabbed MycoSim workspace, one shared glossary, and distinct scientifi
 
 ## Release decision
 Prior user-run browser smoke results: Phase 9 21/21, Phase 10 20/20, Phase 11 17/17; Phase 12 local schema verified (no remote sync). This is historical baseline, NOT a new CI result. Phase 13 scientific, visual, screen reader, endurance and production acceptance remain conditional.
+## Sprint 7 — Gill attachment at the stipe
+
+| Event | Record |
+| --- | --- |
+| Order received | MYCOSIM-20261204-GILLS, December 4, 2026. The MycoSim campaign 6 release report precedes this sprint. |
+| Intake | CodeDressing/Jockey_Hollow_Atlas, main, `7587d737e2dd63fb382ecf9313b23758307229f4`. |
+| Implementation | The existing agaricoid renderer changes the full-length lamellae in place. The four-part exercise uses the same engine, with a radial section, two stages of seceding, hidden-label recall and local-only photograph interpretations. |
+| Reference | E.C. Vellinga, illustrated glossary, printed p. 57, figure 30, details 18–29. The preceding figure 29 illustrates the pileus. |
+| Photographs | The activity reuses JN1-F31 dorsal and near-stipe photographs credited to the Rutgers Research Team — Jockey Hollow Park. The published accession records uncertainty about the attachment. |
+| Verification | Browser acceptance and deployment are recorded independently of order delivery. See the release entry below when verified. |

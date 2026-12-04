@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {attachments, gillGap, gillDepth} from "./gill-profiles.js";
 import {buildTrametesVersicolor} from "./trametes_versicolor.js";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {PROFILE_BY_ID} from "./profiles.js";
@@ -617,6 +618,7 @@ export class MycoSimEngine{
   }
 
   cleanupModel(){
+    this.refreshGillAttachment=null;
     this._clearHoverHighlight(); this.clearKnowledgeProxy?.();
     if(this.lodRecord){disposeLodRecord(this.lodRecord,this.scene);this.lodRecord=null;}
     this.root.visible=true;
@@ -762,7 +764,37 @@ export class MycoSimEngine{
     const v=validateVariantSelection(next);
     if(!v.valid) throw new Error(v.errors.join("; "));
     this.variants=next;
+    if(group==="agaric_gill_attachment" && this.currentProfile?.id==="agaricoid" && this.refreshGillAttachment){
+      this.holdCameraView();
+      this.refreshGillAttachment(value);
+      return;
+    }
     if(this.currentProfile) this.loadProfile(this.currentProfile.id);
+  }
+
+  holdCameraView(){
+    this.fly=null;
+    // Consume residual OrbitControls damping without rendering its pending pan
+    // or rotation. Keep the pose the learner saw when they made the selection.
+    const controls=this.controls, camera=this.camera;
+    const position=camera.position.clone(), orientation=camera.quaternion.clone();
+    const target=controls.target.clone(), zoom=camera.zoom;
+    const damping=controls.enableDamping, auto=controls.autoRotate;
+    controls.enableDamping=false;controls.autoRotate=false;controls.update();
+    camera.position.copy(position);controls.target.copy(target);
+    camera.zoom=zoom;camera.updateProjectionMatrix();controls.update();
+    camera.quaternion.copy(orientation);camera.updateMatrixWorld();
+    controls.enableDamping=damping;controls.autoRotate=auto;
+  }
+
+  getViewState(){
+    const stem=this.objects.get("stipe"), camera=this.camera, canvas=this.canvas;
+    camera.updateMatrixWorld();
+    const point=stem?.localToWorld(new THREE.Vector3(.18,(stem.geometry.parameters?.height??2)*.38,0)).project(camera);
+    return {position:camera.position.toArray(),orientation:camera.quaternion.toArray(),
+      target:this.controls.target.toArray(),zoom:camera.zoom,projection:camera.projectionMatrix.toArray(),
+      specimen:this.root.matrixWorld.toArray(),section:this.sectioned,
+      landmark:point?[(point.x+1)*canvas.clientWidth/2,(1-point.y)*canvas.clientHeight/2]:null};
   }
 
   getVariantState(){return {...this.variants};}
@@ -1938,6 +1970,10 @@ export class MycoSimEngine{
       }
     }
 
+    if(this.onGillPracticePick){
+      if(select && hit)this.onGillPracticePick(hit);
+      return;
+    }
     const detail=hit?this._describeHit(hit,e):null;
     this.canvas.style.cursor=detail?"crosshair":"grab";
     this._applyHoverHighlight(hit?.object||null);
@@ -3347,18 +3383,6 @@ export class MycoSimEngine{
     return THREE.MathUtils.clamp(radius*frac,.06,radius*.20);
   }
 
-  _agaricGillAttachmentProfile(attachment){
-    const a=attachment||"adnate";
-    return {
-      freeGap:a==="free_gills"?.16:a==="seceding"?.105:a==="adnexed"?.055:0,
-      notchLift:a==="emarginate"?.095:a==="sinuate"?.065:a==="adnexed"?.025:0,
-      runDown:a==="decurrent"?.18:a==="subdecurrent"?.085:0,
-      detached:a==="free_gills"||a==="seceding",
-      notched:a==="sinuate"||a==="emarginate"||a==="adnexed",
-      descending:a==="decurrent"||a==="subdecurrent"
-    };
-  }
-
   _agaricoidGillPlateGeometry({
     start=.22,end=1.30,theta=0,capState=null,depth=.24,thickness=.018,
     attachment="adnate",edge="even",shortTier=0
@@ -3367,21 +3391,13 @@ export class MycoSimEngine{
     const mid=(start+end)/2;
     const underside=(r)=>capState?.undersideHeight?capState.undersideHeight(r,theta):2.30;
     const midY=underside(mid);
-    const attach=this._agaricGillAttachmentProfile(attachment);
-    const samples=this.realismTier?.id==="interactive"?14:20;
+    const samples=48;
     const top=[];
 
     for(let i=0;i<=samples;i++){
       const t=i/samples;
       const r=THREE.MathUtils.lerp(start,end,t);
-      let y=underside(r)-midY;
-
-      // Attachment morphology is expressed only in the proximal zone.
-      const proximal=Math.max(0,1-t/.22);
-      if(attach.notchLift>0)y+=attach.notchLift*Math.sin(Math.min(1,t/.20)*Math.PI)*proximal;
-      if(attach.runDown>0)y-=attach.runDown*proximal*proximal;
-      if(attachment==="seceding"&&t<.16)y-=.018*(1-t/.16);
-
+      const y=underside(r)-midY;
       top.push(new THREE.Vector2((t-.5)*len,y));
     }
 
@@ -3389,16 +3405,8 @@ export class MycoSimEngine{
     for(let i=samples;i>=0;i--){
       const t=i/samples;
       const r=THREE.MathUtils.lerp(start,end,t);
-      let upper=underside(r)-midY;
-
-      const proximal=Math.max(0,1-t/.22);
-      if(attach.notchLift>0)upper+=attach.notchLift*Math.sin(Math.min(1,t/.20)*Math.PI)*proximal;
-      if(attach.runDown>0)upper-=attach.runDown*proximal*proximal;
-      if(attachment==="seceding"&&t<.16)upper-=.018*(1-t/.16);
-
-      const centerWeight=Math.sin(Math.PI*t);
-      let localDepth=depth*(.48+.52*centerWeight);
-      if(shortTier>0)localDepth*=.82+.06*shortTier;
+      const upper=underside(r)-midY;
+      const localDepth=gillDepth(attachment,t,depth,shortTier);
 
       let edgeOffset=0;
       if(edge==="serrulate")edgeOffset=.018*Math.abs(Math.sin(t*Math.PI*16));
@@ -3561,19 +3569,11 @@ export class MycoSimEngine{
     const plateThickness={thin:.012,moderate:.022,broad:.034}[thicknessState]||.012;
     const plateDepth={shallow:.15,moderate:.25,deep:.37}[depthState]||.25;
 
-    const stipeRadius=.285;
-    const attach=this._agaricGillAttachmentProfile(type);
-    const innerMap={
-      free_gills:stipeRadius+.16,
-      seceding:stipeRadius+.105,
-      adnexed:stipeRadius+.055,
-      adnate:stipeRadius+.018,
-      sinuate:stipeRadius+.018,
-      emarginate:stipeRadius+.020,
-      subdecurrent:Math.max(.11,stipeRadius-.025),
-      decurrent:Math.max(.08,stipeRadius-.055)
-    };
-    const requestedInner=innerMap[type]??(stipeRadius+attach.freeGap+.018);
+    const stipe=this.objects.get("stipe");
+    const collar=this.objects.get("stipe_insertion");
+    const radius=stipe?.geometry.userData.radiusAt?.(.96)??.285;
+    const stipeRadius=Math.max(radius,collar?.geometry.parameters.radiusTop??0);
+    const requestedInner=stipeRadius+gillGap(type,this.secedingEarly);
     const safeInner=capState?.safeInnerRadius??.16;
     const safeOuter=capState?.safeOuterRadius??(capState?.radius?capState.radius*.94:1.48);
     const marginClearance=this._agaricGillMarginClearance(capState?.margin||this.variants.agaric_margin,capState?.radius||1.62);
@@ -3597,17 +3597,6 @@ export class MycoSimEngine{
       fullGillCount:fullCount
     };
 
-    const fullSpecs=[];
-    for(let i=0;i<fullCount;i++){
-      const theta=i/fullCount*Math.PI*2;
-      const spec=this._agaricoidGillPlateGeometry({
-        start:inner,end:outer,theta,capState,depth:plateDepth,thickness:plateThickness,
-        attachment:type,edge:edgeState,shortTier:0
-      });
-      fullSpecs.push({theta,spec});
-    }
-    // Plates use one shared reference geometry per attachment state; per-angle vertical
-    // placement follows the generated pileus underside.
     const referenceFull=this._agaricoidGillPlateGeometry({
       start:inner,end:outer,theta:0,capState,depth:plateDepth,thickness:plateThickness,
       attachment:type,edge:edgeState,shortTier:0
@@ -3637,7 +3626,7 @@ export class MycoSimEngine{
     let lamellulaCount=0;
     for(const tier of tiers){
       const entries=lamPlan.filter(x=>x.tier===tier);
-      const start=THREE.MathUtils.lerp(inner,outer,tier);
+      const start=THREE.MathUtils.lerp(stipeRadius,outer,tier);
       const tierIndex=Math.max(1,Math.round(tier*4));
       const spec=this._agaricoidGillPlateGeometry({
         start,end:outer,theta:0,capState,
@@ -3679,11 +3668,38 @@ export class MycoSimEngine{
       marginClearance,
       marginState:capState?.margin||this.variants.agaric_margin||null,
       followsPileusUnderside:true,
-      descendsStipe:attach.descending,
-      notched:attach.notched,
-      detached:attach.detached
+      descendsStipe:["subdecurrent","decurrent"].includes(type),
+      notched:["sinuate","emarginate"].includes(type),
+      detached:gillGap(type,this.secedingEarly)>0
     };
 
+    group.userData.stipeX=stipeX;
+    group.userData.stipeRadius=stipeRadius;
+    this.refreshGillAttachment=(value)=>{
+      // Preserve the group, the short gills, stage transforms, materials, clipping
+      // planes, selection and camera. Rebuild only the full-length blade geometry.
+      const start=stipeRadius+gillGap(value,this.secedingEarly);
+      const fresh=this._agaricoidGillPlateGeometry({start,end:outer,theta:0,capState,
+        depth:plateDepth,thickness:plateThickness,attachment:this.gillAmbiguous?"ambiguous_notch":value,edge:edgeState});
+      fullMesh.geometry.dispose();
+      fullMesh.geometry=fresh.geo;
+      for(let i=0;i<fullCount;i++){
+        const theta=i/fullCount*Math.PI*2;
+        const mid=fresh.mid;
+        dummy.position.set(stipeX+Math.cos(theta)*mid,capState.undersideHeight(mid,theta),Math.sin(theta)*mid);
+        dummy.rotation.set(0,-theta,0);
+        dummy.updateMatrix();
+        fullMesh.setMatrixAt(i,dummy.matrix);
+      }
+      fullMesh.instanceMatrix.needsUpdate=true;
+      fullMesh.computeBoundingSphere();
+      const label=attachments[value][0]+" gills";
+      Object.assign(group.userData,{attachmentType:value,knowledgeId:value,label});
+      Object.assign(fullMesh.userData,{attachmentType:value,knowledgeId:value,label,hoverLabel:label});
+      Object.assign(group.userData.attachmentGeometry,{innerRadius:start,
+        descendsStipe:["decurrent","subdecurrent"].includes(value),
+        notched:["sinuate","emarginate"].includes(value),detached:gillGap(value,this.secedingEarly)>0});
+    };
     this.root.add(group);this.objects.set("hymenophore",group);
   }
 
