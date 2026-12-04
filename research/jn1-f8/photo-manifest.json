@@ -1,0 +1,1679 @@
+{
+  "order": "JHA-JN1-F8-001",
+  "workchat": "Workchat 2.0",
+  "accession": "JN1-F8",
+  "review_date": "2026-12-03",
+  "baseline": "2d6289f34fc2353f919dcc90730a403be389551a",
+  "sources": [
+    {
+      "id": "SP-01",
+      "filename": "JN1-F8SP.JPG",
+      "bytes": 332729,
+      "sha256": "90295190d11e8e21555fabc1f24ae713de6d7afec1a77ab4ae022ac7e5f21583",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "evidence": "macroscopic spore print",
+      "view": "Deposit on foil; master-embedded JPEG, upstream camera file unknown",
+      "accession_basis": "Master mapping and handwritten JN1 F8 label",
+      "disposition": "already present",
+      "parent": null,
+      "capture_time": null,
+      "capture_time_basis": null,
+      "credit": "Historical Atlas master; individual photographer unrecorded",
+      "release": "Existing public Atlas asset",
+      "preserved_at": "assets/originals/JN1-F8SP.JPG",
+      "gallery": "/#JN1-F8",
+      "verification": "Bytes retrieved, SHA-256 computed and pixels decoded"
+    },
+    {
+      "id": "SP-01-T",
+      "filename": "JN1-F8SP.jpg",
+      "bytes": 108722,
+      "sha256": "3a29f7e2039d2b66e9ab0dfcf9ebddda8992d02cee463162791f245223f0f87e",
+      "dimensions": [
+        1000,
+        750
+      ],
+      "evidence": "display thumbnail",
+      "view": "1000-pixel Atlas preview; historical processing parameters unrecorded",
+      "accession_basis": "Existing thumbnail of SP-01",
+      "disposition": "already present",
+      "parent": "SP-01",
+      "capture_time": null,
+      "capture_time_basis": null,
+      "credit": "Historical Atlas master; individual photographer unrecorded",
+      "release": "Existing public Atlas asset",
+      "preserved_at": "assets/thumbs/JN1-F8SP.jpg",
+      "gallery": "/#JN1-F8",
+      "verification": "Bytes retrieved, SHA-256 computed and pixels decoded"
+    },
+    {
+      "id": "LAB-01",
+      "filename": "JN1-F8.JPG",
+      "bytes": 698966,
+      "sha256": "a48d5ba2924b058a0e7b11c7ecd68ead8546cd9b8c9eaed043cf3bc496628b9d",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "evidence": "fruiting-body macro",
+      "view": "Upper cap, stipe and cut piece",
+      "accession_basis": "Handwritten accession label and existing verified laboratory catalog mapping",
+      "disposition": "already present",
+      "parent": null,
+      "capture_time": null,
+      "capture_time_basis": null,
+      "credit": "Individual photographer unrecorded",
+      "release": "Owner cleared this laboratory view for public release on December 3, 2026.",
+      "preserved_at": "Private project Drive archive",
+      "gallery": "/#JN1-F8",
+      "verification": "Bytes retrieved, SHA-256 computed and pixels decoded",
+      "display_copy": "assets/jn1-f8/specimen/jn1-f8.webp"
+    },
+    {
+      "id": "LAB-02",
+      "filename": "JN1-F8V2.JPG",
+      "bytes": 688652,
+      "sha256": "bebc33e7dbb298df64f15e954a3335a7f50d00c22337502d5d4b6ee13c56bc46",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "evidence": "fruiting-body macro",
+      "view": "Underside, stipe and cut section",
+      "accession_basis": "Handwritten accession label and existing verified laboratory catalog mapping",
+      "disposition": "already present",
+      "parent": null,
+      "capture_time": null,
+      "capture_time_basis": null,
+      "credit": "Individual photographer unrecorded",
+      "release": "Owner cleared this laboratory view for public release on December 3, 2026.",
+      "preserved_at": "Private project Drive archive",
+      "gallery": "/#JN1-F8",
+      "verification": "Bytes retrieved, SHA-256 computed and pixels decoded",
+      "display_copy": "assets/jn1-f8/specimen/jn1-f8v2.webp"
+    },
+    {
+      "id": "SPM-01",
+      "filename": "JN1-F8 SPM (1).png",
+      "bytes": 2414048,
+      "sha256": "5a125cdace3c38b7e271f87b2c0b929e112ca9dc68dedfdf40bcef4ba0bb2898",
+      "dimensions": [
+        1087,
+        806
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Clean source field; matching annotated export is image 5.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": null,
+      "field": "A",
+      "annotated": false,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (1).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-01.webp",
+        "bytes": 142442,
+        "sha256": "199c2ba1c25c64ba1210b1bebda0b78e3014fc0edfd7cf0757f2eef20cd562e5",
+        "dimensions": [
+          680,
+          504
+        ],
+        "parent": "SPM-01",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "SPM-02",
+      "filename": "JN1-F8 SPM (2).png",
+      "bytes": 2452299,
+      "sha256": "37bfc13fdf0798ecd5302b851362bca5020c06b375405fee4392ea715eff33c4",
+      "dimensions": [
+        1079,
+        803
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Clean source field; matching annotated export is image 6.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": null,
+      "field": "B",
+      "annotated": false,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (2).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-02.webp",
+        "bytes": 153858,
+        "sha256": "e8aa95b4bc977cd40b022e588d7dae89e6bf23d7f665284d87c937796b60d56c",
+        "dimensions": [
+          680,
+          506
+        ],
+        "parent": "SPM-02",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "SPM-03",
+      "filename": "JN1-F8 SPM (3).png",
+      "bytes": 2423618,
+      "sha256": "4144324e5aedf0e2949f2d7b61514ec869313c14b97af4707a109ef80971568c",
+      "dimensions": [
+        1083,
+        810
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Clean source field; matching annotated export is image 7.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": null,
+      "field": "C",
+      "annotated": false,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (3).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-03.webp",
+        "bytes": 138732,
+        "sha256": "ecdc2b7baeaf26f8b2110e2f8e9ddef009d49eb4fcb8bf8236eb85db352c0e43",
+        "dimensions": [
+          680,
+          509
+        ],
+        "parent": "SPM-03",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "SPM-04",
+      "filename": "JN1-F8 SPM (4).png",
+      "bytes": 2433929,
+      "sha256": "b8dbecfc6730f37784d7a5a6a85ceb1a4d443630971636e3247360a0b789de01",
+      "dimensions": [
+        1084,
+        814
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Clean source field; no annotated counterpart supplied.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": null,
+      "field": "D",
+      "annotated": false,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (4).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-04.webp",
+        "bytes": 132696,
+        "sha256": "79b5baa8485a109b4f8578314f15860d05904d8de48aea241750cfa568d9bfc5",
+        "dimensions": [
+          680,
+          511
+        ],
+        "parent": "SPM-04",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "SPM-05",
+      "filename": "JN1-F8 SPM (5).png",
+      "bytes": 2171205,
+      "sha256": "2da52a7898f0c6a6d47cc47b9ceb50c0ec36dd0f91b04503208ebf898c6db681",
+      "dimensions": [
+        1091,
+        806
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Original annotated export; same field as source image 1.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": "SPM-01",
+      "field": "A",
+      "annotated": true,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (5).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-05.webp",
+        "bytes": 141020,
+        "sha256": "7e158f3932e770d0782cda5e8eb80dd57368d5eda637b2cdf224bd774c030844",
+        "dimensions": [
+          680,
+          502
+        ],
+        "parent": "SPM-05",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "SPM-06",
+      "filename": "JN1-F8 SPM (6).png",
+      "bytes": 2085650,
+      "sha256": "a2e36906db0bd4faf0629f81d8f33868337fecbf8d6cfe3c809874da8a40a3b1",
+      "dimensions": [
+        1089,
+        813
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Original annotated export; same field as source image 2.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": "SPM-02",
+      "field": "B",
+      "annotated": true,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (6).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-06.webp",
+        "bytes": 147238,
+        "sha256": "4bff6f4c238f910b59f08c179878dd222bb6597eb404059e6f3dd5d3fb4cf122",
+        "dimensions": [
+          680,
+          508
+        ],
+        "parent": "SPM-06",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "SPM-07",
+      "filename": "JN1-F8 SPM (7).png",
+      "bytes": 2168690,
+      "sha256": "2a712447f0e2409f42859b3f00e5ed6f66827fdc77ae727a2da4c7aed3dd9b40",
+      "dimensions": [
+        1090,
+        808
+      ],
+      "evidence": "spore-print microscopy",
+      "view": "Original annotated export; same field as source image 3.",
+      "accession_basis": "Original accession filename; researcher supplied as the corrected JN1-F8 batch in Workchat 2.0.",
+      "disposition": "newly ingested",
+      "parent": null,
+      "related_clean_field": "SPM-03",
+      "field": "C",
+      "annotated": true,
+      "capture_time": null,
+      "credit": "Ryan Schuren",
+      "release": "Researcher-supplied batch for JHA-JN1-F8-001 public integration",
+      "preserved_at": "assets/jn1-f8/microscopy/JN1-F8 SPM (7).png",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and repository copy decode and are byte-identical.",
+      "thumbnail": {
+        "path": "assets/jn1-f8/microscopy/thumbs/jn1-f8-spm-07.webp",
+        "bytes": 136860,
+        "sha256": "9b79b7cfaf1983fbc7a2a906f5e9b23c8f76f6435d589a40ec9e1f42f6494ebd",
+        "dimensions": [
+          680,
+          504
+        ],
+        "parent": "SPM-07",
+        "operation": "Proportional Lanczos resize, RGB WebP at quality 82; source orientation, framing and PNG retained."
+      }
+    },
+    {
+      "id": "LAB-WEB-1",
+      "filename": "jn1-f8.webp",
+      "bytes": 321414,
+      "sha256": "e4211495171476b453c8dc7bbb0a76566ed7ff30ce4afe53435601462e147288",
+      "dimensions": [
+        1780,
+        1110
+      ],
+      "evidence": "public laboratory derivative",
+      "parent": "LAB-01",
+      "view": "Crop at native resolution to the labeled specimen and cut material. Encode WebP at quality 91, method 6, without ancillary metadata.",
+      "crop_box": [
+        160,
+        186,
+        1940,
+        1296
+      ],
+      "accession_basis": "Public promotion of a label-verified archive view in PR 99.",
+      "disposition": "already present",
+      "capture_time": null,
+      "credit": "Individual photographer unrecorded",
+      "release": "Owner cleared this laboratory view for public release on December 3, 2026.",
+      "preserved_at": "assets/jn1-f8/specimen/jn1-f8.webp",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and derivative checksums from PR 99; public web derivative retrieved in this workchat."
+    },
+    {
+      "id": "LAB-WEB-2",
+      "filename": "jn1-f8v2.webp",
+      "bytes": 366262,
+      "sha256": "3082a4dc1695733174c4d58807ea4efd95c62cf10d1793baeb600284d430200c",
+      "dimensions": [
+        2002,
+        1115
+      ],
+      "evidence": "public laboratory derivative",
+      "parent": "LAB-02",
+      "view": "Crop at native resolution to the labeled specimen and cut material. Encode WebP at quality 91, method 6, without ancillary metadata.",
+      "crop_box": [
+        46,
+        165,
+        2048,
+        1280
+      ],
+      "accession_basis": "Public promotion of a label-verified archive view in PR 99.",
+      "disposition": "already present",
+      "capture_time": null,
+      "credit": "Individual photographer unrecorded",
+      "release": "Owner cleared this laboratory view for public release on December 3, 2026.",
+      "preserved_at": "assets/jn1-f8/specimen/jn1-f8v2.webp",
+      "gallery": "/#JN1-F8",
+      "verification": "Source and derivative checksums from PR 99; public web derivative retrieved in this workchat."
+    },
+    {
+      "id": "MASTER-SP",
+      "filename": "image327.jpg",
+      "bytes": 332729,
+      "sha256": "90295190d11e8e21555fabc1f24ae713de6d7afec1a77ab4ae022ac7e5f21583",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "evidence": "Embedded source occurrence",
+      "parent": "SP-01",
+      "accession_basis": "Verified JN1-F8 master/PDF matching in PR 99.",
+      "disposition": "exact duplicate mapped",
+      "capture_time": null,
+      "credit": null,
+      "release": "Document occurrence only",
+      "preserved_at": "Established project master/reference document, recorded by PR 99",
+      "gallery": null,
+      "verification": "Checksum and association inherited from the concurrent verified source ledger."
+    },
+    {
+      "id": "REF-PDF-SP",
+      "filename": "ref-1568.jpeg",
+      "bytes": 332700,
+      "sha256": "6a18531b1b7d8fd1ca3915ce8304015c477b225954151e5ac142ebb217e8644b",
+      "dimensions": [
+        2048,
+        1536
+      ],
+      "evidence": "Secondary document rendition of the SP capture",
+      "parent": "SP-01",
+      "accession_basis": "Verified JN1-F8 master/PDF matching in PR 99.",
+      "disposition": "already present",
+      "capture_time": null,
+      "credit": null,
+      "release": "Document occurrence only",
+      "preserved_at": "Established project master/reference document, recorded by PR 99",
+      "gallery": null,
+      "verification": "Checksum and association inherited from the concurrent verified source ledger."
+    }
+  ],
+  "counts": {
+    "scope": "32 source occurrences across the two Workchats. Includes the master-embedded JPEG duplicate, the separate PDF rendition, two pre-existing WebP exhibit files, eight held field captures and nine excluded AN2-F8 uploads. The seven newly generated WebP previews are outputs.",
+    "occurrences": 32,
+    "source_photographs": 18,
+    "identified_photographs": 14,
+    "field_candidates_awaiting_assignment": 4,
+    "already_present": 7,
+    "newly_ingested": 7,
+    "exact_duplicates": 1,
+    "held": 8,
+    "excluded": 9,
+    "unreadable": 0,
+    "gallery_before": 1,
+    "gallery_after": 10,
+    "source_derivative_occurrences": 7,
+    "new_display_derivatives": 7,
+    "original_source_files_added": 7,
+    "unique_microscopy_fields": 4,
+    "unique_acquisition_fields_or_candidate_photographs": 15,
+    "display_derivatives": 10,
+    "source_annotated_exports": 3,
+    "gallery_at_integration_parent": 3,
+    "input_derivative_definition": "Six public or archival derivatives (three annotated PNG exports, two lab WebPs, one PDF rendition) plus the historical print thumbnail = seven.",
+    "source_dates_note": "Review December 3, 2026 in America/New_York.",
+    "public_source_rows": 15
+  },
+  "measurement_evidence": {
+    "title": "JN1-F8 spore-print microscopy",
+    "equipment": {
+      "microscope": "Motic BA310",
+      "camera": "Moticam 2300",
+      "objective": "Motic EF-N Plan 100× oil immersion",
+      "magnification_objective_x": 100,
+      "display_magnification": null,
+      "calibration_status": "Owner reports calibration at the 100× objective. Micrometre values are transcribed from the original overlays. A calibration reference and pixel scale were not supplied.",
+      "preparation": "Spore print; mount method and stain unrecorded.",
+      "mount_medium": null
+    },
+    "summary": [
+      {
+        "label": "Photographic evidence",
+        "value": "Seven original PNG exports cover four fields. Three fields have both a clean and a measured view. The fourth has a clean view only. Numerous elongated, ellipsoidal profiles are visible, often closely packed and overlapping."
+      },
+      {
+        "label": "Researcher observation",
+        "value": "December 3 notes describe fairly even ends, smooth walls, occasional slight curvature and thin-appearing walls. Wall thickness was not established numerically."
+      },
+      {
+        "label": "Interpretable length spans",
+        "value": "21 spans; 8.63–12.19 µm. Median 10.33 µm. Researcher-reported calibration."
+      },
+      {
+        "label": "Interpretable width spans",
+        "value": "56 spans; 2.39–4.36 µm. Median 3.19 µm. Researcher-reported calibration."
+      }
+    ],
+    "measurement_note": "98 visible callouts; 97 complete numerical readouts. Counts refer to annotations. Only spans with interpretable axes enter the descriptive summaries.",
+    "measurements": [
+      {
+        "id": "F5-L1",
+        "label": "L1",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "3.60",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L2",
+        "label": "L2",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "3.39",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L3",
+        "label": "L3",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "10.33",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F5-L4",
+        "label": "L4",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.76",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F5-L5",
+        "label": "L5",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "9.46",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F5-L6",
+        "label": "L6",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.53",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L7",
+        "label": "L7",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "9.20",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F5-L8",
+        "label": "L8",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.39",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L9",
+        "label": "L9",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "4.00",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L10",
+        "label": "L10",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "10.61",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F5-L11",
+        "label": "L11",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.51",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F5-L12",
+        "label": "L12",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.39",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L13",
+        "label": "L13",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "9.76",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F5-L14",
+        "label": "L14",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "9.98",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F5-L15",
+        "label": "L15",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.81",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L16",
+        "label": "L16",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "9.24",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F5-L17",
+        "label": "L17",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "3.33",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L19",
+        "label": "L19",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "0.59",
+        "units": "µm",
+        "axis": "feature",
+        "status": "review",
+        "note": "Short span, 0.59 µm. The image does not establish a wall-thickness measurement."
+      },
+      {
+        "id": "F5-L20",
+        "label": "L20",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "3.49",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L21",
+        "label": "L21",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.92",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L22",
+        "label": "L22",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "3.29",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L23",
+        "label": "L23",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "10.39",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F5-L24",
+        "label": "L24",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.63",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L25",
+        "label": "L25",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "3.64",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F5-L26",
+        "label": "L26",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.97",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L27",
+        "label": "L27",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.59",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F5-L28",
+        "label": "L28",
+        "image_sequence": 5,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(5).png",
+        "displayed_value": "2.86",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L1",
+        "label": "L1",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.43",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L2",
+        "label": "L2",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "9.92",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F6-L3",
+        "label": "L3",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.99",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L4",
+        "label": "L4",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "11.31",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F6-L5",
+        "label": "L5",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.40",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L6",
+        "label": "L6",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.88",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L7",
+        "label": "L7",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "10.53",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F6-L8",
+        "label": "L8",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.01",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L9",
+        "label": "L9",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.79",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L10",
+        "label": "L10",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.29",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L11",
+        "label": "L11",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.52",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L12",
+        "label": "L12",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.21",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L13",
+        "label": "L13",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "9.55",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F6-L14",
+        "label": "L14",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.26",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L15",
+        "label": "L15",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.99",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L16",
+        "label": "L16",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.21",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L17",
+        "label": "L17",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "8.70",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L18",
+        "label": "L18",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.55",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L19",
+        "label": "L19",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.70",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L20",
+        "label": "L20",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.23",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L21",
+        "label": "L21",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.77",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L22",
+        "label": "L22",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.98",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Foreground callout partly covers this label. Readout legible; anatomical assignment unresolved."
+      },
+      {
+        "id": "F6-L23",
+        "label": "L23",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "11.01",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F6-L24",
+        "label": "L24",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.81",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L25",
+        "label": "L25",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.78",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L26",
+        "label": "L26",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "10.79",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F6-L27",
+        "label": "L27",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.67",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L28",
+        "label": "L28",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.19",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L29",
+        "label": "L29",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.81",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L30",
+        "label": "L30",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "4.36",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L31",
+        "label": "L31",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.02",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L32",
+        "label": "L32",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.76",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L33",
+        "label": "L33",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.99",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L34",
+        "label": "L34",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.29",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L35",
+        "label": "L35",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.02",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L36",
+        "label": "L36",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.92",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L37",
+        "label": "L37",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.18",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L38",
+        "label": "L38",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.66",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L39",
+        "label": "L39",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.17",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L40",
+        "label": "L40",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.46",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F6-L41",
+        "label": "L41",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.44",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L42",
+        "label": "L42",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "3.19",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F6-L43",
+        "label": "L43",
+        "image_sequence": 6,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(6).png",
+        "displayed_value": "2.51",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F7-L1",
+        "label": "L1",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "11.13",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L2",
+        "label": "L2",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.67",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L3",
+        "label": "L3",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "8.63",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L4",
+        "label": "L4",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "2.41",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L5",
+        "label": "L5",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "10.36",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L6",
+        "label": "L6",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "11.44",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-partial-7",
+        "label": "…7 (partly occluded)",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "2.76",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Foreground callout partly covers this label. Readout legible; anatomical assignment unresolved."
+      },
+      {
+        "id": "F7-L8",
+        "label": "L8",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "4.12",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L9",
+        "label": "L9",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.80",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L10",
+        "label": "L10",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "10.01",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F7-L11",
+        "label": "L11",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.39",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L12",
+        "label": "L12",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "12.19",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L13",
+        "label": "L13",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": null,
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Label extends past the right edge. Only the prefix “10” is visible; the value is unresolved."
+      },
+      {
+        "id": "F7-L14",
+        "label": "L14",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.32",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F7-L15",
+        "label": "L15",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "11.25",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L16",
+        "label": "L16",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "10.12",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L17",
+        "label": "L17",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.03",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L18",
+        "label": "L18",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.07",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L19",
+        "label": "L19",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "8.35",
+        "units": "µm",
+        "axis": "unresolved",
+        "status": "review",
+        "note": "Readout transcribed; endpoints or anatomical assignment require review."
+      },
+      {
+        "id": "F7-L20",
+        "label": "L20",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "2.51",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L21",
+        "label": "L21",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "2.80",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L22",
+        "label": "L22",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "10.19",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L23",
+        "label": "L23",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "9.73",
+        "units": "µm",
+        "axis": "length",
+        "status": "accepted",
+        "note": "Longitudinal span visible on a spore."
+      },
+      {
+        "id": "F7-L24",
+        "label": "L24",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "2.96",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L25",
+        "label": "L25",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.09",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L26",
+        "label": "L26",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.65",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L27",
+        "label": "L27",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.58",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      },
+      {
+        "id": "F7-L28",
+        "label": "L28",
+        "image_sequence": 7,
+        "source_url": "assets/jn1-f8/microscopy/JN1-F8%20SPM%20(7).png",
+        "displayed_value": "3.71",
+        "units": "µm",
+        "axis": "width",
+        "status": "accepted",
+        "note": "Transverse span visible on a spore."
+      }
+    ],
+    "paired_spores": [],
+    "accepted_span_statistics_um": {
+      "length": {
+        "annotations": 21,
+        "min": 8.63,
+        "max": 12.19,
+        "mean": 10.346,
+        "median": 10.33
+      },
+      "width": {
+        "annotations": 56,
+        "min": 2.39,
+        "max": 4.36,
+        "mean": 3.183,
+        "median": 3.19
+      }
+    },
+    "review_notes": [
+      "No same-spore length and width pair was independently verified. Q and an independent spore count remain unreported.",
+      "Overlapping or clipped callouts remain flagged. An index gap does not supply a missing measurement.",
+      "Clean and annotated matches were identified from matching spore arrangements. They represent repeated views of a field."
+    ],
+    "provenance": [
+      {
+        "label": "Accession source and measurement manifest",
+        "url": "research/jn1-f8/photo-manifest.json"
+      }
+    ]
+  },
+  "search_scope": [
+    "Current Atlas, reachable repository history and remote branches; existing image paths and two historical inventories",
+    "Connected research file and attachment indexes, including accession spelling variants",
+    "JN1 2026 field archive, including 278 HEIC stills; the JN1-F8 sequence ends before the labelled JN1-F9 series",
+    "Verified laboratory source directory and same-named empty directory; no accession-linked slide or calibration export located",
+    "Nine supplied PNGs with AN2-F8 filenames were decoded and excluded from JN1-F8. Their readouts were not transferred across accessions.",
+    "Seven corrected, researcher-supplied JN1-F8 microscopy PNGs were decoded and inspected."
+  ],
+  "outstanding": [
+    "Separate December 3 macroscopic print photograph (if captured), additional off-device images or measurement exports; historical and December print preparations are not positively linked.",
+    "Calibration evidence for the reported configuration",
+    "Offline lab computer, blue USB and TTW SD were unavailable; remaining file counts unknown",
+    "Eight field frames remain held for public release and credit. Four of them also require explicit sequence attribution."
+  ],
+  "source_history": "Historical photo and thumbnail agree with the November 26 master reconciliation. Both lab JPEG checksums agree with the November 20 media inventory. Repeated catalog references refer to the same source files.",
+  "source_dates": "Review and retrieval December 3, 2026. Original import and first publication dates unverified. Capture timestamps, where available, are from the source bytes.",
+  "provenance": "The two archive photographs and their published WebP copies were reconciled to PR 99. Source private originals remain in project storage. The Atlas record retains the established historical print, both lab views and the seven supplied microscopy PNG exports.",
+  "integration_parent": "d3063686deeb419fad90dd378662d54870c6c522",
+  "prior_release": {
+    "pull_request": 99,
+    "commit": "d3063686deeb419fad90dd378662d54870c6c522",
+    "deployment": "dep-dc921nmtlv9c73bprvbg",
+    "manifest": "research/jn1-f8/photo-consolidation.json",
+    "gallery_entries": 3
+  },
+  "field_sources": [
+    {
+      "fields": [
+        "Spore print / macroscopic deposit",
+        "Color"
+      ],
+      "source": "Ryan Schuren, Rutgers Mycology Visual Specimen Atlas, ACTIVE MASTER, 422 records, JN1-F8. Also preserved in Fungal Specimen Identification Atlas, JN1-F8, pages 521–522 of the PDF rendition.",
+      "observation": "The historical print shows a broad salmon-pink to pinkish-brown deposit with a dense, fine radial pattern."
+    },
+    {
+      "fields": [
+        "Spore print / macroscopic deposit",
+        "Spores",
+        "Microscopy",
+        "Microscopy setup"
+      ],
+      "source": "Ryan Schuren, JN1-F8 laboratory description, December 3, 2026. Schuren confirms authorship of his recorded observations.",
+      "observation": "Auburn-brown, cap-like print; abundant, closely packed, predominantly ellipsoidal spores with fairly even ends, smooth, thin-appearing walls and occasional slight curvature. The link between the two described print preparations remains open."
+    },
+    {
+      "fields": [
+        "Growth / description",
+        "Cap / Pileus",
+        "Hymenophore",
+        "Stem / Stipe",
+        "Context / flesh"
+      ],
+      "source": "The two accession-labelled laboratory images already published under PR 99.",
+      "observation": "Visual descriptions from the released laboratory views retain their existing evidence and credit."
+    },
+    {
+      "fields": [
+        "Size",
+        "Dimensions",
+        "Microscopy measurements"
+      ],
+      "source": "Ryan Schuren, JN1-F8 SPM (1)–(7), especially the Motic overlays in (5)–(7); Rutgers_Mycology_Measurements_Master.xlsx, Rutgers Measurements, rows 1–88.",
+      "observation": "Spore measurements are recorded in µm. The workbook has no matched JN1-F8 fruit-body measurement. Cap and stipe dimensions remain unresolved."
+    },
+    {
+      "fields": [
+        "Veil",
+        "Base / Substrate",
+        "Identification"
+      ],
+      "source": "Review of the JN1-F8 sections of the two Atlases and the released specimens and microscopy images.",
+      "observation": "No accession-specific veil character, field substrate or species determination established by these sources."
+    }
+  ],
+  "public_manifest_scope": "The public manifest describes the released sources and their documented relationships. The complete 32-occurrence reconciliation, including held and out-of-scope files, is retained in the project evidence ledger."
+}
