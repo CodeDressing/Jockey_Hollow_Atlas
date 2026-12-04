@@ -11,7 +11,7 @@
   const passageState = new WeakMap();
   const buttons = [];
   const attributes = ['title', 'aria-label', 'placeholder', 'alt'];
-  const skip = 'script,style,code,pre,textarea,svg,canvas,[contenteditable="true"],[data-atlas-switch],.drive-source,#viewerName';
+  const skip = 'script,style,code,pre,textarea,svg,canvas,[contenteditable="true"],[data-atlas-switch],[data-atlas-reader],.drive-source,#viewerName';
   const templates = [
     [/^(\d+) of (\d+) records · (\d+) master \+ (\d+) research archive$/, '$1 von $2 Datensätzen · $3 Stammdatensätze + $4 Forschungsarchiv'],
     [/^· (\d+) RECORDS$/, '· $1 DATENSÄTZE'],

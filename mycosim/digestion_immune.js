@@ -71,15 +71,15 @@ stages.forEach((stage,i)=>{const b=document.createElement("button");b.textConten
 const buttons=[...steps.querySelectorAll("button")];
 function stop(){playing=false;if(interval!==null){clearInterval(interval);interval=null;}}
 function render(){const s=stages[index];panel.querySelector("#bio-progress").textContent="STEP "+(index+1)+" OF "+stages.length+" · "+s[1];panel.querySelector("#bio-title").textContent=s[0];panel.querySelector("#bio-detail").textContent=s[2];panel.querySelector("#bio-evidence").textContent="Evidence: "+s[3];diagram.forEach((n,i)=>i===index?n.setAttribute("aria-current","step"):n.removeAttribute("aria-current"));buttons.forEach((n,i)=>i===index?n.setAttribute("aria-current","step"):n.removeAttribute("aria-current"));const playButton=panel.querySelector('[data-bio="play"]');playButton.textContent=playing?"⏸ Pause":"▶ Play";playButton.setAttribute("aria-pressed",String(playing));}
-function setStage(i){stop();if("speechSynthesis" in window)speechSynthesis.cancel();index=Math.min(stages.length-1,Math.max(0,i));render();}
+function setStage(i){stop();if(window.AtlasReader?.supported)window.AtlasReader.stop();index=Math.min(stages.length-1,Math.max(0,i));render();}
 diagram.forEach((n,i)=>{n.addEventListener("click",()=>setStage(i));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setStage(i);}});});
 panel.querySelector('[data-bio="prev"]').onclick=()=>setStage(index-1);
 panel.querySelector('[data-bio="next"]').onclick=()=>setStage(index+1);
-panel.querySelector('[data-bio="reset"]').onclick=()=>{setStage(0);if("speechSynthesis" in window)speechSynthesis.cancel();};
+panel.querySelector('[data-bio="reset"]').onclick=()=>{setStage(0);if(window.AtlasReader?.supported)window.AtlasReader.stop();};
 panel.querySelector('[data-bio="play"]').onclick=()=>{if(playing){stop();render();return;}if(index===stages.length-1)index=0;playing=true;render();interval=setInterval(()=>{if(index===stages.length-1){stop();render();return;}index++;render();},4000);};
-panel.querySelector('[data-bio="read"]').onclick=()=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const s=stages[index],utterance=new SpeechSynthesisUtterance(s[0]+". "+s[2]+". Evidence: "+s[3]);utterance.rate=.86;speechSynthesis.speak(utterance);};
+panel.querySelector('[data-bio="read"]').onclick=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const s=stages[index],utterance=window.AtlasReader.makeUtterance(s[0]+". "+s[2]+". Evidence: "+s[3]);utterance.rate=.86;window.AtlasReader.speak(utterance);};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){stop();render();}});
-window.addEventListener("pagehide",()=>{stop();if("speechSynthesis" in window)speechSynthesis.cancel();},{once:true});
+window.addEventListener("pagehide",()=>{stop();if(window.AtlasReader?.supported)window.AtlasReader.stop();},{once:true});
 // Browser-side smoke tests. This runs only on explicit user action and restores the prior stage.
 const qaArea=document.createElement("div");
 qaArea.style.marginTop="12px";

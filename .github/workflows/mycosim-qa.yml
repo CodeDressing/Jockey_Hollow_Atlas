@@ -6,6 +6,10 @@ on:
     paths:
       - 'sandbox.html'
       - 'mycosim/**'
+      - 'atlas-reader.js'
+      - 'atlas-reader-worker.js'
+      - 'atlas-reader.css'
+      - 'tests/atlas-reader.cjs'
       - 'tests/mycosim-campaign.spec.mjs'
       - 'tests/mycosim-contracts.test.mjs'
       - '.github/workflows/mycosim-qa.yml'
@@ -45,6 +49,11 @@ jobs:
           done
           echo "Local web server did not start" >&2
           exit 1
+      - name: Test shared reader controls and cancellation
+        env:
+          ATLAS_TEST_URL: http://127.0.0.1:8765
+          ATLAS_BROWSER: chromium
+        run: node tests/atlas-reader.cjs
       - name: Test integrated simulation and responsive layout
         run: npx playwright test tests/mycosim-campaign.spec.mjs --browser=chromium --workers=1 --reporter=line,html --trace=retain-on-failure
       - name: Upload browser HTML report

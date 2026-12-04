@@ -37,11 +37,11 @@ function showError(err){
 }
 
 function speak(text){
-  if(!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
+  if(!(window.AtlasReader?.supported)) return;
+  window.AtlasReader.stop();
+  const u=window.AtlasReader.makeUtterance(text);
   u.rate=.92;u.pitch=1;u.lang="en-US";
-  speechSynthesis.speak(u);
+  window.AtlasReader.speak(u);
 }
 
 function setLearnerMode(mode){
@@ -134,11 +134,11 @@ function mountPresenter(){
     document.body.classList.toggle("mycosim-presenting",on);
     toggle.setAttribute("aria-pressed",on?"true":"false");
     toggle.textContent=on?"Exit classroom mode":"Enable classroom mode";
-    if(!on && "speechSynthesis" in window)speechSynthesis.cancel();
+    if(!on && window.AtlasReader?.supported)window.AtlasReader.stop();
   }
   toggle.addEventListener("click",()=>setPresent(!document.body.classList.contains("mycosim-presenting")));
   read.addEventListener("click",()=>speak($("#mycosim-presenter-prompt")?.textContent||""));
-  stop.addEventListener("click",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();});
+  stop.addEventListener("click",()=>{if(window.AtlasReader?.supported)window.AtlasReader.stop();});
   document.addEventListener("keydown",event=>{
     if(!document.body.classList.contains("mycosim-presenting"))return;
     if(event.altKey||event.ctrlKey||event.metaKey||event.target?.closest?.("input, textarea, select, [contenteditable]"))return;
@@ -427,6 +427,7 @@ function knowledgeForAnatomy(id){
 }
 
 function renderKnowledge(id,engine,{moveCamera=true}={}){
+  window.AtlasReader?.stop();
   currentKnowledge=getKnowledge(id);
   const path=getPathFor(currentProfile.id,id);
   breadcrumbs.innerHTML=path.map((pid,i)=>{

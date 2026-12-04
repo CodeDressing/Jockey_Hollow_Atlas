@@ -18,11 +18,11 @@ if(host&&!document.getElementById("myco-campaign")){
  ];
  const sel=panel.querySelector("#myco-step");
  steps.forEach((step,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=(i+1)+". "+step[1];sel.append(o);});
- function show(i){const next=Math.max(0,Math.min(i,steps.length-1));sel.value=String(next);panel.querySelector("#myco-detail").textContent=steps[next][2];panel.querySelector("#myco-evidence").textContent="Evidence: "+steps[next][3];}
+ function show(i){window.AtlasReader?.stop();const next=Math.max(0,Math.min(i,steps.length-1));sel.value=String(next);panel.querySelector("#myco-detail").textContent=steps[next][2];panel.querySelector("#myco-evidence").textContent="Evidence: "+steps[next][3];}
  sel.onchange=()=>show(Number(sel.value));
  panel.querySelector("#myco-prev").onclick=()=>show(Number(sel.value)-1);
  panel.querySelector("#myco-next").onclick=()=>show(Number(sel.value)+1);
- panel.querySelector("#myco-speak").onclick=()=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const x=steps[Number(sel.value)],u=new SpeechSynthesisUtterance(x[1]+". "+x[2]+". "+x[3]);u.rate=.87;speechSynthesis.speak(u);};
+ panel.querySelector("#myco-speak").onclick=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const x=steps[Number(sel.value)],u=window.AtlasReader.makeUtterance(x[1]+". "+x[2]+". "+x[3]);u.rate=.87;window.AtlasReader.speak(u);};
  show(0);
  const handoff={schema:"jha.mycosim.pathway.v1",source:"Jockey Hollow Atlas MycoSim",target:"Neural Systems Atlas",transport:"manual educational cross-reference",entries:steps.map(x=>({id:"jha:tv:"+x[0],name:x[1],evidence:x[3]})),warning:"Neither direct oral-to-receptor exposure nor clinical efficacy is established by this model."};
  let last="Campaign not yet executed.";

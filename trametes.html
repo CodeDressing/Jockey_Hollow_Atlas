@@ -21,8 +21,8 @@ button[aria-pressed=true]{background:#4c4028;border-color:#d9b56d;color:#fff0c1}
 .note{border-left:3px solid #bc9760;padding:8px 11px;background:#18201a;font-size:11px;line-height:1.5}
 #status{font-size:11px;color:#a8d5a9}
 @media(max-width:900px){main{display:block}#sceneWrap{position:relative;height:54dvh;min-height:350px}aside{border-left:0}header{position:relative}}
-</style><link rel="stylesheet" href="atlas-language.css"><script defer src="atlas-de.js"></script><script defer src="atlas-language.js"></script></head><body>
-<header><strong>MYCOSIM · TRAMETES VERSICOLOR · 3D TEACHING SCENE</strong><nav><a href="sandbox.html">← MycoSim Sandbox</a> <a href="./">Specimen Atlas</a></nav><span data-atlas-switch></span></header>
+</style><link rel="stylesheet" href="atlas-language.css"><script defer src="atlas-de.js"></script><script defer src="atlas-language.js"></script><link rel="stylesheet" href="atlas-reader.css"><script defer src="atlas-reader.js"></script></head><body>
+<header><strong>MYCOSIM · TRAMETES VERSICOLOR · 3D TEACHING SCENE</strong><nav><a href="sandbox.html">← MycoSim Sandbox</a> <a href="./">Specimen Atlas</a></nav><span data-atlas-switch></span><div data-atlas-reader-controls></div></header>
 <main><div id="sceneWrap"><canvas id="scene" aria-label="Rotatable 3D reconstruction of Turkey Tail brackets on a decaying hardwood log"></canvas><div id="hint">Drag rotate · pinch/wheel zoom · click a structure · right-drag pan</div></div>
 <aside><small style="color:#d9b56d">SPECIES LEARNING MODULE · PROCEDURAL RECONSTRUCTION</small><h1><i>Trametes versicolor</i></h1>
 <p>A research-informed, illustrative hardwood-log reconstruction. It is not a scan, exact microscopic model, field identification, or evidence that eating this species produces a clinical outcome.</p>
@@ -100,7 +100,7 @@ beta:["Fungal cell-wall β-glucans","Certain exposed fungal β-glucan configurat
 };
 const target={log:trunk,mycelium:myceliumGroup,pileus:brackets[8],margin:brackets[8],context:brackets[8],hymenophore:brackets[8],spores:brackets[8],beta:brackets[8]};
 let selected="pileus",transparent=false,exploded=false,life="mature";
-function choose(part){selected=part;const [name,desc]=descriptions[part];document.getElementById("detail").innerHTML="<strong>"+name+"</strong><p>"+desc+"</p><small style='color:#d9b56d'>Evidence: structural biology / experimental mechanism; not a clinical outcome claim</small>";
+function choose(part){if(selected!==part)window.AtlasReader?.stop();selected=part;const [name,desc]=descriptions[part];document.getElementById("detail").innerHTML="<strong>"+name+"</strong><p>"+desc+"</p><small style='color:#d9b56d'>Evidence: structural biology / experimental mechanism; not a clinical outcome claim</small>";
  document.querySelectorAll("[data-part]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.part===part)));}
 function stageUpdate(){const scale=life==="young"?.48:life==="old"?.93:1;brackets.forEach((g,i)=>{g.scale.setScalar(scale);g.position.copy(g.userData.home);if(exploded)g.position.add(new THREE.Vector3((i%9-4)*.075,.34+(Math.floor(i/9)*.24),.24));g.children[0].material=upperMat;});
  bark.opacity=transparent?.22:1;bark.transparent=transparent;bark.depthWrite=!transparent;
@@ -115,7 +115,7 @@ document.getElementById("cross").onclick=()=>{transparent=!transparent;stageUpda
 document.getElementById("explode").onclick=()=>{exploded=!exploded;stageUpdate()};
 document.getElementById("pores").onclick=()=>{choose("hymenophore");camera.position.set(1,-.45,7.5);controls.target.set(0,0,0);stageUpdate()};
 document.getElementById("mycelium").onclick=()=>{choose("mycelium");transparent=true;stageUpdate()};
-document.getElementById("read").onclick=()=>{if(!("speechSynthesis" in window))return; speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(descriptions[selected].join(". "));s.rate=.88;speechSynthesis.speak(s)};
+document.getElementById("read").onclick=()=>{if(!(window.AtlasReader?.supported))return; window.AtlasReader.stop();const s=window.AtlasReader.makeUtterance(descriptions[selected].join(". "));s.rate=.88;window.AtlasReader.speak(s)};
 document.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>{choose(b.dataset.part);if(selected==="mycelium")transparent=true;stageUpdate()});
 document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>{life=b.dataset.stage;stageUpdate()});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;

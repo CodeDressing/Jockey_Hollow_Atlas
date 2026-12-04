@@ -66,7 +66,7 @@ if(host&&!document.getElementById("tv-molecular")){
   section.dataset.playing=String(playing);section.querySelector('[data-m="play"]').setAttribute("aria-pressed",String(playing));
   section.querySelector('[data-m="play"]').textContent=playing?"⏸ Pause":"▶ Play";
  }
- function setStep(i){pause();if("speechSynthesis" in window)speechSynthesis.cancel();index=Math.max(0,Math.min(model.length-1,i));render();}
+ function setStep(i){pause();if(window.AtlasReader?.supported)window.AtlasReader.stop();index=Math.max(0,Math.min(model.length-1,i));render();}
  section.querySelector('[data-m="prev"]').onclick=()=>setStep(index-1);
  section.querySelector('[data-m="next"]').onclick=()=>setStep(index+1);
  section.querySelector('[data-m="reset"]').onclick=()=>setStep(0);
@@ -76,9 +76,9 @@ if(host&&!document.getElementById("tv-molecular")){
   playing=true;render();
   timer=setInterval(()=>{if(index===model.length-1){pause();render();return;}index++;render();},3500);
  };
- section.querySelector('[data-m="speak"]').onclick=()=>{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const m=model[index];const u=new SpeechSynthesisUtterance(m.title+". "+m.detail+". "+m.evidence);u.rate=.85;speechSynthesis.speak(u);};
+ section.querySelector('[data-m="speak"]').onclick=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const m=model[index];const u=window.AtlasReader.makeUtterance(m.title+". "+m.detail+". "+m.evidence);u.rate=.85;window.AtlasReader.speak(u);};
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){pause();render();}});
- window.addEventListener("pagehide",()=>{pause();if("speechSynthesis" in window)speechSynthesis.cancel();},{once:true});
+ window.addEventListener("pagehide",()=>{pause();if(window.AtlasReader?.supported)window.AtlasReader.stop();},{once:true});
  section.querySelector("#m-qa").onclick=()=>{
   const before=index,results=[],check=(n,pass)=>results.push({n,pass:!!pass});
   try{

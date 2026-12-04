@@ -61,7 +61,7 @@ pileus:["Zoned upper pileus","Thin overlapping fanlike brackets bear concentric 
 hymenophore:["Poroid hymenophore","The usually pale underside contains many minute pores that open into short tubes lined with fertile hymenium. Pores are represented here by a smooth proxy at this scale.","macroscopic reconstruction"],
 tubes:["Hymenial tubes","Magnified proxy representing tubes, basidia and basidiospore-bearing structures. Actual basidia and spores require microscopy.","magnified schematic proxy"]
 };
-function show(id){selected=id;const c=content[id]||content.pileus;info.textContent=c[0]+". "+c[1]+" Evidence / scale: "+c[2]+".";host.querySelectorAll("[data-tv-part]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tvPart===id)));}
+function show(id){if(selected!==id)window.AtlasReader?.stop();selected=id;const c=content[id]||content.pileus;info.textContent=c[0]+". "+c[1]+" Evidence / scale: "+c[2]+".";host.querySelectorAll("[data-tv-part]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tvPart===id)));}
 function visibility(){for(const [id,list] of parts){for(const o of list){o.visible=!hidden.has(id)&&(!isolated||id===selected);if(o.material){o.material.transparent=translucent&&id!=="pileus";o.material.opacity=translucent&&id!=="pileus"?.24:1;o.material.needsUpdate=true;}}}}
 const life=["Spore dispersal","Germination","Compatible hyphal interaction","Dikaryotic mycelium","Wood colonization","Primordia","Bracket development","Mature pore production","Spore release","Aging and decomposition"];
 const farm=["Forest","Verified identification","Harvest","Processing","Drying","Milling","Packaging","Consumption","Digestion","Microbiome","Immune recognition hypotheses","Evidence interpretation"];
@@ -107,7 +107,7 @@ host.querySelector("#tv-isolate").onclick=()=>{isolated=!isolated;visibility()};
 host.querySelector("#tv-hide").onclick=()=>{hidden.add(selected);visibility()};
 host.querySelector("#tv-transparent").onclick=()=>{translucent=!translucent;visibility()};
 host.querySelector("#tv-reset").onclick=()=>{hidden.clear();isolated=false;translucent=false;control.reset();visibility()};
-host.querySelector("#tv-speak").onclick=()=>{if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(info.textContent);u.rate=.86;speechSynthesis.speak(u)}};
+host.querySelector("#tv-speak").onclick=()=>{if(window.AtlasReader?.supported){window.AtlasReader.stop();const u=window.AtlasReader.makeUtterance(info.textContent);u.rate=.86;window.AtlasReader.speak(u)}};
 host.querySelector("#tv-immune").onclick=()=>{info.textContent="Mechanistic teaching link: accessible fungal β-glucan → Dectin-1/CLEC7A → hemITAM phosphorylation → SYK → CARD9–BCL10–MALT1 → IKK → NF-κB → context-dependent transcription. This is not proof the same cascade is activated by oral Turkey Tail powder."};
 const ro=new ResizeObserver(()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});ro.observe(canvas);
 canvas.addEventListener("pointerup",e=>{const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(pickables.filter(o=>o.visible),false);if(hits.length)show(hits[0].object.userData.part);});

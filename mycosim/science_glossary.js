@@ -10,10 +10,10 @@ if(host&&!document.getElementById("myco-science-terms")){
  host.prepend(section);
  let active=ENTRIES[0];
  const termTitle=section.querySelector("#myco-term-title"),termPron=section.querySelector("#myco-term-pron"),termDefinition=section.querySelector("#myco-term-definition");
- function selectTerm(label){const found=terms.get(label.toLowerCase());if(!found)return;active=found;termTitle.textContent=found[0];termPron.textContent="Pronunciation: "+found[1];termDefinition.textContent="Definition: "+found[2];}
- function speak(){if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(active[3]+". "+active[2]);utterance.lang="en-US";utterance.rate=.8;window.speechSynthesis.speak(utterance);}
+ function selectTerm(label){const found=terms.get(label.toLowerCase());if(!found)return;if(active!==found)window.AtlasReader?.stop();active=found;termTitle.textContent=found[0];termPron.textContent="Pronunciation: "+found[1];termDefinition.textContent="Definition: "+found[2];}
+ function speak(){if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const utterance=window.AtlasReader.makeUtterance(active[3]+". "+active[2]);utterance.lang="en-US";utterance.rate=.8;window.AtlasReader.speak(utterance);}
  section.querySelector("#myco-term-read").onclick=speak;
- section.querySelector("#myco-term-stop").onclick=()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();};
+ section.querySelector("#myco-term-stop").onclick=()=>{if(window.AtlasReader?.supported)window.AtlasReader.stop();};
  const searchInput=section.querySelector("#myco-term-search"),list=section.querySelector("#myco-term-list");
  function renderList(){const q=searchInput.value.trim().toLowerCase();list.replaceChildren();const found=ENTRIES.filter(e=>e[0].toLowerCase().includes(q)||e[2].toLowerCase().includes(q)).slice(0,24);for(const item of found){const btn=document.createElement("button");btn.type="button";btn.textContent=item[0];btn.onclick=()=>selectTerm(item[0]);list.append(btn);}if(!found.length)list.textContent="No matching entries.";}
  searchInput.addEventListener("input",renderList);selectTerm("Dectin-1");renderList();
@@ -53,5 +53,5 @@ if(host&&!document.getElementById("myco-science-terms")){
  });
  const coverage=document.querySelector("main")||host;
  scan(coverage);observer.observe(coverage,{subtree:true,childList:true,characterData:true});
- window.addEventListener("pagehide",()=>{observer.disconnect();if("speechSynthesis" in window)window.speechSynthesis.cancel();},{once:true});
+ window.addEventListener("pagehide",()=>{observer.disconnect();if(window.AtlasReader?.supported)window.AtlasReader.stop();},{once:true});
 }

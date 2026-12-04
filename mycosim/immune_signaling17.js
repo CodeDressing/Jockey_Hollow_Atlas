@@ -36,15 +36,15 @@ if(molecular&&!document.getElementById("myco-immune17")){
   for(const [id,value] of Object.entries(fields))lab.querySelector("#"+id).textContent=value;
   nodes.forEach((b,i)=>{if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
  }
- function select(next){index=Math.max(0,Math.min(IMMUNE_STEPS.length-1,next));window.speechSynthesis?.cancel?.();render();}
+ function select(next){index=Math.max(0,Math.min(IMMUNE_STEPS.length-1,next));window.AtlasReader?.stop();render();}
  lab.querySelector("#immune17-cell").onchange=e=>{cell=e.target.value;render();};
  lab.querySelector("#immune17-prev").onclick=()=>select(index-1);
  lab.querySelector("#immune17-next").onclick=()=>select(index+1);
  lab.querySelector("#immune17-read").onclick=()=>{
-  if(!("speechSynthesis" in window))return;
-  window.speechSynthesis.cancel();
-  const s=IMMUNE_STEPS[index],u=new SpeechSynthesisUtterance(s.title+". "+notes[cell]+". "+s.mechanism+". Evidence: "+s.evidence+". "+s.term+": "+s.definition);
-  u.rate=.83;u.lang="en-US";window.speechSynthesis.speak(u);
+  if(!(window.AtlasReader?.supported))return;
+  window.AtlasReader.stop();
+  const s=IMMUNE_STEPS[index],u=window.AtlasReader.makeUtterance(s.title+". "+notes[cell]+". "+s.mechanism+". Evidence: "+s.evidence+". "+s.term+": "+s.definition);
+  u.rate=.83;u.lang="en-US";window.AtlasReader.speak(u);
  };
  lab.querySelector("#immune17-anatomy").onclick=()=>{if(window.MycoSimWorkspace?.activate("anatomy"))document.getElementById("tv-anatomy3d")?.scrollIntoView({block:"start",behavior:"smooth"});};
  lab.querySelector("#immune17-qa").onclick=()=>{

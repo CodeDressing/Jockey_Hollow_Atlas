@@ -352,12 +352,11 @@ function glossaryText(value, preserveText=false){
 }
 
 function speakText(text,rate=.92,lang="en-US"){
-  if(!("speechSynthesis" in window))return false;
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(String(text||""));
+  if(!(window.AtlasReader?.supported))return false;
+  window.AtlasReader.stop();
+  const u=window.AtlasReader.makeUtterance(String(text||""));
   u.lang=lang;u.rate=rate;u.pitch=1;
-  speechSynthesis.speak(u);
-  return true;
+  return window.AtlasReader.speak(u);
 }
 
 function sectionReadButton(label="Read back"){
@@ -527,6 +526,7 @@ function renderList(){
 }
 function setCurrent(code){
   if(!data.some(x=>x.code===code))return;
+  if(current!==code)window.AtlasReader?.stop();
   current=code;
   if(window.location.hash.slice(1)!==encodeURIComponent(code))window.history.replaceState(null,'','#'+encodeURIComponent(code));
   renderList();

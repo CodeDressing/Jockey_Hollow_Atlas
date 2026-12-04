@@ -241,8 +241,8 @@ function applyVisibility(){
  section.querySelector('[data-action="isolate"]').setAttribute("aria-pressed",String(isolated));
  section.querySelector('[data-action="context"]').setAttribute("aria-pressed",String(transparent));
 }
-function select(id){if(!modes[mode].some(p=>p[0]===id))return;selected=id;describe();if(started)applyVisibility();}
-function changeMode(next){dynamics24Playing=false;dynamics24LastFrame=0;mode=next;selected=modes[mode][0][0];isolated=false;transparent=false;section.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));updatePicker();if(started)rebuild();else describe();}
+function select(id){if(!modes[mode].some(p=>p[0]===id))return;if(selected!==id)window.AtlasReader?.stop();selected=id;describe();if(started)applyVisibility();}
+function changeMode(next){if(mode!==next)window.AtlasReader?.stop();dynamics24Playing=false;dynamics24LastFrame=0;mode=next;selected=modes[mode][0][0];isolated=false;transparent=false;section.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));updatePicker();if(started)rebuild();else describe();}
 function applyMagnification(){
  // These are conceptual camera distances, not actual optical magnifications.
  const dist={overview:7,cell:4.5,molecular:2.7}[magnification]||7;
@@ -319,7 +319,7 @@ section.querySelector('[data-action="isolate"]').onclick=()=>{isolateActivationC
 section.querySelector('[data-action="context"]').onclick=()=>{transparent=!transparent;applyVisibility();};
 section.querySelector('[data-action="focus"]').onclick=focus;
 section.querySelector('[data-action="reset"]').onclick=reset;
-section.querySelector('[data-action="read"]').onclick=()=>{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(name.textContent+". "+info.textContent);u.rate=.86;window.speechSynthesis.speak(u);};
+section.querySelector('[data-action="read"]').onclick=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const u=window.AtlasReader.makeUtterance(name.textContent+". "+info.textContent);u.rate=.86;window.AtlasReader.speak(u);};
 window.MycoSimSelection27=Object.freeze({getState:()=>({started,isolateActivationCount27,isolated,transparent,selected,mode,visibleParts:meshes.filter(m=>m.visible).map(m=>m.userData.part),instanceGroups:meshes.filter(m=>m.isInstancedMesh).map(m=>({part:m.userData.part,count:m.count}))})});
 window.addEventListener("pagehide",dispose,{once:true});
 // Opt-in browser diagnostics; these manipulate only this independent 3D scene.
@@ -513,11 +513,13 @@ function renderDynamics24(){
  if(mode==="micro"&&started)updateDynamics24Particles();
 }
 function setDynamics24Process(next){
+ window.AtlasReader?.stop();
  dynamics24Index=Math.max(0,Math.min(DYNAMICS24.length-1,next));dynamics24Step=0;dynamics24Progress=0;dynamics24Playing=false;dynamics24LastFrame=0;
  if(mode!=="micro")changeMode("micro");
  select(DYNAMICS24[dynamics24Index].target);renderDynamics24();
 }
 function dynamics24Stage(next){
+ window.AtlasReader?.stop();
  dynamics24Playing=false;dynamics24Step=Math.max(0,Math.min(2,next));dynamics24Progress=0;dynamics24LastFrame=0;renderDynamics24();
 }
 d24("dynamics24-process").onchange=e=>setDynamics24Process(Number(e.target.value));
@@ -530,11 +532,11 @@ d24("dynamics24-play").onclick=()=>{
  if(dynamics24Step===2&&dynamics24Progress>=1){dynamics24Step=0;dynamics24Progress=0;}
  dynamics24Playing=!dynamics24Playing;dynamics24LastFrame=0;renderDynamics24();
 };
-d24("dynamics24-reset").onclick=()=>{dynamics24Playing=false;dynamics24Step=0;dynamics24Progress=0;dynamics24LastFrame=0;renderDynamics24();};
+d24("dynamics24-reset").onclick=()=>{window.AtlasReader?.stop();dynamics24Playing=false;dynamics24Step=0;dynamics24Progress=0;dynamics24LastFrame=0;renderDynamics24();};
 d24("dynamics24-progress").oninput=e=>{dynamics24Playing=false;dynamics24Progress=Math.max(0,Math.min(1,Number(e.target.value)/100));renderDynamics24();};
 d24("dynamics24-read").onclick=()=>{
- if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const p=DYNAMICS24[dynamics24Index],st=p.steps[dynamics24Step];
- const u=new SpeechSynthesisUtterance(p.label+". "+st[0]+". "+st[1]+". "+p.evidence+". "+st[2]+": "+st[4]);u.rate=.83;u.lang="en-US";window.speechSynthesis.speak(u);
+ if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const p=DYNAMICS24[dynamics24Index],st=p.steps[dynamics24Step];
+ const u=window.AtlasReader.makeUtterance(p.label+". "+st[0]+". "+st[1]+". "+p.evidence+". "+st[2]+": "+st[4]);u.rate=.83;u.lang="en-US";window.AtlasReader.speak(u);
 };
 d24("dynamics24-qa").onclick=()=>{
  const old={mode,selected,isolated,transparent,index:dynamics24Index,step:dynamics24Step,progress:dynamics24Progress};
@@ -644,6 +646,7 @@ LESSON28.forEach((chapter,i)=>{
  chapterList.append(button);
 });
 function showLesson28(index,navigate){
+ window.AtlasReader?.stop();
  lesson28Index=Math.max(0,Math.min(LESSON28.length-1,index));
  const chapter=LESSON28[lesson28Index];
  g28("g28-title").textContent=chapter.title;g28("g28-topic").textContent=chapter.topic;
@@ -673,15 +676,15 @@ function startLesson28(){
  showLesson28(lesson28Index,false);
  if(!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)canvas.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-g28("g28-stop").onclick=()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();g28("g28-status").textContent="Narration stopped. You can continue the current discovery.";};
+g28("g28-stop").onclick=()=>{if(window.AtlasReader?.supported)window.AtlasReader.stop();g28("g28-status").textContent="Narration stopped. You can continue the current discovery.";};
 g28("g28-start").onclick=startLesson28;
 g28("g28-back").onclick=()=>showLesson28(lesson28Index-1,true);
 g28("g28-next").onclick=()=>showLesson28((lesson28Index+1)%LESSON28.length,true);
 g28("g28-read").onclick=()=>{
- if(!("speechSynthesis" in window)){g28("g28-status").textContent="Voice readback is unavailable; the full lesson remains visible above.";return;}
- window.speechSynthesis.cancel();const c=LESSON28[lesson28Index];
- const u=new SpeechSynthesisUtterance(c.title+". "+c.topic+". "+c.why+". Try this. "+c.do+". Discuss together. "+c.question+". Evidence. "+c.evidence);
- u.lang="en-US";u.rate=.86;window.speechSynthesis.speak(u);
+ if(!(window.AtlasReader?.supported)){g28("g28-status").textContent="Voice readback is unavailable; the full lesson remains visible above.";return;}
+ window.AtlasReader.stop();const c=LESSON28[lesson28Index];
+ const u=window.AtlasReader.makeUtterance(c.title+". "+c.topic+". "+c.why+". Try this. "+c.do+". Discuss together. "+c.question+". Evidence. "+c.evidence);
+ u.lang="en-US";u.rate=.86;window.AtlasReader.speak(u);
 };
 window.MycoSimGuided28=Object.freeze({getState:()=>({chapter:lesson28Index,started:lesson28Started,mode,selected})});
 showLesson28(0,false);

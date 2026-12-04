@@ -30,10 +30,10 @@ if(host&&panel){
    const sub=document.createElementNS(NS,"text");sub.setAttribute("x",String(x));sub.setAttribute("y","80");sub.setAttribute("text-anchor","middle");sub.setAttribute("font-size","11");sub.setAttribute("fill","#d9e8de");sub.textContent=["Growth","Initiation","Morphology","Reproduction","Dispersal"][i];visual.append(sub);
   }
  }
- selector.onchange=()=>{taxon=AGARICOID28.find(x=>x.id===selector.value)||AGARICOID28[0];stage=0;draw();};
- card.querySelector("#bio28-prev").onclick=()=>{stage=(stage+4)%5;draw();};
- card.querySelector("#bio28-next").onclick=()=>{stage=(stage+1)%5;draw();};
- card.querySelector("#bio28-read").onclick=()=>{if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(taxon.name+". "+taxon.ecology+". "+taxon.steps[stage]);u.lang="en-US";u.rate=.85;window.speechSynthesis.speak(u);};
+ selector.onchange=()=>{window.AtlasReader?.stop();taxon=AGARICOID28.find(x=>x.id===selector.value)||AGARICOID28[0];stage=0;draw();};
+ card.querySelector("#bio28-prev").onclick=()=>{window.AtlasReader?.stop();stage=(stage+4)%5;draw();};
+ card.querySelector("#bio28-next").onclick=()=>{window.AtlasReader?.stop();stage=(stage+1)%5;draw();};
+ card.querySelector("#bio28-read").onclick=()=>{if(!window.AtlasReader?.supported)return;window.AtlasReader.stop();const u=window.AtlasReader.makeUtterance(taxon.name+". "+taxon.ecology+". "+taxon.steps[stage]);u.lang="en-US";u.rate=.85;window.AtlasReader.speak(u);};
  function setFamily(id){
   family=id||"agaricoid";const isTurkey=family==="trametes_versicolor",isAgar=family==="agaricoid";
   host.dataset.specimenFamily=family;turkeyPane.hidden=!isTurkey;turkeyPane.inert=!isTurkey;

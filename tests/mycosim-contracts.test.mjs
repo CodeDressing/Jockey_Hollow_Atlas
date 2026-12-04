@@ -41,7 +41,7 @@ test('Oral consumption uncertainty remains explicitly disclosed',()=>{
 test('Glossary pronunciation and readback remain integrated',()=>{
  const glossary=read('mycosim/science_glossary.js');
  for(const term of ['Dectin-1','SYK','CARD9','BCL10','MALT1','hemITAM'])assert.ok(glossary.includes('"'+term+'"'),term);
- assert.match(glossary,/SpeechSynthesisUtterance/);
+ assert.match(glossary,/AtlasReader.makeUtterance/);
  assert.match(glossary,/MutationObserver/);
 });
 
@@ -68,7 +68,7 @@ test('Phase 15 reuses original digestion and anatomy with explicit absorption un
  assert.match(module,/getElementById\("tv-anatomy3d"\)/);
  assert.match(module,/HYPOTHETICAL/);
  assert.match(module,/PSK or PSP/);
- assert.match(module,/SpeechSynthesisUtterance/);
+ assert.match(module,/AtlasReader.makeUtterance/);
  assert.match(module,/Phase 15 browser checks:/);
  assert.match(module,/const INGESTION_STAGES=/);
  const stages=JSON.parse(module.match(/const INGESTION_STAGES=(\[[^\n]+\]);/)[1]);
@@ -84,7 +84,7 @@ test('Phase 16 extends the ingestion system and protects neural-claim limits',()
  assert.match(module,/getElementById\("tv-anatomy3d"\)/);
  assert.match(module,/HYPOTHETICAL/);
  assert.match(module,/NOT established/);
- assert.match(module,/SpeechSynthesisUtterance/);
+ assert.match(module,/AtlasReader.makeUtterance/);
  assert.match(module,/Phase 16 browser checks:/);
  const stages=JSON.parse(module.match(/const MICROBIOME_STAGES=(\[[^\n]+\]);/)[1]);
  assert.equal(stages.length,7);
@@ -103,7 +103,7 @@ test('Phase 17 extends existing molecular lab and preserves mechanistic uncertai
  assert.match(module,/MALT1/);
  assert.match(module,/SYK/);
  assert.match(module,/HYPOTHETICAL/);
- assert.match(module,/SpeechSynthesisUtterance/);
+ assert.match(module,/AtlasReader.makeUtterance/);
  assert.match(module,/Phase 17 browser checks:/);
  const stages=JSON.parse(module.match(/const IMMUNE_STEPS=(\[[^\n]+\]);/)[1]);
  assert.equal(stages.length,8);
@@ -115,7 +115,7 @@ test('Phase 17 extends existing molecular lab and preserves mechanistic uncertai
 test('Phase 18 preserves earlier models and flags uncertain absorption and brain exposure',()=>{
  const module=read('mycosim/absorption_circulation18.js');
  assert.match(module,/getElementById\("myco-ingestion-lab"\)/);
- for(const term of ['myco-microbiome','myco-immune17','tv-anatomy3d','HYPOTHETICAL','PSK\/PSP','SpeechSynthesisUtterance','Phase 18 browser checks:'])assert.ok(module.includes(term),term);
+ for(const term of ['myco-microbiome','myco-immune17','tv-anatomy3d','HYPOTHETICAL','PSK\/PSP','AtlasReader.makeUtterance','Phase 18 browser checks:'])assert.ok(module.includes(term),term);
  const stages=JSON.parse(module.match(/const CIRCULATION_STAGES=(\[[^\n]+\]);/)[1]);
  assert.equal(stages.length,7);
  assert.ok(stages.every(s=>s.where&&s.mechanism&&s.barrier&&s.fate&&s.evidence&&s.term&&s.pron&&s.definition));
@@ -125,7 +125,7 @@ test('Phase 18 preserves earlier models and flags uncertain absorption and brain
 
 test('Phase 19 neural interface is integrated and preserves causal uncertainties',()=>{
  const src=read('mycosim/neural_interface19.js');
- for(const item of ['myco-microbiome','myco-ingestion-lab','myco-immune17','myco-circulation18','tv-anatomy3d','HYPOTHETICAL','NOT TESTED','SpeechSynthesisUtterance','Phase 19 browser checks:'])assert.ok(src.includes(item),item);
+ for(const item of ['myco-microbiome','myco-ingestion-lab','myco-immune17','myco-circulation18','tv-anatomy3d','HYPOTHETICAL','NOT TESTED','AtlasReader.makeUtterance','Phase 19 browser checks:'])assert.ok(src.includes(item),item);
  const steps=JSON.parse(src.match(/const NEURAL19_STEPS=(\[[^\n]+\]);/)[1]);
  assert.equal(steps.length,8);
  assert.ok(steps.every(s=>s.title&&s.mechanism&&s.barrier&&s.evidence&&s.term&&s.pron&&s.definition));
@@ -135,7 +135,7 @@ test('Phase 19 neural interface is integrated and preserves causal uncertainties
 
 test('Phase 20 neurochemistry retains molecular anatomy and grades fungal evidence',()=>{
  const module=read('mycosim/neurochemistry20.js');
- for(const word of ['tv-molecular','myco-neural19','myco-immune17','tv-anatomy3d','SpeechSynthesisUtterance','Phase 20 browser checks:'])assert.ok(module.includes(word),word);
+ for(const word of ['tv-molecular','myco-neural19','myco-immune17','tv-anatomy3d','AtlasReader.makeUtterance','Phase 20 browser checks:'])assert.ok(module.includes(word),word);
  const steps=JSON.parse(module.match(/const NEURO20_STEPS=(\[[^\n]+\]);/)[1]);
  const compounds=JSON.parse(module.match(/const LION20_EVIDENCE=(\[[^\n]+\]);/)[1]);
  assert.equal(steps.length,8);assert.equal(compounds.length,4);
@@ -220,7 +220,7 @@ test('Phase 24 controlled signaling uses existing scene loop and preserves scien
  assert.match(src,/prefers-reduced-motion: reduce/);
  assert.match(src,/dynamics24-progress/);
  assert.match(src,/dynamics24-read/);
- assert.match(src,/SpeechSynthesisUtterance/);
+ assert.match(src,/AtlasReader.makeUtterance/);
  assert.match(src,/MycoSimMotion24=Object\.freeze/);
  assert.match(src,/NOT molecular dynamics/);
  assert.equal((src.match(/new THREE\.WebGLRenderer\(/g)||[]).length,1);

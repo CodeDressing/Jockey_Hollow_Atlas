@@ -35,15 +35,15 @@ function render(){
  for(const [id,value] of Object.entries(values))section.querySelector("#"+id).textContent=value;
  buttons.forEach((b,i)=>{if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
 }
-function select(next){index=Math.max(0,Math.min(NEURO20_STEPS.length-1,next));window.speechSynthesis?.cancel?.();render();}
+function select(next){index=Math.max(0,Math.min(NEURO20_STEPS.length-1,next));window.AtlasReader?.stop();render();}
 section.querySelector("#neuro20-compound").onchange=e=>{compound=Number(e.target.value);render();};
 section.querySelector("#neuro20-prev").onclick=()=>select(index-1);
 section.querySelector("#neuro20-next").onclick=()=>select(index+1);
 section.querySelector("#neuro20-read").onclick=()=>{
- if(!("speechSynthesis" in window))return;
- window.speechSynthesis.cancel();const s=NEURO20_STEPS[index],c=LION20_EVIDENCE[compound];
- const u=new SpeechSynthesisUtterance(s.title+". "+s.mechanism+". "+s.role+". "+s.evidence+". "+s.term+". "+s.definition+". Lion's Mane evidence: "+c.name+". "+c.evidence);
- u.lang="en-US";u.rate=.83;window.speechSynthesis.speak(u);
+ if(!(window.AtlasReader?.supported))return;
+ window.AtlasReader.stop();const s=NEURO20_STEPS[index],c=LION20_EVIDENCE[compound];
+ const u=window.AtlasReader.makeUtterance(s.title+". "+s.mechanism+". "+s.role+". "+s.evidence+". "+s.term+". "+s.definition+". Lion's Mane evidence: "+c.name+". "+c.evidence);
+ u.lang="en-US";u.rate=.83;window.AtlasReader.speak(u);
 };
 section.querySelector("#neuro20-gut").onclick=()=>{if(window.MycoSimWorkspace?.activate("digestion"))document.getElementById("myco-neural19")?.scrollIntoView({block:"start",behavior:"smooth"});};
 section.querySelector("#neuro20-3d").onclick=()=>{if(window.MycoSimWorkspace?.activate("anatomy"))document.getElementById("tv-anatomy3d")?.scrollIntoView({block:"start",behavior:"smooth"});};

@@ -37,11 +37,11 @@ if(digestion&&!document.getElementById("myco-ingestion-lab")){
   lab.querySelector("#ingestion-definition").textContent=s.definition;
   stageButtons.forEach((button,i)=>{if(index===i)button.setAttribute("aria-current","step");else button.removeAttribute("aria-current");});
  }
- function select(next){index=Math.max(0,Math.min(INGESTION_STAGES.length-1,next));if("speechSynthesis" in window)window.speechSynthesis.cancel();render();}
+ function select(next){index=Math.max(0,Math.min(INGESTION_STAGES.length-1,next));if(window.AtlasReader?.supported)window.AtlasReader.stop();render();}
  lab.querySelector("#ingestion-material").addEventListener("change",event=>{material=event.target.value;render();});
  lab.querySelector("#ingestion-prev").onclick=()=>select(index-1);
  lab.querySelector("#ingestion-next").onclick=()=>select(index+1);
- lab.querySelector("#ingestion-read").onclick=()=>{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const s=INGESTION_STAGES[index];const speech=new SpeechSynthesisUtterance(s.organ+". "+s.enzyme+" "+s.barrier+" "+s.fate+" "+s.evidence+". "+s.term+". "+s.definition);speech.rate=.84;speech.lang="en-US";window.speechSynthesis.speak(speech);};
+ lab.querySelector("#ingestion-read").onclick=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const s=INGESTION_STAGES[index];const speech=window.AtlasReader.makeUtterance(s.organ+". "+s.enzyme+" "+s.barrier+" "+s.fate+" "+s.evidence+". "+s.term+". "+s.definition);speech.rate=.84;speech.lang="en-US";window.AtlasReader.speak(speech);};
  lab.querySelector("#ingestion-3d").onclick=()=>{const active=window.MycoSimWorkspace?.activate("anatomy");if(active)document.getElementById("tv-anatomy3d")?.scrollIntoView({block:"start",behavior:"smooth"});};
  lab.querySelector("#ingestion-qa").onclick=()=>{
   const previous=index,priorMaterial=material,checks=[],check=(n,x)=>checks.push({n,pass:!!x});
@@ -62,6 +62,6 @@ if(digestion&&!document.getElementById("myco-ingestion-lab")){
   const passed=checks.filter(c=>c.pass).length;
   lab.querySelector("#ingestion-qa-result").textContent="Phase 15 browser checks: "+passed+"/"+checks.length+" passed\n"+checks.map(c=>(c.pass?"PASS ":"FAIL ")+c.n).join("\n")+"\nScope: educational DOM state; not in-vivo compound absorption, medical outcomes or clinical validation.";
  };
- window.addEventListener("pagehide",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();},{once:true});
+ window.addEventListener("pagehide",()=>{if(window.AtlasReader?.supported)window.AtlasReader.stop();},{once:true});
  render();
 }

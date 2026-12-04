@@ -36,13 +36,13 @@ function render(){
  for(const [id,value] of Object.entries(fields))lab.querySelector("#"+id).textContent=value;
  buttons.forEach((b,i)=>{if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
 }
-function select(next){index=Math.max(0,Math.min(NEURAL19_STEPS.length-1,next));window.speechSynthesis?.cancel?.();render();}
+function select(next){index=Math.max(0,Math.min(NEURAL19_STEPS.length-1,next));window.AtlasReader?.stop();render();}
 lab.querySelector("#neural19-route").onchange=e=>{route=e.target.value;render();};
 lab.querySelector("#neural19-prev").onclick=()=>select(index-1);
 lab.querySelector("#neural19-next").onclick=()=>select(index+1);
 lab.querySelector("#neural19-read").onclick=()=>{
- if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const s=NEURAL19_STEPS[index];
- const u=new SpeechSynthesisUtterance(s.title+". "+s.mechanism+". "+s.barrier+". Evidence: "+s.evidence+". "+s.term+": "+s.definition);u.lang="en-US";u.rate=.82;window.speechSynthesis.speak(u);
+ if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const s=NEURAL19_STEPS[index];
+ const u=window.AtlasReader.makeUtterance(s.title+". "+s.mechanism+". "+s.barrier+". Evidence: "+s.evidence+". "+s.term+": "+s.definition);u.lang="en-US";u.rate=.82;window.AtlasReader.speak(u);
 };
 lab.querySelector("#neural19-3d").onclick=()=>{if(window.MycoSimWorkspace?.activate("anatomy"))document.getElementById("tv-anatomy3d")?.scrollIntoView({block:"start",behavior:"smooth"});};
 lab.querySelector("#neural19-immune").onclick=()=>{if(window.MycoSimWorkspace?.activate("pathways"))document.getElementById("myco-immune17")?.scrollIntoView({block:"start",behavior:"smooth"});};

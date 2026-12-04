@@ -93,6 +93,7 @@ const signalRail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve
  for(let i=0;i<7;i++){const marker=sphere(.11,0x4c8a99);marker.position.set(-3+i,2.05,0);pathwayLines.add(marker);nodes.push(marker)}
  let mode="serotonin",step=0,running=false,elapsed=0,raf=0,alive=true,visible=true;
  function renderUI(){
+  window.AtlasReader?.stop();
   const p=PATHWAYS[mode],s=p.steps[step];
   title.textContent=p.title;note.textContent=p.subtitle;
   explanation.textContent=s[0]+": "+s[1];
@@ -112,7 +113,7 @@ const signalRail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve
  target.querySelector("[data-next]").addEventListener("click",()=>{step=Math.min(PATHWAYS[mode].steps.length-1,step+1);renderUI()});
  target.querySelector("[data-reset]").addEventListener("click",()=>{step=0;running=false;camera.position.set(1.6,2.5,8.6);controls.target.set(0,0,0);renderUI()});
  target.querySelector("[data-play]").addEventListener("click",e=>{running=!running;e.currentTarget.textContent=running?"Pause animation":"Play animation"});
- target.querySelector("[data-read]").addEventListener("click",()=>{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const speech=new SpeechSynthesisUtterance(reader.textContent);speech.rate=.9;window.speechSynthesis.speak(speech)});
+ target.querySelector("[data-read]").addEventListener("click",()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const speech=window.AtlasReader.makeUtterance(reader.textContent);speech.rate=.9;window.AtlasReader.speak(speech)});
  const onResize=()=>{const width=Math.max(320,canvas.clientWidth),height=Math.max(260,canvas.clientHeight);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()};
  const observer=new ResizeObserver(onResize);observer.observe(canvas);onResize();
  const intersection=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true});intersection.observe(canvas);
@@ -124,7 +125,7 @@ const signalRail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve
   if(running){elapsed+=.016;if(elapsed>5){elapsed=0;step=(step+1)%PATHWAYS[mode].steps.length;renderUI()}}
   protein.rotation.y+=.0006;controls.update();renderer.render(scene,camera)
  }
- const cleanup=()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();intersection.disconnect();controls.dispose();renderer.dispose();window.speechSynthesis?.cancel()};
+ const cleanup=()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();intersection.disconnect();controls.dispose();renderer.dispose();window.AtlasReader?.stop()};
  window.addEventListener("pagehide",cleanup,{once:true});
  renderUI();animate(0);
 }

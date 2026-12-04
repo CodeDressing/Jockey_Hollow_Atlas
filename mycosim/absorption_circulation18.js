@@ -40,11 +40,11 @@ const stage=CIRCULATION_STAGES[index],fields={
 for(const [id,value] of Object.entries(fields))lab.querySelector("#"+id).textContent=value;
 buttons.forEach((button,i)=>{if(i===index)button.setAttribute("aria-current","step");else button.removeAttribute("aria-current");});
 }
-function select(next){index=Math.max(0,Math.min(CIRCULATION_STAGES.length-1,next));window.speechSynthesis?.cancel?.();render();}
+function select(next){index=Math.max(0,Math.min(CIRCULATION_STAGES.length-1,next));window.AtlasReader?.stop();render();}
 lab.querySelector("#circulation-preparation").onchange=e=>{preparation=e.target.value;render();};
 lab.querySelector("#circulation-previous").onclick=()=>select(index-1);
 lab.querySelector("#circulation-next").onclick=()=>select(index+1);
-lab.querySelector("#circulation-speak").onclick=()=>{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const stage=CIRCULATION_STAGES[index],utterance=new SpeechSynthesisUtterance(stage.title+". "+stage.mechanism+". "+stage.barrier+". "+stage.fate+". Evidence: "+stage.evidence+". "+stage.term+". "+stage.definition);utterance.lang="en-US";utterance.rate=.83;window.speechSynthesis.speak(utterance);};
+lab.querySelector("#circulation-speak").onclick=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const stage=CIRCULATION_STAGES[index],utterance=window.AtlasReader.makeUtterance(stage.title+". "+stage.mechanism+". "+stage.barrier+". "+stage.fate+". Evidence: "+stage.evidence+". "+stage.term+". "+stage.definition);utterance.lang="en-US";utterance.rate=.83;window.AtlasReader.speak(utterance);};
 lab.querySelector("#circulation-anatomy").onclick=()=>{if(window.MycoSimWorkspace?.activate("anatomy"))document.getElementById("tv-anatomy3d")?.scrollIntoView({behavior:"smooth",block:"start"});};
 lab.querySelector("#circulation-qa").onclick=()=>{
 const previous=index,previousPreparation=preparation,checks=[],check=(name,ok)=>checks.push({name,ok:!!ok});

@@ -46,15 +46,15 @@ if(ingestion&&!document.getElementById("myco-microbiome")){
   for(const [id,value] of Object.entries(fields))lab.querySelector("#"+id).textContent=value;
   nodes.forEach((b,i)=>{if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
  }
- function setStage(next){index=Math.max(0,Math.min(MICROBIOME_STAGES.length-1,next));if("speechSynthesis" in window)window.speechSynthesis.cancel();render();}
+ function setStage(next){index=Math.max(0,Math.min(MICROBIOME_STAGES.length-1,next));if(window.AtlasReader?.supported)window.AtlasReader.stop();render();}
  lab.querySelector("#micro-substrate").onchange=e=>{substrate=e.target.value;render();};
  lab.querySelector("#micro-previous").onclick=()=>setStage(index-1);
  lab.querySelector("#micro-next").onclick=()=>setStage(index+1);
  lab.querySelector("#micro-speak").onclick=()=>{
-  if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();
+  if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();
   const x=MICROBIOME_STAGES[index];
-  const utterance=new SpeechSynthesisUtterance(x.name+". "+x.structure+". "+x.organism+". "+x.metabolite+". "+x.barrier+". "+x.axis+". Evidence: "+x.evidence+". "+x.term+": "+x.definition);
-  utterance.lang="en-US";utterance.rate=.82;window.speechSynthesis.speak(utterance);
+  const utterance=window.AtlasReader.makeUtterance(x.name+". "+x.structure+". "+x.organism+". "+x.metabolite+". "+x.barrier+". "+x.axis+". Evidence: "+x.evidence+". "+x.term+": "+x.definition);
+  utterance.lang="en-US";utterance.rate=.82;window.AtlasReader.speak(utterance);
  };
  lab.querySelector("#micro-3d").onclick=()=>{if(window.MycoSimWorkspace?.activate("anatomy"))document.getElementById("tv-anatomy3d")?.scrollIntoView({behavior:"smooth",block:"start"});};
  lab.querySelector("#micro-qa").onclick=()=>{
@@ -79,6 +79,6 @@ if(ingestion&&!document.getElementById("myco-microbiome")){
   const passed=checks.filter(c=>c.pass).length;
   lab.querySelector("#micro-report").textContent="Phase 16 browser checks: "+passed+"/"+checks.length+" passed\n"+checks.map(c=>(c.pass?"PASS ":"FAIL ")+c.name).join("\n")+"\nEducational DOM smoke checks only; no in-vivo microbiome change, cognitive benefit or production deployment validated.";
  };
- window.addEventListener("pagehide",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();},{once:true});
+ window.addEventListener("pagehide",()=>{if(window.AtlasReader?.supported)window.AtlasReader.stop();},{once:true});
  render();
 }

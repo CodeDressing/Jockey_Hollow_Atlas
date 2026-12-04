@@ -87,9 +87,9 @@ export function attachAnatomyInspector({THREE,canvas,camera,controls,scene,model
  function clear(){locked=null;hovered=null;label.hidden=true;display(null)}
  function leave(){if(!locked){hovered=null;display(null)}label.hidden=true}
  function toggleLabels(){showLabels=!showLabels;ui.labelsButton.setAttribute("aria-pressed",String(showLabels));label.hidden=true}
- function speak(){if(!("speechSynthesis" in window))return;const key=(locked||hovered)?.key;if(!key)return;const data=DATA[key];window.speechSynthesis.cancel();const msg=new SpeechSynthesisUtterance(data[0]+". "+data[2]+". "+data[3]);msg.rate=.86;window.speechSynthesis.speak(msg)}
+ function speak(){if(!(window.AtlasReader?.supported))return;const key=(locked||hovered)?.key;if(!key)return;const data=DATA[key];window.AtlasReader.stop();const msg=window.AtlasReader.makeUtterance(data[0]+". "+data[2]+". "+data[3]);msg.rate=.86;window.AtlasReader.speak(msg)}
  canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerleave",leave);canvas.addEventListener("click",click);
  ui.clearButton.addEventListener("click",clear);ui.labelsButton.addEventListener("click",toggleLabels);ui.speakButton.addEventListener("click",speak);
  display(null);
- return {clear,dispose(){canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerleave",leave);canvas.removeEventListener("click",click);resetHighlight();window.speechSynthesis?.cancel()}};
+ return {clear,dispose(){canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerleave",leave);canvas.removeEventListener("click",click);resetHighlight();window.AtlasReader?.stop()}};
 }

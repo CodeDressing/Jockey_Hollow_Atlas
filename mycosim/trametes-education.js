@@ -29,8 +29,9 @@ export function mountTrametesCurriculum(root){
  const control=document.createElement("div");control.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0";root.append(control);
  let current=0;
  const button=(txt,fn,parent=control)=>{const b=document.createElement("button");b.type="button";b.textContent=txt;b.style.cssText="padding:8px;border:1px solid #61736c;border-radius:7px;background:#1c2a27;color:#f5ead8;cursor:pointer";b.addEventListener("click",fn);parent.append(b);return b;};
- const speaker=()=>{if(!("speechSynthesis" in window))return;window.speechSynthesis.cancel();const t=TRAMETES_LESSONS[current];const u=new SpeechSynthesisUtterance(t.title+". "+t.pronunciation+". "+t.text+" Steps: "+t.steps.join(". "));u.rate=.88;window.speechSynthesis.speak(u);};
+ const speaker=()=>{if(!(window.AtlasReader?.supported))return;window.AtlasReader.stop();const t=TRAMETES_LESSONS[current];const u=window.AtlasReader.makeUtterance(t.title+". "+t.pronunciation+". "+t.text+" Steps: "+t.steps.join(". "));u.rate=.88;window.AtlasReader.speak(u);};
  function show(i){
+ window.AtlasReader?.stop();
  current=(i+TRAMETES_LESSONS.length)%TRAMETES_LESSONS.length;
  const t=TRAMETES_LESSONS[current];title.textContent=t.title;tier.textContent="Evidence classification: "+t.tier;detail.textContent=t.text;pronounce.textContent="Pronunciation: "+t.pronunciation;
  steps.replaceChildren();for(const s of t.steps){const li=document.createElement("li");li.textContent=s;steps.append(li);}
