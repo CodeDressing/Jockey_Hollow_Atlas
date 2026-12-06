@@ -247,7 +247,7 @@ function mergeMovies(){
 }
 // Shared by the Atlas display and its offline scientific inventory.
 const CURATED_PARTIAL_DATA_SET_CODES=new Set(['JN1-F1']);
-const FULL_DATA_SET_CODES=new Set(['JN2-F3','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F25','AN2-F34','AN2-F38','AN2-F41','AN2-F36','AN2-F32','AN2-F17']);
+const FULL_DATA_SET_CODES=new Set(['JN2-F3','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F25','AN2-F34','AN2-F41','AN2-F36','AN2-F32','AN2-F17']);
 const SCIENTIFIC_HOLD_CODES=new Set(['AN2-F10','AN2-F12','AN2-F22']);
 function evidenceCategories(s){return new Set((s.images||[]).map(im=>im.category).filter(Boolean));}
 function fullDataSetState(s){
@@ -280,6 +280,7 @@ function applyResearcherInitials(records) {
   records.filter(record => credited.has(record.code)).forEach(normalizeFields);
 }
 applyResearcherInitials(data);
+window.applyF38Session(data.find(record => record.code === "AN2-F38"));
 
 mergeMovies();
 
@@ -619,6 +620,23 @@ function renderMeasurements(s){
     return `<article class="card measurement-card"><div class="eyebrow">MEASUREMENT RECORD ${i+1}</div><h3>${esc(m.source_id||s.code)}</h3><p class="status">${esc(m.source||'Measurement source')}</p><div class="summary-grid">${fields}</div></article>`;
   }).join('')}</div></section>`;
 }
+function renderReportedSession(record) {
+  const session = record.decemberSession;
+  if (!session) return '';
+  const stats = session.diameterStats;
+  const table = (caption, headers, rows) => '<table><caption>'+esc(caption)+'</caption><thead><tr>'+
+    headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(([id,...values])=>'<tr><th scope="row">'+esc(id)+'</th>'+
+      values.map(v=>'<td>'+esc(String(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const diameters = session.diameters.map((v,i)=>['D'+String(i+1).padStart(2,'0'),v.toFixed(2)]);
+  const pairs = session.pairs.map(p=>[p.id,p.width.toFixed(2),p.length.toFixed(2),p.q?.toFixed(3) ?? 'Pending',p.note]);
+  return '<section class="section card readable-section" data-session="2026-12-05"><h2>December 5 laboratory measurements</h2>'+
+    sectionReadButton('Read section')+'<p>R.S. reported 25 measured structures. Their identity as independent spores remains under review.</p>'+
+    table('Single-axis diameters in acquisition order',['ID','Diameter (µm)'],diameters)+
+    '<p>Diameter summary (µm): n='+stats.n+', range '+stats.min+'–'+stats.max+', mean '+stats.mean+', median '+stats.median+', sample SD '+stats.sampleSD+'.</p>'+
+    '<p>Diameter distribution (µm, lower bound inclusive): '+Object.entries(stats.bins).map(([range,n])=>esc(range)+' ('+n+')').join(', ')+'.</p>'+
+    '<div style="overflow-x:auto">'+table('Paired dimensions as reported; Q = length / width',['ID','Width (µm)','Length (µm)','Q','Observation'],pairs)+'</div></section>';
+}
 function renderMicroscopy(s){
   const record=s.microscopy;
   if(!record || typeof record!=='object')return '';
@@ -727,7 +745,7 @@ function renderSpec(){
   const coverageHtml=coverageRows.map(([name,count])=>`<div><span>${esc(name)}</span><strong>${count}</strong></div>`).join('');
   const evidenceBanner=`<div class="evidence-state-note"><strong>${esc(evidenceStateLabel(s))}</strong><p>Documentation coverage is separate from identification, microscopic interpretation, specimen custody, and image publication rights.</p><div class="evidence-coverage" aria-label="Evidence source counts">${coverageHtml}</div><p><strong>Microscopy:</strong> ${coverage.groups.has('Microscopy')?'Images recorded; consult the accession-specific interpretation for validated spore findings.':'No microscopy photographs linked in this view.'} <strong>Identification:</strong> Not established by this coverage label. <strong>Publication rights:</strong> Not established by image presence.</p>${scientificHold(s)?'<p><strong>Scientific publication HOLD:</strong> Existing accession-specific voucher, custody and image-rights requirements remain unresolved.</p>':''}</div>`;
   const eyebrow=s.archiveIndex?`MASTER RECORD ${s.archiveIndex} / ${masterCount}`:'RESEARCH ARCHIVE';
-  $('main').innerHTML=`<div class="spec-head"><div><div class="eyebrow">${eyebrow} ${fullBadge}</div><h1>${esc(s.code)}</h1><div class="record-status readable-section"><p class="status">${glossaryText(s.status)}</p>${sectionReadButton("Read overview")}</div>${evidenceBanner}</div><div class="navBtns"><button onclick="nav(-1)">← Previous</button><button onclick="nav(1)">Next →</button></div></div><div class="hero"><div class="summary-grid">${sum}</div><aside class="card readable-section"><div class="section-read-head"><h3>Data completeness</h3>${sectionReadButton("Read section")}</div><div class="matrix"><div>Wild + lab pairing</div><div class="${pairClass}">${pairStatus}</div>${mat}</div>${s.sourceLine?`<div class="sourceLine readable-section"><div class="section-read-head"><strong>Source / provenance</strong>${sectionReadButton("Read section")}</div><p>${glossaryText(s.sourceLine)}</p></div>`:''}</aside></div>${renderMeasurements(s)}${renderMicroscopy(s)}${galleries}${movieGallery}${archiveDetails}${(!galleries&&!movieGallery&&!archiveDetails)?'<div class="empty">No media match the selected filter.</div>':''}`;
+  $('main').innerHTML=`<div class="spec-head"><div><div class="eyebrow">${eyebrow} ${fullBadge}</div><h1>${esc(s.code)}</h1><div class="record-status readable-section"><p class="status">${glossaryText(s.status)}</p>${sectionReadButton("Read overview")}</div>${evidenceBanner}</div><div class="navBtns"><button onclick="nav(-1)">← Previous</button><button onclick="nav(1)">Next →</button></div></div><div class="hero"><div class="summary-grid">${sum}</div><aside class="card readable-section"><div class="section-read-head"><h3>Data completeness</h3>${sectionReadButton("Read section")}</div><div class="matrix"><div>Wild + lab pairing</div><div class="${pairClass}">${pairStatus}</div>${mat}</div>${s.sourceLine?`<div class="sourceLine readable-section"><div class="section-read-head"><strong>Source / provenance</strong>${sectionReadButton("Read section")}</div><p>${glossaryText(s.sourceLine)}</p></div>`:''}</aside></div>${renderMeasurements(s)}${renderReportedSession(s)}${renderMicroscopy(s)}${galleries}${movieGallery}${archiveDetails}${(!galleries&&!movieGallery&&!archiveDetails)?'<div class="empty">No media match the selected filter.</div>':''}`;
   $('recordCount').textContent=`${(s.images||[]).length} source images${(s.movies||[]).length?` · ${(s.movies||[]).length} movies`:''} · ${esc(displayLabel(s.collection))} · ${esc(s.family)}`;
   document.querySelectorAll('.image-wrap').forEach(el=>{
     el.onclick=()=>openViewer(el.dataset.file,el.dataset.caption,el.dataset.name);
