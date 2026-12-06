@@ -686,7 +686,7 @@ function renderMicroscopy(s){
     groups.get(sequence).push(measurement);
   }
   const statusLabels={accepted:'Accepted',review:'Human review required',excluded:'Excluded',duplicate:'Duplicate observation'};
-  const axisLabels={length:'Length',width:'Width',feature:'Other feature',unresolved:'Unresolved'};
+  const axisLabels={body_span:'Body span (single axis)',length:'Length',width:'Width',feature:'Other feature',unresolved:'Unresolved'};
   const ledger=measurements.length?`<details class="card microscopy-ledger"><summary>Full measurement overlay ledger · ${measurements.length} annotations</summary><p>Displayed annotations are transcribed from their source images. Review, excluded and duplicate observations do not enter accepted statistics. A measurement annotation is not necessarily a separate spore.</p>${Array.from(groups,([sequence,rows])=>`<section class="microscopy-image-ledger"><h4>${sourceLink(rows.find(m=>m.source_url)?.source_url,sequence==='unassigned'?'Source image not assigned':`Source image ${sequence}`)}</h4><div class="microscopy-table-scroll" tabindex="0" role="region" aria-label="Measurement annotations for source image ${esc(sequence)}"><table><caption>${rows.length} displayed annotations · values in µm when legible</caption><thead><tr><th scope="col">Annotation</th><th scope="col">Displayed value</th><th scope="col">Axis / feature</th><th scope="col">Spore</th><th scope="col">Disposition</th><th scope="col">Reason / observation</th></tr></thead><tbody>${rows.map(m=>{
     const known=Object.hasOwn(statusLabels,m.status)?m.status:'review';
     const displayed=m.displayed_value===null||m.displayed_value===undefined?'Not reliably legible':String(m.displayed_value);

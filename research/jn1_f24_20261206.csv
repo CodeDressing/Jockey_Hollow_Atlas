@@ -1,0 +1,65 @@
+id,image_sequence,label,source_url,displayed_value,unit,axis,status,note
+JN1-F24-SPM-002-L1,2,Length,assets/jn1-f24/microscopy/SPM-002.png,7.48,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-002-L2,2,Length,assets/jn1-f24/microscopy/SPM-002.png,7.54,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-002-L3,2,Length,assets/jn1-f24/microscopy/SPM-002.png,8.77,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-002-L4,2,Length,assets/jn1-f24/microscopy/SPM-002.png,8.64,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-003-L1,3,Length,assets/jn1-f24/microscopy/SPM-003.png,10.47,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-003-L2,3,Length,assets/jn1-f24/microscopy/SPM-003.png,9.55,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-003-L3,3,Length,assets/jn1-f24/microscopy/SPM-003.png,,µm,unresolved,review,Label ends at the right edge. Visible prefix 8.2… µm (unit inferred from adjacent labels).
+JN1-F24-SPM-003-L4,3,Length,assets/jn1-f24/microscopy/SPM-003.png,8.56,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-003-L5,3,Length,assets/jn1-f24/microscopy/SPM-003.png,8.16,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L1,5,Length,assets/jn1-f24/microscopy/SPM-005.png,6.63,µm,body_span,excluded,Object intersects the frame boundary.
+JN1-F24-SPM-005-L2,5,Length,assets/jn1-f24/microscopy/SPM-005.png,5.98,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L3,5,Length,assets/jn1-f24/microscopy/SPM-005.png,6.41,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L4,5,Length,assets/jn1-f24/microscopy/SPM-005.png,6.56,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L5,5,Length,assets/jn1-f24/microscopy/SPM-005.png,7.97,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L6,5,Length,assets/jn1-f24/microscopy/SPM-005.png,8.32,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L7,5,Length,assets/jn1-f24/microscopy/SPM-005.png,8.38,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-005-L8,5,Length,assets/jn1-f24/microscopy/SPM-005.png,7.43,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L1,7,Length,assets/jn1-f24/microscopy/SPM-007.png,7.93,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L2,7,Length,assets/jn1-f24/microscopy/SPM-007.png,7.11,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L3,7,Length,assets/jn1-f24/microscopy/SPM-007.png,8.63,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L4,7,Length,assets/jn1-f24/microscopy/SPM-007.png,6.75,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L5,7,Length,assets/jn1-f24/microscopy/SPM-007.png,8.37,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L6,7,Length,assets/jn1-f24/microscopy/SPM-007.png,9.35,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L7,7,Length,assets/jn1-f24/microscopy/SPM-007.png,7.93,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L8,7,Length,assets/jn1-f24/microscopy/SPM-007.png,8.06,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L9,7,Length,assets/jn1-f24/microscopy/SPM-007.png,7.00,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-007-L10,7,Length,assets/jn1-f24/microscopy/SPM-007.png,7.56,µm,body_span,excluded,Object intersects the frame boundary.
+JN1-F24-SPM-009-L1,9,Length,assets/jn1-f24/microscopy/SPM-009.png,7.53,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L2,9,Length,assets/jn1-f24/microscopy/SPM-009.png,8.07,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L3,9,Length,assets/jn1-f24/microscopy/SPM-009.png,9.33,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L4,9,Length,assets/jn1-f24/microscopy/SPM-009.png,7.09,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L5,9,Length,assets/jn1-f24/microscopy/SPM-009.png,6.74,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L6,9,Length,assets/jn1-f24/microscopy/SPM-009.png,7.69,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L7,9,Length,assets/jn1-f24/microscopy/SPM-009.png,5.92,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L8,9,Length,assets/jn1-f24/microscopy/SPM-009.png,7.14,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-009-L9,9,Length,assets/jn1-f24/microscopy/SPM-009.png,7.31,µm,body_span,accepted,Body-spanning line in a sparse field. Direction follows the drawn line.
+JN1-F24-SPM-011-L1,11,Length,assets/jn1-f24/microscopy/SPM-011.png,8.23,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L2,11,Length,assets/jn1-f24/microscopy/SPM-011.png,7.48,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L3,11,Length,assets/jn1-f24/microscopy/SPM-011.png,8.13,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L4,11,Length,assets/jn1-f24/microscopy/SPM-011.png,7.26,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L5,11,Length,assets/jn1-f24/microscopy/SPM-011.png,6.79,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L6,11,Length,assets/jn1-f24/microscopy/SPM-011.png,7.24,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L7,11,Length,assets/jn1-f24/microscopy/SPM-011.png,6.81,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-011-L8,11,Length,assets/jn1-f24/microscopy/SPM-011.png,2.25,µm,feature,review,Local short feature. Its anatomical identity and endpoints require review.
+JN1-F24-SPM-011-L9,11,Length,assets/jn1-f24/microscopy/SPM-011.png,1.87,µm,feature,review,Local short feature. Its anatomical identity and endpoints require review.
+JN1-F24-SPM-011-L10,11,Length,assets/jn1-f24/microscopy/SPM-011.png,2.17,µm,feature,review,Local short feature. Its anatomical identity and endpoints require review.
+JN1-F24-SPM-011-L11,11,Length,assets/jn1-f24/microscopy/SPM-011.png,2.27,µm,feature,review,Local short feature. Its anatomical identity and endpoints require review.
+JN1-F24-SPM-013-L1,13,Length,assets/jn1-f24/microscopy/SPM-013.png,7.61,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-013-L2,13,Length,assets/jn1-f24/microscopy/SPM-013.png,7.39,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-013-L3,13,Length,assets/jn1-f24/microscopy/SPM-013.png,7.84,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-013-L4,13,Length,assets/jn1-f24/microscopy/SPM-013.png,8.45,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-013-L5,13,Length,assets/jn1-f24/microscopy/SPM-013.png,9.65,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L1,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.14,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L2,15,Length,assets/jn1-f24/microscopy/SPM-015.png,5.56,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L3,15,Length,assets/jn1-f24/microscopy/SPM-015.png,6.55,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L4,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.76,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L5,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.67,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L6,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.43,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L7,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.25,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L8,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.11,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-015-L9,15,Length,assets/jn1-f24/microscopy/SPM-015.png,7.29,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-016-L1,16,Length,assets/jn1-f24/microscopy/SPM-016.png,6.72,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-016-L2,16,Length,assets/jn1-f24/microscopy/SPM-016.png,7.62,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
+JN1-F24-SPM-016-L3,16,Length,assets/jn1-f24/microscopy/SPM-016.png,5.71,µm,body_span,excluded,Crowded material or overlapping focal fields. Individual identity across frames is uncertain.
