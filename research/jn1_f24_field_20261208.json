@@ -1,0 +1,44 @@
+{
+  "accession": "JN1-F24",
+  "order": "JHA-CONSOLIDATION-JN1-F24-001",
+  "release_date": "2026-12-08",
+  "source": "Rutgers field team, as attributed by the contributing researcher. Individual photographer unrecorded.",
+  "association": "Researcher-supplied manifest and visible accession on collected specimen. Capture times 33 seconds apart, timezone unrecorded.",
+  "preservation": "Private supplied JPEGs retained byte-for-byte. Public WebP copies use the full supplied pixel dimensions and omit embedded metadata.",
+  "photos": [
+    {
+      "filename": "IMG_5876.jpg",
+      "received_filename": "IMG_5876(2).jpg",
+      "bytes": 242296,
+      "sha256": "d29d6720f0f851ceeded53f50be4e812672a44bccb07e9bf36ff7167b36918ef",
+      "dimensions": [
+        958,
+        718
+      ],
+      "exif": {
+        "Software": "Google",
+        "ExifVersion": "0220",
+        "DateTimeOriginal": "2026:08:18 13:12:00"
+      },
+      "public_path": "assets/jn1-f24/field/IMG_5876.webp",
+      "public_sha256": "f3f75fc498e377210110000c9f6416e072c9718b5eedabb27a41b88ccafc9a3d"
+    },
+    {
+      "filename": "IMG_5878.jpg",
+      "received_filename": "IMG_5878(2).jpg",
+      "bytes": 179080,
+      "sha256": "7bfc7d166643c980511478721099566a11d8cbc152ea0b9ec0cbb202b9bf68f8",
+      "dimensions": [
+        708,
+        944
+      ],
+      "exif": {
+        "Software": "Google",
+        "ExifVersion": "0220",
+        "DateTimeOriginal": "2026:08:18 13:12:33"
+      },
+      "public_path": "assets/jn1-f24/field/IMG_5878.webp",
+      "public_sha256": "0c85d5a1531c90fce0b1d3bcee9644d998eaf40435d63fa905c99bc770da4c74"
+    }
+  ]
+}
