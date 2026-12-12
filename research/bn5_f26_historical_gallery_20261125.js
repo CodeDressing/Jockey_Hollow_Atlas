@@ -15,6 +15,10 @@
     status: "Identification HOLD — historical chart, field-context, preparation and microscopy evidence documented.",
     sourceLine: "Rutgers Mycology Visual Specimen Atlas Active Master, BN5-F26 chart and field/microscopy addenda. The full-size chart view comes from the earlier BN5 master. The Field Matched Revision 3 PDF reproduces the chart on page 223.",
     summary: {
+      "Source completeness note": "The original chart has been supplemented by post-collection photographs, preparation views and microscopy images.",
+      "Spores": "See Microscopy enhanced for the existing observations. The preparation photographs do not establish a controlled print color.",
+      "Microscopy record": "The historical readings are single-axis annotations. Paired spore measurements and calibration remain unverified.",
+      "Size": "The historical chart records dimensions without a verified measurement method.",
       "Field context and substrate": "Post-collection views show the specimen over deciduous woodland leaf litter, decomposing wood fragments and humic debris. The intact point of attachment and exact substrate are unconfirmed.",
       "Gill attachment reconciliation": "The disassembled chart specimen left attachment uncertain. Later field-context views were described as broadly adnate to short-decurrent. The descriptions refer to different views.",
       "Stipe and base in field context": "The Active Master describes a slender, slightly curved pale cream to tan stipe with longitudinal fibers and ochre-brown staining. The basal attachment is incomplete.",
