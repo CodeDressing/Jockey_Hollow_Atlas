@@ -13,14 +13,15 @@ async function exercise(browser, mobile) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const pick = (scope, language) => page.locator(scope + ' [data-atlas-switch] button[lang="' + language + '"]').click();
-    await page.goto(base + '/index.html#JN1-F29', {waitUntil:'domcontentloaded'});
+    await page.goto(base + '/index.html', {waitUntil:'domcontentloaded'});
     await page.waitForSelector('#entryGate [data-atlas-switch] button');
     const snapshot = () => page.evaluate(() => JSON.stringify(data));
     const original = await snapshot();
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
     await pick('#entryGate','de');
-    assert.equal(await page.locator('#enterAtlas').textContent(),'Atlas öffnen');
+    assert.equal(await page.locator('#enterAtlas').textContent(),'Belegarchiv');
     await page.locator('#enterAtlas').click();
+    await page.evaluate(()=>window.setCurrent('JN1-F29'));
     assert.match(await page.locator('#main').innerText(),/17 Einzelbilder/);
     const filter = page.locator(mobile ? '#mImage' : '#imageFilter');
     await filter.selectOption('Spore print / preparation');

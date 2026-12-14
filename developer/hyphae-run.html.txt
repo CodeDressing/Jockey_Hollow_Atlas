@@ -1,0 +1,55 @@
+<div id="entryGate" class="entry-gate" aria-label="MycoScope research archive">
+  <div class="entry-grid"></div>
+  <div class="entry-panel game-shell">
+    <div class="collaboration">Rutgers research team · Mendham Mushrooms</div>
+    <h1>Jockey Hollow Fungal Atlas</h1>
+    <div class="entry-kicker"><span class="status-dot"></span> MYCOSCOPE · SCIENTIFIC RESEARCH ARCHIVE</div>
+    <div class="contributor">
+      <a href="https://extension.rutgers.edu/personnel/jean-epiphan" target="_blank" rel="noopener noreferrer">Jean Epiphan</a>
+      <p>Agriculture &amp; Natural Resources County Agent III · Rutgers Cooperative Extension of Morris County</p>
+      <p>We thank Jean Epiphan for coordinating access to study photographs and helping make specimens available, and the Rutgers team for collecting and documenting the fungi.</p>
+    </div>
+    <div class="research-counts">
+      <div><b data-stat="total"></b><span>Specimen records</span></div>
+      <div><b data-stat="field_image"></b><span>With field photos</span></div>
+      <div><b data-stat="microscopy_image"></b><span>With micrographs</span></div>
+      <div><b data-stat="print_or_prep_image"></b><span>Print or preparation photos</span></div>
+    </div>
+    <p class="entry-copy">A scientific archive of fungal specimens, field observations, spore microscopy, morphometric measurements and photographic documentation.</p>
+    <div class="entry-actions">
+      <button id="enterAtlas" class="entry-primary">Enter Atlas</button>
+      <button id="openResearch" type="button" aria-haspopup="dialog">Research Data</button>
+    </div>
+    <div id="hyphaeGame" class="hyphae-game" hidden>
+      <div class="hyphae-hud">
+        <div><strong>HYPHAE RUN</strong><small>Grow the network. Feed the colony. Avoid contamination.</small></div>
+        <div class="hud-stats">
+          <span>Score <b id="hyphaeScore">0</b></span>
+          <span>Growth <b id="hyphaeGrowth">0%</b></span>
+          <span>Lives <b id="hyphaeLives">3</b></span>
+        </div>
+      </div>
+      <div class="hyphae-stage">
+        <canvas id="hyphaeCanvas" width="720" height="420" aria-label="Hyphae Run fungal game"></canvas>
+        <div id="hyphaeOverlay" class="hyphae-overlay">
+          <strong>Grow a living mycelial network</strong>
+          <span>Collect amber nutrients, chain hyphae, and dodge green contamination.</span>
+          <button id="startHyphae" type="button">Start Game</button>
+        </div>
+      </div>
+      <div class="hyphae-help">
+        <span>Move: WASD / Arrow Keys / drag or touch</span>
+        <span>Amber = nutrient · Green = contamination · Blue = water burst</span>
+      </div>
+      <div class="game-actions">
+        <button id="restartHyphae" type="button">Restart</button>
+        <button id="skipGame" type="button">Skip game · Enter Atlas</button>
+      </div>
+    </div>
+    <footer class="entry-end">
+      <span data-atlas-switch></span>
+      <a href="https://github.com/CodeDressing" target="_blank" rel="noopener noreferrer">Technical development by CodeDressing.</a>
+    </footer>
+    <button id="playHyphaeRun" type="button" aria-label="Hyphae Run" aria-controls="hyphaeGame"><span role="tooltip">Hyphae Run</span></button>
+  </div>
+</div>

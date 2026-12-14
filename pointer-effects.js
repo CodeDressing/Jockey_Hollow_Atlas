@@ -60,7 +60,7 @@
       }
 
       if (event.pointerType !== 'mouse' || event.buttons ||
-          event.target.closest?.('img, canvas, #viewerStage, .glossary-popover, [role="tooltip"]')) {
+          event.target.closest?.('#signature, #technicalCredits, #technicalCredits *, img, canvas, #viewerStage, .glossary-popover, [role="tooltip"]')) {
         hideFollower();
         return;
       }
@@ -75,6 +75,7 @@
     }
 
     function showRipple(event) {
+      if (event.target.closest?.('#signature, #technicalCredits')) return;
       // Older browsers expose click as a MouseEvent, without pointerType.
       const pointerType = event.pointerType ?? lastPointerType;
       if (pointerType !== 'mouse' || !event.isTrusted || !event.detail || dragged) return;

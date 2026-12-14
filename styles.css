@@ -64,30 +64,12 @@
 .entry-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--good);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 14px rgba(169,213,176,.55)}
 .entry-copy{color:var(--muted);line-height:1.55;margin:18px 0}
-.entry-actions,.game-actions{display:flex;gap:10px;flex-wrap:wrap}
-.entry-actions button,.game-actions button,.hyphae-overlay button{border-radius:9px;padding:11px 14px;cursor:pointer;border:1px solid #3a474d;color:var(--text);background:#151d20}
+.entry-actions{display:flex;gap:10px;flex-wrap:wrap}
+.entry-actions button{border-radius:9px;padding:11px 14px;cursor:pointer;border:1px solid #3a474d;color:var(--text);background:#151d20}
 .entry-primary{background:#e7ecee!important;color:#101416!important;border-color:#e7ecee!important;font-weight:700}
 
 .entry-credit{margin-top:20px;padding:14px 36px 0 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
-#playHyphaeRun{position:absolute;bottom:4px;right:4px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;border-radius:50%}
-#playHyphaeRun::before{content:"";display:block;margin:auto;width:9px;height:9px;border-radius:50%;background:#81e9bf;box-shadow:0 0 9px #81e9bf55}
-#playHyphaeRun:focus-visible{outline:2px solid #81e9bf}
-#playHyphaeRun span{position:absolute;bottom:100%;right:6px;white-space:nowrap;padding:6px 10px;background:#101d18;color:#bcf7dc;border:1px solid #40564e;border-radius:6px;visibility:hidden}
-#playHyphaeRun:is(:hover,:focus-visible) span{visibility:visible}
-.hyphae-game{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
-.hyphae-hud{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-.hyphae-hud small{display:block;color:var(--muted);margin-top:4px}
-.hud-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#cbd5d8}
-.hud-stats b{color:var(--warn)}
-.hyphae-stage{margin-top:12px;position:relative;background:#040706;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#hyphaeCanvas{display:block;width:100%;height:auto;aspect-ratio:12/7;touch-action:none;background:radial-gradient(circle at center,#0d1712,#050706 72%)}
-.hyphae-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:rgba(4,7,6,.76);backdrop-filter:blur(2px)}
-.hyphae-overlay.hidden{display:none}
-.hyphae-overlay strong{font-size:22px}
-.hyphae-overlay span{max-width:520px;color:var(--muted);line-height:1.45}
-.hyphae-help{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin:8px 0 12px}
-.game-actions{justify-content:space-between}
-@media(max-width:620px){.entry-gate{padding:10px;grid-template-columns:minmax(0,1fr)}.entry-panel h1{font-size:min(38px,10vw)}.entry-kicker{overflow-wrap:anywhere;line-height:1.5}.entry-panel{padding:20px;border-radius:14px}.entry-actions button,.game-actions button{width:100%}.hyphae-hud,.hyphae-help{display:block}.hud-stats{margin-top:8px}.hyphae-help span{display:block;margin-top:4px}}
+@media(max-width:620px){.entry-gate{padding:10px;grid-template-columns:minmax(0,1fr)}.entry-panel h1{font-size:min(38px,10vw)}.entry-kicker{overflow-wrap:anywhere;line-height:1.5}.entry-panel{padding:20px;border-radius:14px}.entry-actions button{width:100%}}
 
 
 /* Curated records section */
