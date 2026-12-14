@@ -895,10 +895,6 @@ fillFilters();renderList();renderSpec();
     document.querySelector('.app').inert=false;
     document.body.style.overflow=window.matchMedia('(max-width: 900px)').matches?'auto':'hidden';
   };
-  // Same exclusions as scripts/export_scientific_inventory.cjs.
-  const archiveRows=new Set(['BN1-DRIVE-ARCHIVE','JN1-MOVIES','BEHIND-THE-SCENES']);
-  const accessions=new Set(data.map(s=>s.code.toUpperCase()).filter(code=>!archiveRows.has(code)));
-  $('gateCount').textContent=` · ${accessions.size} SPECIMENS`;
   $('enterAtlas').onclick=enter;
   $('skipGame').onclick=enter;
 
