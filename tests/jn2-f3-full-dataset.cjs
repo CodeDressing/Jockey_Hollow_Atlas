@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
    await page.locator('#specList .spec-btn').first().waitFor({state:'attached'});
    await page.evaluate(()=>window.setCurrent('JN2-F3'));
    const text=await page.locator('#main').innerText();
-   assert.match(text,/CURATED FULL DATA SET/,'JN2-F3 should be curated full photographic dataset');
+   assert.match(text,/CURATED RECORD/,'JN2-F3 should be curated full photographic dataset');
    assert.match(text,/Microscopy has been performed and documented in five original microscope images/,'must not claim microscopy not done');
    assert.match(text,/20 legible single-axis measurements/,'retain original microscopy measurements');
    assert.match(text,/calibration were not supplied/,'retain interpretation limits');

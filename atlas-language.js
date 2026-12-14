@@ -14,10 +14,10 @@
   const skip = 'script,style,code,pre,textarea,svg,canvas,[contenteditable="true"],[data-atlas-switch],[data-atlas-reader],.drive-source,#viewerName';
   const templates = [
     [/^(\d+) of (\d+) records · (\d+) master \+ (\d+) research archive$/, '$1 von $2 Datensätzen · $3 Stammdatensätze + $4 Forschungsarchiv'],
-    [/^· (\d+) RECORDS$/, '· $1 DATENSÄTZE'],
+    [/^· (\d+) SPECIMENS$/, '· $1 BELEGE'],
     [/^MASTER RECORD (\d+) \/ (\d+)$/, 'STAMMDATENSATZ $1 / $2'],
     [/^MEASUREMENT RECORD (\d+)$/, 'MESSPROTOKOLL $1'],
-    [/^(\S+) · curated full-data view$/, '$1 · kuratierte Vollansicht'],
+    [/^(\S+) · curated record$/, '$1 · kuratierter Datensatz'],
     [/^(\d+) source images · (\d+) categories$/, '$1 Quellbilder · $2 Kategorien'],
     [/^(\S+)( · | — )(\d+) images · (\d+) movies$/, '$1$2$3 Bilder · $4 Filme'],
     [/^(\S+)( · | — )(\d+) images$/, '$1$2$3 Bilder'],

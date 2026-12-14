@@ -487,7 +487,7 @@ function evidenceCoverage(s){
   return {groups,documented,measurements,macroRecords,numericCallouts,hasCallouts:callouts.length>0,extensive,photoCount:(s.images||[]).length};
 }
 function evidenceStateLabel(s){
-  if(fullDataSetState(s)==='FULL')return 'Curated full data set — identification not implied';
+  if(fullDataSetState(s)==='FULL')return 'Curated record — completeness and identification require review';
   if(fullDataSetState(s)==='PARTIAL')return evidenceCoverage(s).extensive?'Extensive documentation — scientific review still in progress':'Partial data set — evidence available';
   return 'Limited record — more evidence needed';
 }
@@ -529,13 +529,13 @@ function fillFilters(){
     $(id).value=collection;
   }
   for(const id of ['workflowFilter','mWorkflow']){
-    $(id).innerHTML='<option value="ALL">All record states</option><option value="FULL">Curated full data sets</option><option value="PARTIAL">Partial / evidence available</option><option value="OTHER">Limited / in progress</option>';
+    $(id).innerHTML='<option value="ALL">All record states</option><option value="FULL">Curated records</option><option value="PARTIAL">Partial / evidence available</option><option value="OTHER">Limited / in progress</option>';
     $(id).value=workflow;
   }
 }
 function renderFullSetList(){
   const rows=fullDataSets();
-  const html=rows.map(s=>`<button class="fullset-btn ${s.code===current?'active':''}" data-code="${esc(s.code)}"><span><strong>${esc(s.code)}</strong><small>${esc(s.collection)} · curated full-data view</small></span><b>OPEN</b></button>`).join('');
+  const html=rows.map(s=>`<button class="fullset-btn ${s.code===current?'active':''}" data-code="${esc(s.code)}"><span><strong>${esc(s.code)}</strong><small>${esc(s.collection)} · curated record</small></span><b>OPEN</b></button>`).join('');
   for(const id of ['fullSetList','mobileFullSetList']){
     const host=$(id);
     if(!host)continue;
@@ -728,7 +728,7 @@ function renderSpec(){
   const movieRows=(s.movies||[]).filter(m=>imageType==='ALL'||imageType==='Movie / video');
   const movieGallery=movieRows.length?`<section class="section"><h2>Movie / video <span>${movieRows.length}</span></h2><div class="gallery">${movieRows.map(m=>`<article class="image-card movie-card"><div class="movie-wrap">${m.preview&&!/^https?:\/\//i.test(m.preview)?`<iframe src="${esc(m.preview)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`:(m.poster&&!/^https?:\/\//i.test(m.poster)?`<img src="${esc(m.poster)}" alt="${esc(m.caption)}">`:`<span class="image-load-error">Video not hosted on this site</span>`)}</div><div class="caption"><strong>${glossaryText(m.caption,true)}</strong><code>${esc(m.sourceFilename||m.filename)}</code>${m.durationSeconds?`<small class="drive-source">Duration: ${Math.round(m.durationSeconds)} seconds</small>`:''}${m.note?`<small class="drive-source">${glossaryText(m.note,true)}</small>`:''}</div></article>`).join('')}</div></section>`:'';
   const recordState=fullDataSetState(s);
-  const fullBadge=recordState==='FULL'?'<span class="fullset-badge">CURATED FULL DATA SET</span>':recordState==='PARTIAL'?'<span class="fullset-badge partial-badge">PARTIAL DATA SET</span>':'<span class="fullset-badge limited-badge">LIMITED RECORD</span>';
+  const fullBadge=recordState==='FULL'?'<span class="fullset-badge">CURATED RECORD</span>':recordState==='PARTIAL'?'<span class="fullset-badge partial-badge">PARTIAL DATA SET</span>':'<span class="fullset-badge limited-badge">LIMITED RECORD</span>';
   const coverage=evidenceCoverage(s);
   const coverageRows=[
     ['Field photographs',coverage.groups.get('Wild / field context')||0],
@@ -888,10 +888,17 @@ fillFilters();renderList();renderSpec();
   const gate=$('entryGate');
   if(!gate) return;
   const enter=()=>{
+    running=false;
+    cancelAnimationFrame(raf);
+    keys.clear();
     gate.classList.add('hidden');
+    document.querySelector('.app').inert=false;
     document.body.style.overflow=window.matchMedia('(max-width: 900px)').matches?'auto':'hidden';
   };
-  $('gateCount').textContent=` · ${data.length} RECORDS`;
+  // Same exclusions as scripts/export_scientific_inventory.cjs.
+  const archiveRows=new Set(['BN1-DRIVE-ARCHIVE','JN1-MOVIES','BEHIND-THE-SCENES']);
+  const accessions=new Set(data.map(s=>s.code.toUpperCase()).filter(code=>!archiveRows.has(code)));
+  $('gateCount').textContent=` · ${accessions.size} SPECIMENS`;
   $('enterAtlas').onclick=enter;
   $('skipGame').onclick=enter;
 
@@ -942,7 +949,7 @@ fillFilters();renderList();renderSpec();
     $('startHyphae').onclick=()=>{reset();start()};
   }
   const keys=new Set();
-  window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){keys.add(e.key.toLowerCase());if(running)e.preventDefault()}});
+  window.addEventListener('keydown',e=>{if(running && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){keys.add(e.key.toLowerCase());if(running)e.preventDefault()}});
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 
   function canvasPoint(e){
@@ -1043,9 +1050,9 @@ fillFilters();renderList();renderSpec();
 
   $('playHyphaeRun').onclick=()=>{
     game.hidden=false;
-    $('playHyphaeRun').disabled=true;
-    $('playHyphaeRun').textContent='Hyphae Run Active';
+    $('playHyphaeRun').hidden=true;
     reset();
+    $('startHyphae').focus({preventScroll:true});
     game.scrollIntoView({behavior:'smooth',block:'nearest'});
   };
   $('restartHyphae').onclick=()=>{reset();start()};
