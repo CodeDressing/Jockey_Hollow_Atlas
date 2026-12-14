@@ -14,6 +14,8 @@ async function exercise(browser, mobile) {
     page.on('pageerror', error => errors.push(error.message));
     const pick = (scope, language) => page.locator(scope + ' [data-atlas-switch] button[lang="' + language + '"]').click();
     await page.goto(base + '/index.html', {waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('#main h1').innerText(),'AN2-F17');
+    await page.locator('a[href="?view=about"]').click();
     await page.waitForSelector('#entryGate [data-atlas-switch] button');
     const snapshot = () => page.evaluate(() => JSON.stringify(data));
     const original = await snapshot();

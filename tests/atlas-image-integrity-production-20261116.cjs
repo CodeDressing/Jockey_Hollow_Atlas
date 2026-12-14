@@ -57,7 +57,7 @@ async function checkHttp(url,filepath) {
    // Simulate private Google Drive thumbnails refused to anonymous mobile Safari.
    await page.route('https://drive.google.com/thumbnail**',route=>route.abort());
    await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'domcontentloaded'});
-   await page.locator('#enterAtlas').click();
+   await page.locator('#main h1').filter({hasText:'AN2-F17'}).waitFor();
    for(const id of ['JN2-F3','AN2-F12','BN5-F8(B)','JN1-F11']){
     await page.evaluate(id=>{window.setCurrent(id);},id);
     const thumbs=page.locator('.image-wrap img');

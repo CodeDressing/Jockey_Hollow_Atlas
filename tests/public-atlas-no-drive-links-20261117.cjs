@@ -104,7 +104,7 @@ async function checkGlossary(page, hasTouch){
     return route.abort();
    });
    await page.goto(origin,{waitUntil:'domcontentloaded'});
-   await page.locator('#enterAtlas').click();
+   await page.locator('#main h1').filter({hasText:'AN2-F17'}).waitFor();
    await checkGlossary(page,settings.hasTouch);
    console.log(name+': glossary controls, readback content, viewport and keyboard focus passed');
    const priorities=['AN2-F1','AN2-F41','AN2-F3','AN2-F7','AN2-F9','AN2-F12','AN2-F34','AN2-F17','AN2-F32','AN2-F36','AN2-F38','JN1-F15','JN1-F16','JN1-F25','JN1-F29','JN1-F32'];

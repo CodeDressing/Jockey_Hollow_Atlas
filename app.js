@@ -456,8 +456,16 @@ function openGlossaryTerm(key,anchor,focusControl=true){
   if(focusControl)pronounce.focus({preventScroll:true});
 }
 const $=id=>document.getElementById(id);
-const linkedAccession=decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase();
-let current=data.find(s=>String(s.code||'').toUpperCase()===linkedAccession)?.code||data[0]?.code||null,filter='',family='ALL',collection='ALL',imageType='ALL',workflow='ALL';
+// A deliberate specimen link takes precedence over the standard archive entry.
+const DEFAULT_ACCESSION = 'AN2-F17';
+function linkedSpecimen() {
+  let code;
+  try { code = decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase(); }
+  catch { return undefined; }
+  return data.find(record => record.code?.toUpperCase() === code);
+}
+const initialRecord = linkedSpecimen();
+let current=initialRecord?.code || DEFAULT_ACCESSION,filter='',family='ALL',collection='ALL',imageType='ALL',workflow='ALL';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const photoCategoryLabel=category=>category==='Spore print / preparation'?'Spore Print (SP)':category;
 const displayLabel=s=>String(s??'').replace(/Google Drive/gi,'research archive').replace(/Drive-only/gi,'archive-only').replace(/Drive archive/gi,'research archive');
@@ -805,8 +813,7 @@ function syncSearch(v){
   renderList();
 }
 window.addEventListener('hashchange',()=>{
-  const requested=decodeURIComponent(window.location.hash.slice(1)).trim().toUpperCase();
-  const record=data.find(s=>String(s.code||'').toUpperCase()===requested);
+  const record=linkedSpecimen() || (!location.hash && data.find(s=>s.code===DEFAULT_ACCESSION));
   if(record){enterSpecimens();filter='';family='ALL';collection='ALL';workflow='ALL';imageType='ALL';fillFilters();$('imageFilter').value='ALL';$('mImage').value='ALL';$('search').value='';$('mSearch').value='';setCurrent(record.code);}
 });
 ['familyFilter','mFamily'].forEach(id=>$(id).onchange=e=>{
@@ -890,5 +897,8 @@ function enterSpecimens() {
   $('main').focus({preventScroll:true});
 }
 $('enterAtlas').onclick=enterSpecimens;
-if (new URLSearchParams(location.search).get('view')==='specimens' ||
-    data.some(s => s.code.toUpperCase() === linkedAccession)) enterSpecimens();
+if (!initialRecord && new URLSearchParams(location.search).get('view')==='about') {
+  $('entryGate').classList.remove('hidden');
+} else {
+  enterSpecimens();
+}

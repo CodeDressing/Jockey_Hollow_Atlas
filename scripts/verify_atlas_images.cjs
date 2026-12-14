@@ -40,7 +40,7 @@ function asset(reference) {
 
 function gallery() {
   const context = vm.createContext({window: {}});
-  const sourcePaths = [...read('index.html').matchAll(/<script\s+src="([^"]+)"/g)].map(m => m[1]);
+  const sourcePaths = [...read('index.html').matchAll(/<script\s+src="([^"]+)"/g)].map(m => m[1].replace(/^app[.]js[?]v=\d+$/, 'app.js'));
   const appIndex = sourcePaths.indexOf('app.js');
   assert.ok(appIndex >= 0, 'Atlas app.js loader is missing');
   for (const file of sourcePaths.slice(0, appIndex)) {
